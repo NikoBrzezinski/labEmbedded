@@ -73,7 +73,6 @@ HAL_StatusTypeDef lcd_Display(I2C_HandleTypeDef*,uint8_t, uint8_t, const char*);
    void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 	HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_8);
    if (*SENSOR_I2C.State==HAL_I2C_STATE_READY){
-
       if(HAL_I2C_Mem_Read_DMA(SENSOR_I2C, SENSOR_ADDR, 0x04, I2C_MEMADD_SIZE_8BIT, rx_buffer, 2)!=HAL_OK){
          SENSOR_ERROR
       }
@@ -89,11 +88,8 @@ HAL_StatusTypeDef lcd_SendCmd(I2C_HandleTypeDef *hi2c, uint8_t cmd) {
     uint8_t data_u, data_l;
     uint8_t data_t[4];
     
-    data_u = (cmd & 0xF0);         // Upper nibble
-    data_l = ((cmd << 4) & 0xF0);  // Lower nibble
-    
-    // The PCF8574 pinout: Bit 7-4=Data, Bit 3=Backlight, Bit 2=EN, Bit 1=RW, Bit 0=RS
-    // Backlight = 1 (0x08), EN = 1 (0x04), RS = 0 (Command)
+    data_u = (cmd & 0xF0);
+    data_l = ((cmd << 4) & 0xF0);
     
     data_t[0] = data_u | 0x0C;  // EN=1, RS=0, Backlight=1
     data_t[1] = data_u | 0x08;  // EN=0, RS=0, Backlight=1
@@ -110,8 +106,6 @@ HAL_StatusTypeDef lcd_SendData(I2C_HandleTypeDef *hi2c, uint8_t data) {
     data_u = (data & 0xF0);
     data_l = ((data << 4) & 0xF0);
     
-    // Backlight = 1 (0x08), EN = 1 (0x04), RS = 1 (Data)
-    
     data_t[0] = data_u | 0x0D;  // EN=1, RS=1, Backlight=1
     data_t[1] = data_u | 0x09;  // EN=0, RS=1, Backlight=1
     data_t[2] = data_l | 0x0D;  // EN=1, RS=1, Backlight=1
@@ -122,16 +116,14 @@ HAL_StatusTypeDef lcd_SendData(I2C_HandleTypeDef *hi2c, uint8_t data) {
 
 HAL_StatusTypeDef lcd_Init(I2C_HandleTypeDef *hi2c) {
    HAL_StatusTypeDef status;
-    // 4-bit initialization sequence as per HD44780 datasheet
-    HAL_Delay(100);  // Wait >40ms after power on
-    
+    HAL_Delay(100);
+
     status=lcd_SendCmd(hi2c, 0x30);
-    HAL_Delay(5);   // Wait >4.1ms
+    HAL_Delay(5);
     
-    status=lcd_SendCmd(hi2c, 0x20);  // Switch to 4-bit mode
+    status=lcd_SendCmd(hi2c, 0x20);
     HAL_Delay(10);
 
-    // Display initialization
     status=lcd_SendCmd(hi2c, 0x28); // Function set: 4-bit mode, 2 lines, 5x8 font
     HAL_Delay(1);
     status=lcd_SendCmd(hi2c, 0x08); // Display ON/OFF control: Display off
