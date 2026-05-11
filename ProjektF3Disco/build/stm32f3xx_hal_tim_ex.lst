@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccF3xyC9.s 			page 1
+ARM GAS  /tmp/cclKSaWM.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
   28:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****                       ##### TIMER Extended features #####
   29:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   ==============================================================================
   30:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   [..]
-ARM GAS  /tmp/ccF3xyC9.s 			page 2
+ARM GAS  /tmp/cclKSaWM.s 			page 2
 
 
   31:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     The Timer Extended features include:
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
   85:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** /** @addtogroup STM32F3xx_HAL_Driver
   86:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @{
   87:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   */
-ARM GAS  /tmp/ccF3xyC9.s 			page 3
+ARM GAS  /tmp/cclKSaWM.s 			page 3
 
 
   88:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  142:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_OC_InitTypeDef OC_Config;
  143:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  144:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Check the TIM handle allocation */
-ARM GAS  /tmp/ccF3xyC9.s 			page 4
+ARM GAS  /tmp/cclKSaWM.s 			page 4
 
 
  145:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   if (htim == NULL)
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  199:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   htim->Instance->SMCR &= ~TIM_SMCR_TS;
  200:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   htim->Instance->SMCR |= TIM_TS_TI1F_ED;
  201:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 5
+ARM GAS  /tmp/cclKSaWM.s 			page 5
 
 
  202:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Use the TIM_TS_TI1F_ED signal to reset the TIM counter each edge detection */
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  256:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
  257:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* DeInit the low level hardware */
  258:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   htim->HallSensor_MspDeInitCallback(htim);
-ARM GAS  /tmp/ccF3xyC9.s 			page 6
+ARM GAS  /tmp/cclKSaWM.s 			page 6
 
 
  259:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** #else
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  313:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @brief  Starts the TIM Hall Sensor Interface.
  314:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  htim TIM Hall Sensor Interface handle
  315:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @retval HAL status
-ARM GAS  /tmp/ccF3xyC9.s 			page 7
+ARM GAS  /tmp/cclKSaWM.s 			page 7
 
 
  316:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   */
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  370:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   */
  371:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** HAL_StatusTypeDef HAL_TIMEx_HallSensor_Stop(TIM_HandleTypeDef *htim)
  372:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** {
-ARM GAS  /tmp/ccF3xyC9.s 			page 8
+ARM GAS  /tmp/cclKSaWM.s 			page 8
 
 
  373:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Check the parameters */
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  427:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  428:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Enable the Input Capture channel 1
  429:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   (in the Hall Sensor Interface the three possible channels that can be used are TIM_CHANNEL_1,
-ARM GAS  /tmp/ccF3xyC9.s 			page 9
+ARM GAS  /tmp/cclKSaWM.s 			page 9
 
 
  430:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CHANNEL_2 and TIM_CHANNEL_3) */
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  484:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  htim TIM Hall Sensor Interface handle
  485:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  pData The destination Buffer address.
  486:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  Length The length of data to be transferred from TIM peripheral to memory.
-ARM GAS  /tmp/ccF3xyC9.s 			page 10
+ARM GAS  /tmp/cclKSaWM.s 			page 10
 
 
  487:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @retval HAL status
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  541:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  542:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Enable the Peripheral, except in trigger mode where enable is automatically done with trigger 
  543:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   if (IS_TIM_SLAVE_INSTANCE(htim->Instance))
-ARM GAS  /tmp/ccF3xyC9.s 			page 11
+ARM GAS  /tmp/cclKSaWM.s 			page 11
 
 
  544:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  598:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *
  599:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** @verbatim
  600:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   ==============================================================================
-ARM GAS  /tmp/ccF3xyC9.s 			page 12
+ARM GAS  /tmp/cclKSaWM.s 			page 12
 
 
  601:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****               ##### Timer Complementary Output Compare functions #####
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  655:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       __HAL_TIM_ENABLE(htim);
  656:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     }
  657:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
-ARM GAS  /tmp/ccF3xyC9.s 			page 13
+ARM GAS  /tmp/cclKSaWM.s 			page 13
 
 
  658:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   else
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  712:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
  713:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   uint32_t tmpsmcr;
  714:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 14
+ARM GAS  /tmp/cclKSaWM.s 			page 14
 
 
  715:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Check the parameters */
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  769:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     {
  770:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       tmpsmcr = htim->Instance->SMCR & TIM_SMCR_SMS;
  771:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       if (!IS_TIM_SLAVEMODE_TRIGGER_ENABLED(tmpsmcr))
-ARM GAS  /tmp/ccF3xyC9.s 			page 15
+ARM GAS  /tmp/cclKSaWM.s 			page 15
 
 
  772:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       {
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  826:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     }
  827:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  828:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     default:
-ARM GAS  /tmp/ccF3xyC9.s 			page 16
+ARM GAS  /tmp/cclKSaWM.s 			page 16
 
 
  829:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       status = HAL_ERROR;
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  883:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
  884:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     return HAL_BUSY;
  885:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
-ARM GAS  /tmp/ccF3xyC9.s 			page 17
+ARM GAS  /tmp/cclKSaWM.s 			page 17
 
 
  886:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   else if (TIM_CHANNEL_N_STATE_GET(htim, Channel) == HAL_TIM_CHANNEL_STATE_READY)
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  940:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       }
  941:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       /* Enable the TIM Output Compare DMA request */
  942:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       __HAL_TIM_ENABLE_DMA(htim, TIM_DMA_CC2);
-ARM GAS  /tmp/ccF3xyC9.s 			page 18
+ARM GAS  /tmp/cclKSaWM.s 			page 18
 
 
  943:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       break;
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  997:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** }
  998:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  999:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** /**
-ARM GAS  /tmp/ccF3xyC9.s 			page 19
+ARM GAS  /tmp/cclKSaWM.s 			page 19
 
 
 1000:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @brief  Stops the TIM Output Compare signal generation in DMA mode
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1054:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     __HAL_TIM_MOE_DISABLE(htim);
 1055:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
 1056:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     /* Disable the Peripheral */
-ARM GAS  /tmp/ccF3xyC9.s 			page 20
+ARM GAS  /tmp/cclKSaWM.s 			page 20
 
 
 1057:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     __HAL_TIM_DISABLE(htim);
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1111:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
 1112:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
 1113:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Set the TIM complementary channel state */
-ARM GAS  /tmp/ccF3xyC9.s 			page 21
+ARM GAS  /tmp/cclKSaWM.s 			page 21
 
 
 1114:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CHANNEL_N_STATE_SET(htim, Channel, HAL_TIM_CHANNEL_STATE_BUSY);
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1168:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   return HAL_OK;
 1169:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** }
 1170:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 22
+ARM GAS  /tmp/cclKSaWM.s 			page 22
 
 
 1171:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** /**
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1225:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
 1226:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
 1227:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   if (status == HAL_OK)
-ARM GAS  /tmp/ccF3xyC9.s 			page 23
+ARM GAS  /tmp/cclKSaWM.s 			page 23
 
 
 1228:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1282:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       break;
 1283:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     }
 1284:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 24
+ARM GAS  /tmp/cclKSaWM.s 			page 24
 
 
 1285:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     case TIM_CHANNEL_2:
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1339:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  pData The source Buffer address.
 1340:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  Length The length of data to be transferred from memory to TIM peripheral
 1341:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @retval HAL status
-ARM GAS  /tmp/ccF3xyC9.s 			page 25
+ARM GAS  /tmp/cclKSaWM.s 			page 25
 
 
 1342:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   */
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1396:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     case TIM_CHANNEL_2:
 1397:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     {
 1398:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       /* Set the DMA compare callbacks */
-ARM GAS  /tmp/ccF3xyC9.s 			page 26
+ARM GAS  /tmp/cclKSaWM.s 			page 26
 
 
 1399:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       htim->hdma[TIM_DMA_ID_CC2]->XferCpltCallback = TIM_DMADelayPulseNCplt;
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1453:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     {
 1454:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       tmpsmcr = htim->Instance->SMCR & TIM_SMCR_SMS;
 1455:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       if (!IS_TIM_SLAVEMODE_TRIGGER_ENABLED(tmpsmcr))
-ARM GAS  /tmp/ccF3xyC9.s 			page 27
+ARM GAS  /tmp/cclKSaWM.s 			page 27
 
 
 1456:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       {
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1510:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       (void)HAL_DMA_Abort_IT(htim->hdma[TIM_DMA_ID_CC3]);
 1511:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       break;
 1512:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     }
-ARM GAS  /tmp/ccF3xyC9.s 			page 28
+ARM GAS  /tmp/cclKSaWM.s 			page 28
 
 
 1513:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1567:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *          This parameter can be one of the following values:
 1568:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *            @arg TIM_CHANNEL_1: TIM Channel 1 selected
 1569:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *            @arg TIM_CHANNEL_2: TIM Channel 2 selected
-ARM GAS  /tmp/ccF3xyC9.s 			page 29
+ARM GAS  /tmp/cclKSaWM.s 			page 29
 
 
 1570:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @retval HAL status
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1624:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
 1625:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Check the parameters */
 1626:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   assert_param(IS_TIM_CCXN_INSTANCE(htim->Instance, OutputChannel));
-ARM GAS  /tmp/ccF3xyC9.s 			page 30
+ARM GAS  /tmp/cclKSaWM.s 			page 30
 
 
 1627:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1681:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CHANNEL_STATE_SET(htim, TIM_CHANNEL_1, HAL_TIM_CHANNEL_STATE_BUSY);
 1682:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CHANNEL_STATE_SET(htim, TIM_CHANNEL_2, HAL_TIM_CHANNEL_STATE_BUSY);
 1683:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CHANNEL_N_STATE_SET(htim, TIM_CHANNEL_1, HAL_TIM_CHANNEL_STATE_BUSY);
-ARM GAS  /tmp/ccF3xyC9.s 			page 31
+ARM GAS  /tmp/cclKSaWM.s 			page 31
 
 
 1684:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CHANNEL_N_STATE_SET(htim, TIM_CHANNEL_2, HAL_TIM_CHANNEL_STATE_BUSY);
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1738:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Set the TIM  channels state */
 1739:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CHANNEL_STATE_SET(htim, TIM_CHANNEL_1, HAL_TIM_CHANNEL_STATE_READY);
 1740:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CHANNEL_STATE_SET(htim, TIM_CHANNEL_2, HAL_TIM_CHANNEL_STATE_READY);
-ARM GAS  /tmp/ccF3xyC9.s 			page 32
+ARM GAS  /tmp/cclKSaWM.s 			page 32
 
 
 1741:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CHANNEL_N_STATE_SET(htim, TIM_CHANNEL_1, HAL_TIM_CHANNEL_STATE_READY);
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1795:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** HAL_StatusTypeDef HAL_TIMEx_ConfigCommutEvent(TIM_HandleTypeDef *htim, uint32_t  InputTrigger,
 1796:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****                                               uint32_t  CommutationSource)
 1797:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** {
-ARM GAS  /tmp/ccF3xyC9.s 			page 33
+ARM GAS  /tmp/cclKSaWM.s 			page 33
 
 
 1798:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Check the parameters */
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1852:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****                                                  uint32_t  CommutationSource)
 1853:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** {
 1854:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Check the parameters */
-ARM GAS  /tmp/ccF3xyC9.s 			page 34
+ARM GAS  /tmp/cclKSaWM.s 			page 34
 
 
 1855:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   assert_param(IS_TIM_COMMUTATION_EVENT_INSTANCE(htim->Instance));
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1909:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****                                                   uint32_t  CommutationSource)
 1910:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** {
 1911:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Check the parameters */
-ARM GAS  /tmp/ccF3xyC9.s 			page 35
+ARM GAS  /tmp/cclKSaWM.s 			page 35
 
 
 1912:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   assert_param(IS_TIM_COMMUTATION_EVENT_INSTANCE(htim->Instance));
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1966:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   assert_param(IS_TIM_MSM_STATE(sMasterConfig->MasterSlaveMode));
 1967:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
 1968:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Check input state */
-ARM GAS  /tmp/ccF3xyC9.s 			page 36
+ARM GAS  /tmp/cclKSaWM.s 			page 36
 
 
 1969:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   __HAL_LOCK(htim);
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2023:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *         and the AOE(automatic output enable).
 2024:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  htim TIM handle
 2025:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  sBreakDeadTimeConfig pointer to a TIM_ConfigBreakDeadConfigTypeDef structure that
-ARM GAS  /tmp/ccF3xyC9.s 			page 37
+ARM GAS  /tmp/cclKSaWM.s 			page 37
 
 
 2026:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *         contains the BDTR Register configuration  information for the TIM peripheral.
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2080:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     MODIFY_REG(tmpbdtr, TIM_BDTR_BK2P, sBreakDeadTimeConfig->Break2Polarity);
 2081:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
 2082:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** #endif /* TIM_BDTR_BK2E */
-ARM GAS  /tmp/ccF3xyC9.s 			page 38
+ARM GAS  /tmp/cclKSaWM.s 			page 38
 
 
 2083:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2137:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *           @arg TIM_TIM8_ADC2_AWD2:     TIM1_ETR is connected to ADC2 AWD2
 2138:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *           @arg TIM_TIM8_ADC2_AWD3:     TIM1_ETR is connected to ADC2 AWD2
 2139:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *
-ARM GAS  /tmp/ccF3xyC9.s 			page 39
+ARM GAS  /tmp/cclKSaWM.s 			page 39
 
 
 2140:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   *                   field2 can have the following values:
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2194:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** /**
 2195:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @brief  Group channel 5 and channel 1, 2 or 3
 2196:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  htim TIM handle.
-ARM GAS  /tmp/ccF3xyC9.s 			page 40
+ARM GAS  /tmp/cclKSaWM.s 			page 40
 
 
 2197:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  Channels specifies the reference signal(s) the OC5REF is combined with.
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2251:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** /**
 2252:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @brief  Commutation callback in non-blocking mode
 2253:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @param  htim TIM handle
-ARM GAS  /tmp/ccF3xyC9.s 			page 41
+ARM GAS  /tmp/cclKSaWM.s 			page 41
 
 
 2254:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @retval None
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2308:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****    */
 2309:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** }
 2310:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** #endif /* TIM_BDTR_BK2E */
-ARM GAS  /tmp/ccF3xyC9.s 			page 42
+ARM GAS  /tmp/cclKSaWM.s 			page 42
 
 
 2311:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** /**
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2365:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** /**
 2366:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   * @}
 2367:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   */
-ARM GAS  /tmp/ccF3xyC9.s 			page 43
+ARM GAS  /tmp/cclKSaWM.s 			page 43
 
 
 2368:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2422:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   if (hdma == htim->hdma[TIM_DMA_ID_CC1])
 2423:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
 2424:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     htim->Channel = HAL_TIM_ACTIVE_CHANNEL_1;
-ARM GAS  /tmp/ccF3xyC9.s 			page 44
+ARM GAS  /tmp/cclKSaWM.s 			page 44
 
 
 2425:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2479:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     htim->Channel = HAL_TIM_ACTIVE_CHANNEL_2;
 2480:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     TIM_CHANNEL_N_STATE_SET(htim, TIM_CHANNEL_2, HAL_TIM_CHANNEL_STATE_READY);
 2481:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
-ARM GAS  /tmp/ccF3xyC9.s 			page 45
+ARM GAS  /tmp/cclKSaWM.s 			page 45
 
 
 2482:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   else if (hdma == htim->hdma[TIM_DMA_ID_CC3])
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
   44              		.loc 1 2520 7 is_stmt 0 view .LVU6
   45 000c 036A     		ldr	r3, [r0, #32]
   46              		.loc 1 2520 14 view .LVU7
-ARM GAS  /tmp/ccF3xyC9.s 			page 46
+ARM GAS  /tmp/cclKSaWM.s 			page 46
 
 
   47 000e 23EA0C03 		bic	r3, r3, ip
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2477:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
   92              		.loc 1 2477 8 is_stmt 1 view .LVU20
 2477:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
-ARM GAS  /tmp/ccF3xyC9.s 			page 47
+ARM GAS  /tmp/cclKSaWM.s 			page 47
 
 
   93              		.loc 1 2477 30 is_stmt 0 view .LVU21
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2480:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
  132              		.loc 1 2480 5 is_stmt 1 view .LVU37
  133 0030 0123     		movs	r3, #1
-ARM GAS  /tmp/ccF3xyC9.s 			page 48
+ARM GAS  /tmp/cclKSaWM.s 			page 48
 
 
  134 0032 84F84530 		strb	r3, [r4, #69]
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  178              		.loc 1 2431 30 is_stmt 0 view .LVU49
  179 000a A36A     		ldr	r3, [r4, #40]
 2431:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
-ARM GAS  /tmp/ccF3xyC9.s 			page 49
+ARM GAS  /tmp/cclKSaWM.s 			page 49
 
 
  180              		.loc 1 2431 11 view .LVU50
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  219              	.L16:
 2433:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  220              		.loc 1 2433 5 view .LVU66
-ARM GAS  /tmp/ccF3xyC9.s 			page 50
+ARM GAS  /tmp/cclKSaWM.s 			page 50
 
 
 2433:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  265              		@ frame_needed = 0, uses_anonymous_args = 0
  266              		@ link register save eliminated.
  290:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 51
+ARM GAS  /tmp/cclKSaWM.s 			page 51
 
 
  267              		.loc 1 290 3 view .LVU79
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  157:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   assert_param(IS_TIM_IC_FILTER(sConfig->IC1Filter));
  311              		.loc 1 157 3 view .LVU92
  158:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 52
+ARM GAS  /tmp/cclKSaWM.s 			page 52
 
 
  312              		.loc 1 158 3 view .LVU93
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  350              		.loc 1 193 17 view .LVU109
  351 003c 9369     		ldr	r3, [r2, #24]
  193:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 53
+ARM GAS  /tmp/cclKSaWM.s 			page 53
 
 
  352              		.loc 1 193 35 view .LVU110
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  389 006e 9360     		str	r3, [r2, #8]
  204:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  390              		.loc 1 204 3 is_stmt 1 view .LVU128
-ARM GAS  /tmp/ccF3xyC9.s 			page 54
+ARM GAS  /tmp/cclKSaWM.s 			page 54
 
 
  204:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  426 0092 FFF7FEFF 		bl	TIM_OC2_SetConfig
  427              	.LVL19:
  219:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   htim->Instance->CR2 |= TIM_TRGO_OC2REF;
-ARM GAS  /tmp/ccF3xyC9.s 			page 55
+ARM GAS  /tmp/cclKSaWM.s 			page 55
 
 
  428              		.loc 1 219 3 view .LVU148
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  464              	.LCFI4:
  465              		.cfi_remember_state
  466              		.cfi_def_cfa_offset 16
-ARM GAS  /tmp/ccF3xyC9.s 			page 56
+ARM GAS  /tmp/cclKSaWM.s 			page 56
 
 
  467              		@ sp needed
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  514 0000 7047     		bx	lr
  515              		.cfi_endproc
  516              	.LFE133:
-ARM GAS  /tmp/ccF3xyC9.s 			page 57
+ARM GAS  /tmp/cclKSaWM.s 			page 57
 
 
  518              		.section	.text.HAL_TIMEx_HallSensor_DeInit,"ax",%progbits
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  562              		.loc 1 261 3 view .LVU186
  563 0028 2046     		mov	r0, r4
  564              	.LVL26:
-ARM GAS  /tmp/ccF3xyC9.s 			page 58
+ARM GAS  /tmp/cclKSaWM.s 			page 58
 
 
  261:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** #endif /* USE_HAL_TIM_REGISTER_CALLBACKS */
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  605              		.cfi_startproc
  606              		@ args = 0, pretend = 0, frame = 0
  607              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccF3xyC9.s 			page 59
+ARM GAS  /tmp/cclKSaWM.s 			page 59
 
 
  318:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   uint32_t tmpsmcr;
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  645              		.loc 1 330 7 view .LVU219
  646 0024 012B     		cmp	r3, #1
  647 0026 3ED1     		bne	.L33
-ARM GAS  /tmp/ccF3xyC9.s 			page 60
+ARM GAS  /tmp/cclKSaWM.s 			page 60
 
 
  331:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       || (complementary_channel_2_state != HAL_TIM_CHANNEL_STATE_READY))
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  687 005c A2F59432 		sub	r2, r2, #75776
  688 0060 9342     		cmp	r3, r2
  689 0062 11D0     		beq	.L34
-ARM GAS  /tmp/ccF3xyC9.s 			page 61
+ARM GAS  /tmp/cclKSaWM.s 			page 61
 
 
  349:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  730              		.loc 1 363 10 view .LVU248
  731 00a0 0020     		movs	r0, #0
  732 00a2 00E0     		b	.L33
-ARM GAS  /tmp/ccF3xyC9.s 			page 62
+ARM GAS  /tmp/cclKSaWM.s 			page 62
 
 
  733              	.LVL39:
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  374:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  783              		.loc 1 374 3 is_stmt 1 view .LVU255
  379:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 63
+ARM GAS  /tmp/cclKSaWM.s 			page 63
 
 
  784              		.loc 1 379 3 view .LVU256
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  825              	.LFE135:
  827              		.section	.text.HAL_TIMEx_HallSensor_Start_IT,"ax",%progbits
  828              		.align	1
-ARM GAS  /tmp/ccF3xyC9.s 			page 64
+ARM GAS  /tmp/cclKSaWM.s 			page 64
 
 
  829              		.global	HAL_TIMEx_HallSensor_Start_IT
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  870 001a 5FFA8CF0 		uxtb	r0, ip
  871              	.LVL51:
  411:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       || (channel_2_state != HAL_TIM_CHANNEL_STATE_READY)
-ARM GAS  /tmp/ccF3xyC9.s 			page 65
+ARM GAS  /tmp/cclKSaWM.s 			page 65
 
 
  872              		.loc 1 411 6 view .LVU284
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  912              	.LVL54:
  431:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  913              		.loc 1 431 3 is_stmt 0 view .LVU299
-ARM GAS  /tmp/ccF3xyC9.s 			page 66
+ARM GAS  /tmp/cclKSaWM.s 			page 66
 
 
  914 0054 2068     		ldr	r0, [r4]
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  955 0096 0B4A     		ldr	r2, .L59+4
  956 0098 0A40     		ands	r2, r2, r1
  957              	.LVL56:
-ARM GAS  /tmp/ccF3xyC9.s 			page 67
+ARM GAS  /tmp/cclKSaWM.s 			page 67
 
 
  437:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     {
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1003              		.section	.text.HAL_TIMEx_HallSensor_Stop_IT,"ax",%progbits
  1004              		.align	1
  1005              		.global	HAL_TIMEx_HallSensor_Stop_IT
-ARM GAS  /tmp/ccF3xyC9.s 			page 68
+ARM GAS  /tmp/cclKSaWM.s 			page 68
 
 
  1006              		.syntax unified
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1051 002e 1A68     		ldr	r2, [r3]
  1052 0030 22F00102 		bic	r2, r2, #1
  1053 0034 1A60     		str	r2, [r3]
-ARM GAS  /tmp/ccF3xyC9.s 			page 69
+ARM GAS  /tmp/cclKSaWM.s 			page 69
 
 
  1054              	.L62:
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  492:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   HAL_TIM_ChannelStateTypeDef complementary_channel_1_state = TIM_CHANNEL_N_STATE_GET(htim, TIM_CHA
  1099              		.loc 1 492 3 view .LVU344
  492:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   HAL_TIM_ChannelStateTypeDef complementary_channel_1_state = TIM_CHANNEL_N_STATE_GET(htim, TIM_CHA
-ARM GAS  /tmp/ccF3xyC9.s 			page 70
+ARM GAS  /tmp/cclKSaWM.s 			page 70
 
 
  1100              		.loc 1 492 31 is_stmt 0 view .LVU345
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1139              		.loc 1 513 7 is_stmt 1 view .LVU360
  1140 0032 0223     		movs	r3, #2
  1141 0034 84F83E30 		strb	r3, [r4, #62]
-ARM GAS  /tmp/ccF3xyC9.s 			page 71
+ARM GAS  /tmp/cclKSaWM.s 			page 71
 
 
  514:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     }
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1179 005c 3A46     		mov	r2, r7
  1180 005e 3431     		adds	r1, r1, #52
  1181 0060 606A     		ldr	r0, [r4, #36]
-ARM GAS  /tmp/ccF3xyC9.s 			page 72
+ARM GAS  /tmp/cclKSaWM.s 			page 72
 
 
  1182 0062 FFF7FEFF 		bl	HAL_DMA_Start_IT
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  545:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     if (!IS_TIM_SLAVEMODE_TRIGGER_ENABLED(tmpsmcr))
  1224              		.loc 1 545 29 is_stmt 0 view .LVU390
  1225 00aa 9968     		ldr	r1, [r3, #8]
-ARM GAS  /tmp/ccF3xyC9.s 			page 73
+ARM GAS  /tmp/cclKSaWM.s 			page 73
 
 
  545:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     if (!IS_TIM_SLAVEMODE_TRIGGER_ENABLED(tmpsmcr))
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  537:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
  1268              		.loc 1 537 12 view .LVU403
  1269 00d0 2846     		mov	r0, r5
-ARM GAS  /tmp/ccF3xyC9.s 			page 74
+ARM GAS  /tmp/cclKSaWM.s 			page 74
 
 
  1270 00d2 FAE7     		b	.L65
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1318              		.loc 1 579 9 is_stmt 0 view .LVU411
  1319 0018 606A     		ldr	r0, [r4, #36]
  1320 001a FFF7FEFF 		bl	HAL_DMA_Abort_IT
-ARM GAS  /tmp/ccF3xyC9.s 			page 75
+ARM GAS  /tmp/cclKSaWM.s 			page 75
 
 
  1321              	.LVL87:
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1366              		@ frame_needed = 0, uses_anonymous_args = 0
  628:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   uint32_t tmpsmcr;
  1367              		.loc 1 628 1 is_stmt 0 view .LVU423
-ARM GAS  /tmp/ccF3xyC9.s 			page 76
+ARM GAS  /tmp/cclKSaWM.s 			page 76
 
 
  1368 0000 10B5     		push	{r4, lr}
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1409              	.LVL92:
  647:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  1410              		.loc 1 647 3 is_stmt 1 view .LVU437
-ARM GAS  /tmp/ccF3xyC9.s 			page 77
+ARM GAS  /tmp/cclKSaWM.s 			page 77
 
 
  1411 002c 2268     		ldr	r2, [r4]
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1453              		.loc 1 635 46 discriminator 5 view .LVU449
  1454 0074 0829     		cmp	r1, #8
  1455 0076 0BD0     		beq	.L97
-ARM GAS  /tmp/ccF3xyC9.s 			page 78
+ARM GAS  /tmp/cclKSaWM.s 			page 78
 
 
  635:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1499 00ba B2E7     		b	.L87
  1500              	.LVL94:
  1501              	.L90:
-ARM GAS  /tmp/ccF3xyC9.s 			page 79
+ARM GAS  /tmp/cclKSaWM.s 			page 79
 
 
  652:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     if (!IS_TIM_SLAVEMODE_TRIGGER_ENABLED(tmpsmcr))
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1544 00e4 002C0140 		.word	1073818624
  1545 00e8 07000100 		.word	65543
  1546              		.cfi_endproc
-ARM GAS  /tmp/ccF3xyC9.s 			page 80
+ARM GAS  /tmp/cclKSaWM.s 			page 80
 
 
  1547              	.LFE140:
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1594 0024 5A6C     		ldr	r2, [r3, #68]
  1595 0026 22F40042 		bic	r2, r2, #32768
  1596 002a 5A64     		str	r2, [r3, #68]
-ARM GAS  /tmp/ccF3xyC9.s 			page 81
+ARM GAS  /tmp/cclKSaWM.s 			page 81
 
 
  1597              	.L103:
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1638 0064 F5E7     		b	.L106
  1639              	.L110:
  693:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 82
+ARM GAS  /tmp/cclKSaWM.s 			page 82
 
 
  1640              		.loc 1 693 3 discriminator 3 view .LVU495
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  719:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
  1686              		.loc 1 719 46 discriminator 1 view .LVU506
  1687 000e 013B     		subs	r3, r3, #1
-ARM GAS  /tmp/ccF3xyC9.s 			page 83
+ARM GAS  /tmp/cclKSaWM.s 			page 83
 
 
  1688 0010 18BF     		it	ne
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  768:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     {
  1730              		.loc 1 768 5 view .LVU519
  768:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     {
-ARM GAS  /tmp/ccF3xyC9.s 			page 84
+ARM GAS  /tmp/cclKSaWM.s 			page 84
 
 
  1731              		.loc 1 768 9 is_stmt 0 view .LVU520
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1774 0092 18BF     		it	ne
  1775 0094 0123     		movne	r3, #1
  1776 0096 BDE7     		b	.L114
-ARM GAS  /tmp/ccF3xyC9.s 			page 85
+ARM GAS  /tmp/cclKSaWM.s 			page 85
 
 
  1777              	.L132:
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1820              	.L121:
  739:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       break;
  1821              		.loc 1 739 7 view .LVU543
-ARM GAS  /tmp/ccF3xyC9.s 			page 86
+ARM GAS  /tmp/cclKSaWM.s 			page 86
 
 
  1822 00d4 2268     		ldr	r2, [r4]
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  773:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       }
  1862              		.loc 1 773 9 is_stmt 0 view .LVU558
  1863 0104 42F00102 		orr	r2, r2, #1
-ARM GAS  /tmp/ccF3xyC9.s 			page 87
+ARM GAS  /tmp/cclKSaWM.s 			page 87
 
 
  1864 0108 1A60     		str	r2, [r3]
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  799:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   uint32_t tmpccer;
  1915              		.loc 1 799 3 is_stmt 1 view .LVU564
  1916              	.LVL120:
-ARM GAS  /tmp/ccF3xyC9.s 			page 88
+ARM GAS  /tmp/cclKSaWM.s 			page 88
 
 
  800:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  1956 0032 DA68     		ldr	r2, [r3, #12]
  1957 0034 22F08002 		bic	r2, r2, #128
  1958 0038 DA60     		str	r2, [r3, #12]
-ARM GAS  /tmp/ccF3xyC9.s 			page 89
+ARM GAS  /tmp/cclKSaWM.s 			page 89
 
 
  1959              	.L143:
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2000              		.loc 1 852 5 is_stmt 0 discriminator 1 view .LVU592
  2001 0078 0123     		movs	r3, #1
  2002 007a 84F84430 		strb	r3, [r4, #68]
-ARM GAS  /tmp/ccF3xyC9.s 			page 90
+ARM GAS  /tmp/cclKSaWM.s 			page 90
 
 
  2003 007e 0020     		movs	r0, #0
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2045 00b2 0020     		movs	r0, #0
  2046 00b4 E4E7     		b	.L141
  2047              	.L152:
-ARM GAS  /tmp/ccF3xyC9.s 			page 91
+ARM GAS  /tmp/cclKSaWM.s 			page 91
 
 
  852:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2094 0008 0029     		cmp	r1, #0
  2095 000a 60D1     		bne	.L154
  882:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
-ARM GAS  /tmp/ccF3xyC9.s 			page 92
+ARM GAS  /tmp/cclKSaWM.s 			page 92
 
 
  2096              		.loc 1 882 7 discriminator 1 view .LVU615
@@ -5518,7 +5518,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2137              		.loc 1 902 3 is_stmt 1 view .LVU628
  2138              	.L164:
  907:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       htim->hdma[TIM_DMA_ID_CC1]->XferHalfCpltCallback = TIM_DMADelayPulseHalfCplt;
-ARM GAS  /tmp/ccF3xyC9.s 			page 93
+ARM GAS  /tmp/cclKSaWM.s 			page 93
 
 
  2139              		.loc 1 907 7 view .LVU629
@@ -5578,7 +5578,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2177              		.loc 1 972 3 view .LVU645
  2178              	.L169:
  975:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 94
+ARM GAS  /tmp/cclKSaWM.s 			page 94
 
 
  2179              		.loc 1 975 5 view .LVU646
@@ -5638,7 +5638,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2223              	.L154:
  882:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
  2224              		.loc 1 882 46 is_stmt 0 discriminator 2 view .LVU657
-ARM GAS  /tmp/ccF3xyC9.s 			page 95
+ARM GAS  /tmp/cclKSaWM.s 			page 95
 
 
  2225 00ce 0429     		cmp	r1, #4
@@ -5698,7 +5698,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2269 0108 94F84720 		ldrb	r2, [r4, #71]	@ zero_extendqisi2
  2270              	.LVL144:
  886:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
-ARM GAS  /tmp/ccF3xyC9.s 			page 96
+ARM GAS  /tmp/cclKSaWM.s 			page 96
 
 
  2271              		.loc 1 886 51 discriminator 8 view .LVU668
@@ -5758,7 +5758,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2317 0150 43E0     		b	.L158
  2318              	.L187:
  894:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     }
-ARM GAS  /tmp/ccF3xyC9.s 			page 97
+ARM GAS  /tmp/cclKSaWM.s 			page 97
 
 
  2319              		.loc 1 894 7 is_stmt 0 discriminator 3 view .LVU677
@@ -5818,7 +5818,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2357 017a 2268     		ldr	r2, [r4]
  2358 017c D368     		ldr	r3, [r2, #12]
  2359 017e 43F48063 		orr	r3, r3, #1024
-ARM GAS  /tmp/ccF3xyC9.s 			page 98
+ARM GAS  /tmp/cclKSaWM.s 			page 98
 
 
  2360 0182 D360     		str	r3, [r2, #12]
@@ -5878,7 +5878,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2397 01a4 E06A     		ldr	r0, [r4, #44]
  2398 01a6 FFF7FEFF 		bl	HAL_DMA_Start_IT
  2399              	.LVL153:
-ARM GAS  /tmp/ccF3xyC9.s 			page 99
+ARM GAS  /tmp/cclKSaWM.s 			page 99
 
 
  956:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****                            Length) != HAL_OK)
@@ -5938,7 +5938,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2440              		.loc 1 899 12 view .LVU724
  2441 01d8 0120     		movs	r0, #1
  2442              	.LVL158:
-ARM GAS  /tmp/ccF3xyC9.s 			page 100
+ARM GAS  /tmp/cclKSaWM.s 			page 100
 
 
  2443              	.L158:
@@ -5998,7 +5998,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2493              	HAL_TIMEx_OCN_Stop_DMA:
  2494              	.LVL162:
  2495              	.LFB145:
-ARM GAS  /tmp/ccF3xyC9.s 			page 101
+ARM GAS  /tmp/cclKSaWM.s 			page 101
 
 
 1011:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
@@ -6058,7 +6058,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2538 0026 2068     		ldr	r0, [r4]
  2539 0028 FFF7FEFF 		bl	TIM_CCxNChannelCmd
  2540              	.LVL166:
-ARM GAS  /tmp/ccF3xyC9.s 			page 102
+ARM GAS  /tmp/cclKSaWM.s 			page 102
 
 
 1054:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -6118,7 +6118,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2583              	.L194:
  2584              	.LVL167:
 1064:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** }
-ARM GAS  /tmp/ccF3xyC9.s 			page 103
+ARM GAS  /tmp/cclKSaWM.s 			page 103
 
 
  2585              		.loc 1 1064 3 is_stmt 1 view .LVU755
@@ -6178,7 +6178,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2625 009a 06D0     		beq	.L203
 1060:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
  2626              		.loc 1 1060 5 discriminator 4 view .LVU770
-ARM GAS  /tmp/ccF3xyC9.s 			page 104
+ARM GAS  /tmp/cclKSaWM.s 			page 104
 
 
  2627 009c 082D     		cmp	r5, #8
@@ -6238,7 +6238,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2676 0002 0446     		mov	r4, r0
 1102:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  2677              		.loc 1 1102 3 is_stmt 1 view .LVU778
-ARM GAS  /tmp/ccF3xyC9.s 			page 105
+ARM GAS  /tmp/cclKSaWM.s 			page 105
 
 
 1105:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -6298,7 +6298,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2718              		.loc 1 1123 3 view .LVU792
 1123:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
  2719              		.loc 1 1123 7 is_stmt 0 view .LVU793
-ARM GAS  /tmp/ccF3xyC9.s 			page 106
+ARM GAS  /tmp/cclKSaWM.s 			page 106
 
 
  2720 0036 2368     		ldr	r3, [r4]
@@ -6358,7 +6358,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2762 007c 013B     		subs	r3, r3, #1
  2763 007e 18BF     		it	ne
  2764 0080 0123     		movne	r3, #1
-ARM GAS  /tmp/ccF3xyC9.s 			page 107
+ARM GAS  /tmp/cclKSaWM.s 			page 107
 
 
  2765 0082 C7E7     		b	.L207
@@ -6418,7 +6418,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1125:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     if (!IS_TIM_SLAVEMODE_TRIGGER_ENABLED(tmpsmcr))
  2808              		.loc 1 1125 13 view .LVU817
  2809 00be 0A4A     		ldr	r2, .L225+4
-ARM GAS  /tmp/ccF3xyC9.s 			page 108
+ARM GAS  /tmp/cclKSaWM.s 			page 108
 
 
  2810 00c0 0A40     		ands	r2, r2, r1
@@ -6478,7 +6478,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2856              		.thumb
  2857              		.thumb_func
  2859              	HAL_TIMEx_PWMN_Stop:
-ARM GAS  /tmp/ccF3xyC9.s 			page 109
+ARM GAS  /tmp/cclKSaWM.s 			page 109
 
 
  2860              	.LVL188:
@@ -6538,7 +6538,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1162:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  2903              		.loc 1 1162 3 view .LVU838
  2904 002c 2368     		ldr	r3, [r4]
-ARM GAS  /tmp/ccF3xyC9.s 			page 110
+ARM GAS  /tmp/cclKSaWM.s 			page 110
 
 
  2905 002e 196A     		ldr	r1, [r3, #32]
@@ -6598,7 +6598,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1165:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  2948              		.loc 1 1165 3 discriminator 6 view .LVU850
  2949 006e 0123     		movs	r3, #1
-ARM GAS  /tmp/ccF3xyC9.s 			page 111
+ARM GAS  /tmp/cclKSaWM.s 			page 111
 
 
  2950 0070 84F84630 		strb	r3, [r4, #70]
@@ -6658,7 +6658,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  2995 0014 002B     		cmp	r3, #0
  2996 0016 7AD1     		bne	.L252
 1197:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 112
+ARM GAS  /tmp/cclKSaWM.s 			page 112
 
 
  2997              		.loc 1 1197 3 is_stmt 1 view .LVU862
@@ -6718,7 +6718,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3038 004e 9342     		cmp	r3, r2
  3039 0050 4FD0     		beq	.L250
 1239:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     {
-ARM GAS  /tmp/ccF3xyC9.s 			page 113
+ARM GAS  /tmp/cclKSaWM.s 			page 113
 
 
  3040              		.loc 1 1239 9 discriminator 1 view .LVU876
@@ -6778,7 +6778,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3083              		.loc 1 1191 46 discriminator 4 view .LVU887
  3084 009c 013B     		subs	r3, r3, #1
  3085 009e 18BF     		it	ne
-ARM GAS  /tmp/ccF3xyC9.s 			page 114
+ARM GAS  /tmp/cclKSaWM.s 			page 114
 
 
  3086 00a0 0123     		movne	r3, #1
@@ -6838,7 +6838,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3129              		.loc 1 1212 7 view .LVU898
 1227:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
  3130              		.loc 1 1227 3 view .LVU899
-ARM GAS  /tmp/ccF3xyC9.s 			page 115
+ARM GAS  /tmp/cclKSaWM.s 			page 115
 
 
  3131 00de A5E7     		b	.L249
@@ -6898,7 +6898,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1193:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
  3172              		.loc 1 1193 12 view .LVU913
  3173 010e 0120     		movs	r0, #1
-ARM GAS  /tmp/ccF3xyC9.s 			page 116
+ARM GAS  /tmp/cclKSaWM.s 			page 116
 
 
  3174              	.LVL205:
@@ -6958,7 +6958,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3222              		.loc 1 1276 3 view .LVU921
  3223 0006 0429     		cmp	r1, #4
  3224 0008 3BD0     		beq	.L264
-ARM GAS  /tmp/ccF3xyC9.s 			page 117
+ARM GAS  /tmp/cclKSaWM.s 			page 117
 
 
  3225 000a 0829     		cmp	r1, #8
@@ -7018,7 +7018,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3265 003a 2368     		ldr	r3, [r4]
  3266 003c 196A     		ldr	r1, [r3, #32]
  3267              	.LVL213:
-ARM GAS  /tmp/ccF3xyC9.s 			page 118
+ARM GAS  /tmp/cclKSaWM.s 			page 118
 
 
 1317:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -7078,7 +7078,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1328:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  3310              		.loc 1 1328 1 is_stmt 0 view .LVU948
  3311 0080 38BD     		pop	{r3, r4, r5, pc}
-ARM GAS  /tmp/ccF3xyC9.s 			page 119
+ARM GAS  /tmp/cclKSaWM.s 			page 119
 
 
  3312              	.LVL215:
@@ -7138,7 +7138,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3355 00be DFE7     		b	.L266
  3356              	.LVL217:
  3357              	.L274:
-ARM GAS  /tmp/ccF3xyC9.s 			page 120
+ARM GAS  /tmp/cclKSaWM.s 			page 120
 
 
 1276:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
@@ -7198,7 +7198,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3403 0010 0228     		cmp	r0, #2
  3404 0012 14BF     		ite	ne
  3405 0014 0020     		movne	r0, #0
-ARM GAS  /tmp/ccF3xyC9.s 			page 121
+ARM GAS  /tmp/cclKSaWM.s 			page 121
 
 
  3406 0016 0120     		moveq	r0, #1
@@ -7258,7 +7258,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3445              		.loc 1 1378 52 view .LVU985
  3446 004c 6A49     		ldr	r1, .L314
  3447              	.LVL223:
-ARM GAS  /tmp/ccF3xyC9.s 			page 122
+ARM GAS  /tmp/cclKSaWM.s 			page 122
 
 
 1378:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       htim->hdma[TIM_DMA_ID_CC1]->XferHalfCpltCallback = TIM_DMADelayPulseHalfCplt;
@@ -7318,7 +7318,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3487              	.LVL225:
 1449:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  3488              		.loc 1 1449 5 view .LVU1001
-ARM GAS  /tmp/ccF3xyC9.s 			page 123
+ARM GAS  /tmp/cclKSaWM.s 			page 123
 
 
  3489 0082 2268     		ldr	r2, [r4]
@@ -7378,7 +7378,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3532 00d4 0DD0     		beq	.L309
 1353:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
  3533              		.loc 1 1353 7 discriminator 8 view .LVU1013
-ARM GAS  /tmp/ccF3xyC9.s 			page 124
+ARM GAS  /tmp/cclKSaWM.s 			page 124
 
 
  3534 00d6 90F84700 		ldrb	r0, [r0, #71]	@ zero_extendqisi2
@@ -7438,7 +7438,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3579 0114 8BE7     		b	.L285
  3580              	.LVL233:
  3581              	.L310:
-ARM GAS  /tmp/ccF3xyC9.s 			page 125
+ARM GAS  /tmp/cclKSaWM.s 			page 125
 
 
 1357:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
@@ -7498,7 +7498,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3626              	.L291:
 1399:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       htim->hdma[TIM_DMA_ID_CC2]->XferHalfCpltCallback = TIM_DMADelayPulseHalfCplt;
  3627              		.loc 1 1399 7 view .LVU1033
-ARM GAS  /tmp/ccF3xyC9.s 			page 126
+ARM GAS  /tmp/cclKSaWM.s 			page 126
 
 
 1399:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       htim->hdma[TIM_DMA_ID_CC2]->XferHalfCpltCallback = TIM_DMADelayPulseHalfCplt;
@@ -7558,7 +7558,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3666 0184 78E7     		b	.L294
  3667              	.LVL239:
  3668              	.L313:
-ARM GAS  /tmp/ccF3xyC9.s 			page 127
+ARM GAS  /tmp/cclKSaWM.s 			page 127
 
 
 1365:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     }
@@ -7618,7 +7618,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3706 01ac 2268     		ldr	r2, [r4]
  3707 01ae D368     		ldr	r3, [r2, #12]
  3708 01b0 43F40063 		orr	r3, r3, #2048
-ARM GAS  /tmp/ccF3xyC9.s 			page 128
+ARM GAS  /tmp/cclKSaWM.s 			page 128
 
 
  3709 01b4 D360     		str	r3, [r2, #12]
@@ -7678,7 +7678,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3750              	.L299:
 1361:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****     }
  3751              		.loc 1 1361 14 view .LVU1080
-ARM GAS  /tmp/ccF3xyC9.s 			page 129
+ARM GAS  /tmp/cclKSaWM.s 			page 129
 
 
  3752 01dc 0120     		movs	r0, #1
@@ -7738,7 +7738,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1482:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
  3803              		.loc 1 1482 1 is_stmt 0 view .LVU1086
  3804 0000 38B5     		push	{r3, r4, r5, lr}
-ARM GAS  /tmp/ccF3xyC9.s 			page 130
+ARM GAS  /tmp/cclKSaWM.s 			page 130
 
 
  3805              	.LCFI25:
@@ -7798,7 +7798,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3847 002e 196A     		ldr	r1, [r3, #32]
  3848 0030 41F21112 		movw	r2, #4369
  3849 0034 1142     		tst	r1, r2
-ARM GAS  /tmp/ccF3xyC9.s 			page 131
+ARM GAS  /tmp/cclKSaWM.s 			page 131
 
 
  3850 0036 08D1     		bne	.L321
@@ -7858,7 +7858,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3892              	.L317:
 1501:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       (void)HAL_DMA_Abort_IT(htim->hdma[TIM_DMA_ID_CC2]);
  3893              		.loc 1 1501 7 is_stmt 1 view .LVU1111
-ARM GAS  /tmp/ccF3xyC9.s 			page 132
+ARM GAS  /tmp/cclKSaWM.s 			page 132
 
 
  3894 0074 0268     		ldr	r2, [r0]
@@ -7918,7 +7918,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3934 00a2 84F84730 		strb	r3, [r4, #71]
  3935 00a6 0020     		movs	r0, #0
  3936 00a8 E3E7     		b	.L319
-ARM GAS  /tmp/ccF3xyC9.s 			page 133
+ARM GAS  /tmp/cclKSaWM.s 			page 133
 
 
  3937              	.L328:
@@ -7978,7 +7978,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  3985 0006 D1B9     		cbnz	r1, .L333
 1574:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   HAL_TIM_ChannelStateTypeDef channel_1_state = TIM_CHANNEL_STATE_GET(htim, TIM_CHANNEL_1);
  3986              		.loc 1 1574 77 discriminator 1 view .LVU1134
-ARM GAS  /tmp/ccF3xyC9.s 			page 134
+ARM GAS  /tmp/cclKSaWM.s 			page 134
 
 
  3987 0008 0425     		movs	r5, #4
@@ -8038,7 +8038,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4026              	.LVL270:
 1589:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
  4027              		.loc 1 1589 12 view .LVU1150
-ARM GAS  /tmp/ccF3xyC9.s 			page 135
+ARM GAS  /tmp/cclKSaWM.s 			page 135
 
 
  4028 003c 1CE0     		b	.L332
@@ -8098,7 +8098,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1606:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** }
  4070              		.loc 1 1606 3 view .LVU1163
 1606:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** }
-ARM GAS  /tmp/ccF3xyC9.s 			page 136
+ARM GAS  /tmp/cclKSaWM.s 			page 136
 
 
  4071              		.loc 1 1606 10 is_stmt 0 view .LVU1164
@@ -8158,7 +8158,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1623:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  4119              		.loc 1 1623 77 discriminator 1 view .LVU1173
  4120 0008 0425     		movs	r5, #4
-ARM GAS  /tmp/ccF3xyC9.s 			page 137
+ARM GAS  /tmp/cclKSaWM.s 			page 137
 
 
  4121              	.L340:
@@ -8218,7 +8218,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4163 0046 196A     		ldr	r1, [r3, #32]
  4164 0048 40F24442 		movw	r2, #1092
  4165 004c 1142     		tst	r1, r2
-ARM GAS  /tmp/ccF3xyC9.s 			page 138
+ARM GAS  /tmp/cclKSaWM.s 			page 138
 
 
  4166 004e 03D1     		bne	.L342
@@ -8278,7 +8278,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4211              		.cfi_def_cfa_offset 16
  4212              		.cfi_offset 4, -16
  4213              		.cfi_offset 5, -12
-ARM GAS  /tmp/ccF3xyC9.s 			page 139
+ARM GAS  /tmp/cclKSaWM.s 			page 139
 
 
  4214              		.cfi_offset 6, -8
@@ -8338,7 +8338,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1674:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****       || (complementary_channel_2_state != HAL_TIM_CHANNEL_STATE_READY))
  4253              		.loc 1 1674 7 view .LVU1212
  4254 0030 012A     		cmp	r2, #1
-ARM GAS  /tmp/ccF3xyC9.s 			page 140
+ARM GAS  /tmp/cclKSaWM.s 			page 140
 
 
  4255 0032 2CD1     		bne	.L350
@@ -8398,7 +8398,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4296 006a 3146     		mov	r1, r6
  4297              	.LVL300:
 1693:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   TIM_CCxChannelCmd(htim->Instance, input_channel, TIM_CCx_ENABLE);
-ARM GAS  /tmp/ccF3xyC9.s 			page 141
+ARM GAS  /tmp/cclKSaWM.s 			page 141
 
 
  4298              		.loc 1 1693 3 is_stmt 0 view .LVU1226
@@ -8458,7 +8458,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4345              	.LVL308:
  4346              	.LFB155:
 1716:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   uint32_t input_channel = (OutputChannel == TIM_CHANNEL_1) ? TIM_CHANNEL_2 : TIM_CHANNEL_1;
-ARM GAS  /tmp/ccF3xyC9.s 			page 142
+ARM GAS  /tmp/cclKSaWM.s 			page 142
 
 
  4347              		.loc 1 1716 1 is_stmt 1 view -0
@@ -8518,7 +8518,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4391              	.LVL312:
 1733:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  4392              		.loc 1 1733 3 view .LVU1247
-ARM GAS  /tmp/ccF3xyC9.s 			page 143
+ARM GAS  /tmp/cclKSaWM.s 			page 143
 
 
 1733:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -8578,7 +8578,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1742:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  4435              		.loc 1 1742 3 view .LVU1260
  4436 007a 84F84530 		strb	r3, [r4, #69]
-ARM GAS  /tmp/ccF3xyC9.s 			page 144
+ARM GAS  /tmp/cclKSaWM.s 			page 144
 
 
 1745:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** }
@@ -8638,7 +8638,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4481 000c 0120     		movs	r0, #1
  4482 000e 83F83C00 		strb	r0, [r3, #60]
 1802:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 145
+ARM GAS  /tmp/cclKSaWM.s 			page 145
 
 
  4483              		.loc 1 1802 3 view .LVU1273
@@ -8698,7 +8698,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4521 003a 1868     		ldr	r0, [r3]
 1815:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   htim->Instance->CR2 |= CommutationSource;
  4522              		.loc 1 1815 17 view .LVU1290
-ARM GAS  /tmp/ccF3xyC9.s 			page 146
+ARM GAS  /tmp/cclKSaWM.s 			page 146
 
 
  4523 003c 4168     		ldr	r1, [r0, #4]
@@ -8758,7 +8758,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1827:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  4564              		.loc 1 1827 1 view .LVU1304
  4565 006c 3029     		cmp	r1, #48
-ARM GAS  /tmp/ccF3xyC9.s 			page 147
+ARM GAS  /tmp/cclKSaWM.s 			page 147
 
 
  4566 006e DFD1     		bne	.L364
@@ -8818,7 +8818,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4611 000c 0120     		movs	r0, #1
  4612 000e 83F83C00 		strb	r0, [r3, #60]
 1858:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 148
+ARM GAS  /tmp/cclKSaWM.s 			page 148
 
 
  4613              		.loc 1 1858 3 view .LVU1316
@@ -8878,7 +8878,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4651 003a 1868     		ldr	r0, [r3]
 1871:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   htim->Instance->CR2 |= CommutationSource;
  4652              		.loc 1 1871 17 view .LVU1333
-ARM GAS  /tmp/ccF3xyC9.s 			page 149
+ARM GAS  /tmp/cclKSaWM.s 			page 149
 
 
  4653 003c 4168     		ldr	r1, [r0, #4]
@@ -8938,7 +8938,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1883:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  4694              		.loc 1 1883 1 view .LVU1347
  4695 006c 3029     		cmp	r1, #48
-ARM GAS  /tmp/ccF3xyC9.s 			page 150
+ARM GAS  /tmp/cclKSaWM.s 			page 150
 
 
  4696 006e DFD1     		bne	.L374
@@ -8998,7 +8998,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4741 000c 0120     		movs	r0, #1
  4742 000e 83F83C00 		strb	r0, [r3, #60]
 1915:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 151
+ARM GAS  /tmp/cclKSaWM.s 			page 151
 
 
  4743              		.loc 1 1915 3 view .LVU1359
@@ -9058,7 +9058,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4781 003a 1868     		ldr	r0, [r3]
 1928:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   htim->Instance->CR2 |= CommutationSource;
  4782              		.loc 1 1928 17 view .LVU1376
-ARM GAS  /tmp/ccF3xyC9.s 			page 152
+ARM GAS  /tmp/cclKSaWM.s 			page 152
 
 
  4783 003c 4168     		ldr	r1, [r0, #4]
@@ -9118,7 +9118,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4820              		.loc 1 1942 3 view .LVU1393
  4821 0068 1968     		ldr	r1, [r3]
  4822 006a CA68     		ldr	r2, [r1, #12]
-ARM GAS  /tmp/ccF3xyC9.s 			page 153
+ARM GAS  /tmp/cclKSaWM.s 			page 153
 
 
  4823 006c 42F40052 		orr	r2, r2, #8192
@@ -9178,7 +9178,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4871              	.LVL329:
  4872              	.LFB159:
 1959:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   uint32_t tmpcr2;
-ARM GAS  /tmp/ccF3xyC9.s 			page 154
+ARM GAS  /tmp/cclKSaWM.s 			page 154
 
 
  4873              		.loc 1 1959 1 is_stmt 1 view -0
@@ -9238,7 +9238,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 1978:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  4911              		.loc 1 1978 11 is_stmt 0 view .LVU1419
  4912 001c 8468     		ldr	r4, [r0, #8]
-ARM GAS  /tmp/ccF3xyC9.s 			page 155
+ARM GAS  /tmp/cclKSaWM.s 			page 155
 
 
  4913              	.LVL332:
@@ -9298,7 +9298,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4950 003e 1A68     		ldr	r2, [r3]
  4951              	.LVL337:
 2002:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   {
-ARM GAS  /tmp/ccF3xyC9.s 			page 156
+ARM GAS  /tmp/cclKSaWM.s 			page 156
 
 
  4952              		.loc 1 2002 6 view .LVU1437
@@ -9358,7 +9358,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  4993              	.L397:
 2014:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  4994              		.loc 1 2014 3 is_stmt 1 view .LVU1451
-ARM GAS  /tmp/ccF3xyC9.s 			page 157
+ARM GAS  /tmp/cclKSaWM.s 			page 157
 
 
 2014:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -9418,7 +9418,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2039:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   assert_param(IS_TIM_OSSR_STATE(sBreakDeadTimeConfig->OffStateRunMode));
  5041              		.loc 1 2039 3 view .LVU1462
 2040:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   assert_param(IS_TIM_OSSI_STATE(sBreakDeadTimeConfig->OffStateIDLEMode));
-ARM GAS  /tmp/ccF3xyC9.s 			page 158
+ARM GAS  /tmp/cclKSaWM.s 			page 158
 
 
  5042              		.loc 1 2040 3 view .LVU1463
@@ -9478,7 +9478,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  5079              	.LVL350:
 2060:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   MODIFY_REG(tmpbdtr, TIM_BDTR_OSSR, sBreakDeadTimeConfig->OffStateRunMode);
  5080              		.loc 1 2060 3 is_stmt 0 view .LVU1481
-ARM GAS  /tmp/ccF3xyC9.s 			page 159
+ARM GAS  /tmp/cclKSaWM.s 			page 159
 
 
  5081 0020 4868     		ldr	r0, [r1, #4]
@@ -9538,7 +9538,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2066:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** #endif /* TIM_BDTR_BKF */
  5122              		.loc 1 2066 3 is_stmt 1 view .LVU1495
  5123 0044 23F47023 		bic	r3, r3, #983040
-ARM GAS  /tmp/ccF3xyC9.s 			page 160
+ARM GAS  /tmp/cclKSaWM.s 			page 160
 
 
  5124              	.LVL365:
@@ -9598,7 +9598,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  5163 0070 23F00073 		bic	r3, r3, #33554432
  5164              	.LVL373:
 2080:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   }
-ARM GAS  /tmp/ccF3xyC9.s 			page 161
+ARM GAS  /tmp/cclKSaWM.s 			page 161
 
 
  5165              		.loc 1 2080 5 is_stmt 0 view .LVU1511
@@ -9658,7 +9658,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2178:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  5211              		.loc 1 2178 1 is_stmt 1 view -0
  5212              		.cfi_startproc
-ARM GAS  /tmp/ccF3xyC9.s 			page 162
+ARM GAS  /tmp/cclKSaWM.s 			page 162
 
 
  5213              		@ args = 0, pretend = 0, frame = 0
@@ -9718,7 +9718,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  5254              		.thumb
  5255              		.thumb_func
  5257              	HAL_TIMEx_GroupChannel5:
-ARM GAS  /tmp/ccF3xyC9.s 			page 163
+ARM GAS  /tmp/cclKSaWM.s 			page 163
 
 
  5258              	.LVL382:
@@ -9778,7 +9778,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
 2220:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
  5296              		.loc 1 2220 17 view .LVU1553
  5297 0022 A36D     		ldr	r3, [r4, #88]
-ARM GAS  /tmp/ccF3xyC9.s 			page 164
+ARM GAS  /tmp/cclKSaWM.s 			page 164
 
 
 2220:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -9838,7 +9838,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  5342              		@ frame_needed = 0, uses_anonymous_args = 0
  5343              		@ link register save eliminated.
 2259:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
-ARM GAS  /tmp/ccF3xyC9.s 			page 165
+ARM GAS  /tmp/cclKSaWM.s 			page 165
 
 
  5344              		.loc 1 2259 3 view .LVU1566
@@ -9898,7 +9898,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  5393              	HAL_TIMEx_CommutHalfCpltCallback:
  5394              	.LVL390:
  5395              	.LFB164:
-ARM GAS  /tmp/ccF3xyC9.s 			page 166
+ARM GAS  /tmp/cclKSaWM.s 			page 166
 
 
 2271:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c ****   /* Prevent unused argument(s) compilation warning */
@@ -9958,7 +9958,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  5441              	.LFE170:
  5443              		.section	.text.HAL_TIMEx_BreakCallback,"ax",%progbits
  5444              		.align	1
-ARM GAS  /tmp/ccF3xyC9.s 			page 167
+ARM GAS  /tmp/cclKSaWM.s 			page 167
 
 
  5445              		.weak	HAL_TIMEx_BreakCallback
@@ -10018,7 +10018,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  5497              		@ args = 0, pretend = 0, frame = 0
  5498              		@ frame_needed = 0, uses_anonymous_args = 0
  5499              		@ link register save eliminated.
-ARM GAS  /tmp/ccF3xyC9.s 			page 168
+ARM GAS  /tmp/cclKSaWM.s 			page 168
 
 
 2337:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** }
@@ -10078,7 +10078,7 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  5543              		.loc 1 2357 19 discriminator 8 view .LVU1606
  5544 0012 90F84700 		ldrb	r0, [r0, #71]	@ zero_extendqisi2
  5545              	.LVL401:
-ARM GAS  /tmp/ccF3xyC9.s 			page 169
+ARM GAS  /tmp/cclKSaWM.s 			page 169
 
 
 2357:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal_tim_ex.c **** 
@@ -10122,114 +10122,114 @@ ARM GAS  /tmp/ccF3xyC9.s 			page 1
  5578              		.file 7 "Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_dma.h"
  5579              		.file 8 "Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_tim.h"
  5580              		.file 9 "Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_tim_ex.h"
-ARM GAS  /tmp/ccF3xyC9.s 			page 170
+ARM GAS  /tmp/cclKSaWM.s 			page 170
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32f3xx_hal_tim_ex.c
-     /tmp/ccF3xyC9.s:21     .text.TIM_CCxNChannelCmd:00000000 $t
-     /tmp/ccF3xyC9.s:26     .text.TIM_CCxNChannelCmd:00000000 TIM_CCxNChannelCmd
-     /tmp/ccF3xyC9.s:64     .text.TIM_DMAErrorCCxN:00000000 $t
-     /tmp/ccF3xyC9.s:69     .text.TIM_DMAErrorCCxN:00000000 TIM_DMAErrorCCxN
-     /tmp/ccF3xyC9.s:149    .text.TIM_DMADelayPulseNCplt:00000000 $t
-     /tmp/ccF3xyC9.s:154    .text.TIM_DMADelayPulseNCplt:00000000 TIM_DMADelayPulseNCplt
-     /tmp/ccF3xyC9.s:253    .text.HAL_TIMEx_HallSensor_MspInit:00000000 $t
-     /tmp/ccF3xyC9.s:259    .text.HAL_TIMEx_HallSensor_MspInit:00000000 HAL_TIMEx_HallSensor_MspInit
-     /tmp/ccF3xyC9.s:274    .text.HAL_TIMEx_HallSensor_Init:00000000 $t
-     /tmp/ccF3xyC9.s:280    .text.HAL_TIMEx_HallSensor_Init:00000000 HAL_TIMEx_HallSensor_Init
-     /tmp/ccF3xyC9.s:498    .text.HAL_TIMEx_HallSensor_MspDeInit:00000000 $t
-     /tmp/ccF3xyC9.s:504    .text.HAL_TIMEx_HallSensor_MspDeInit:00000000 HAL_TIMEx_HallSensor_MspDeInit
-     /tmp/ccF3xyC9.s:519    .text.HAL_TIMEx_HallSensor_DeInit:00000000 $t
-     /tmp/ccF3xyC9.s:525    .text.HAL_TIMEx_HallSensor_DeInit:00000000 HAL_TIMEx_HallSensor_DeInit
-     /tmp/ccF3xyC9.s:595    .text.HAL_TIMEx_HallSensor_Start:00000000 $t
-     /tmp/ccF3xyC9.s:601    .text.HAL_TIMEx_HallSensor_Start:00000000 HAL_TIMEx_HallSensor_Start
-     /tmp/ccF3xyC9.s:757    .text.HAL_TIMEx_HallSensor_Start:000000b4 $d
-     /tmp/ccF3xyC9.s:763    .text.HAL_TIMEx_HallSensor_Stop:00000000 $t
-     /tmp/ccF3xyC9.s:769    .text.HAL_TIMEx_HallSensor_Stop:00000000 HAL_TIMEx_HallSensor_Stop
-     /tmp/ccF3xyC9.s:828    .text.HAL_TIMEx_HallSensor_Start_IT:00000000 $t
-     /tmp/ccF3xyC9.s:834    .text.HAL_TIMEx_HallSensor_Start_IT:00000000 HAL_TIMEx_HallSensor_Start_IT
-     /tmp/ccF3xyC9.s:998    .text.HAL_TIMEx_HallSensor_Start_IT:000000c0 $d
-     /tmp/ccF3xyC9.s:1004   .text.HAL_TIMEx_HallSensor_Stop_IT:00000000 $t
-     /tmp/ccF3xyC9.s:1010   .text.HAL_TIMEx_HallSensor_Stop_IT:00000000 HAL_TIMEx_HallSensor_Stop_IT
-     /tmp/ccF3xyC9.s:1074   .text.HAL_TIMEx_HallSensor_Start_DMA:00000000 $t
-     /tmp/ccF3xyC9.s:1080   .text.HAL_TIMEx_HallSensor_Start_DMA:00000000 HAL_TIMEx_HallSensor_Start_DMA
-     /tmp/ccF3xyC9.s:1274   .text.HAL_TIMEx_HallSensor_Start_DMA:000000d4 $d
-     /tmp/ccF3xyC9.s:1283   .text.HAL_TIMEx_HallSensor_Stop_DMA:00000000 $t
-     /tmp/ccF3xyC9.s:1289   .text.HAL_TIMEx_HallSensor_Stop_DMA:00000000 HAL_TIMEx_HallSensor_Stop_DMA
-     /tmp/ccF3xyC9.s:1354   .text.HAL_TIMEx_OCN_Start:00000000 $t
-     /tmp/ccF3xyC9.s:1360   .text.HAL_TIMEx_OCN_Start:00000000 HAL_TIMEx_OCN_Start
-     /tmp/ccF3xyC9.s:1544   .text.HAL_TIMEx_OCN_Start:000000e4 $d
-     /tmp/ccF3xyC9.s:1550   .text.HAL_TIMEx_OCN_Stop:00000000 $t
-     /tmp/ccF3xyC9.s:1556   .text.HAL_TIMEx_OCN_Stop:00000000 HAL_TIMEx_OCN_Stop
-     /tmp/ccF3xyC9.s:1653   .text.HAL_TIMEx_OCN_Start_IT:00000000 $t
-     /tmp/ccF3xyC9.s:1659   .text.HAL_TIMEx_OCN_Start_IT:00000000 HAL_TIMEx_OCN_Start_IT
-     /tmp/ccF3xyC9.s:1886   .text.HAL_TIMEx_OCN_Start_IT:0000011c $d
-     /tmp/ccF3xyC9.s:1892   .text.HAL_TIMEx_OCN_Stop_IT:00000000 $t
-     /tmp/ccF3xyC9.s:1898   .text.HAL_TIMEx_OCN_Stop_IT:00000000 HAL_TIMEx_OCN_Stop_IT
-     /tmp/ccF3xyC9.s:2064   .text.HAL_TIMEx_OCN_Start_DMA:00000000 $t
-     /tmp/ccF3xyC9.s:2070   .text.HAL_TIMEx_OCN_Start_DMA:00000000 HAL_TIMEx_OCN_Start_DMA
-     /tmp/ccF3xyC9.s:2478   .text.HAL_TIMEx_OCN_Start_DMA:000001f8 $d
-     /tmp/ccF3xyC9.s:2487   .text.HAL_TIMEx_OCN_Stop_DMA:00000000 $t
-     /tmp/ccF3xyC9.s:2493   .text.HAL_TIMEx_OCN_Stop_DMA:00000000 HAL_TIMEx_OCN_Stop_DMA
-     /tmp/ccF3xyC9.s:2657   .text.HAL_TIMEx_PWMN_Start:00000000 $t
-     /tmp/ccF3xyC9.s:2663   .text.HAL_TIMEx_PWMN_Start:00000000 HAL_TIMEx_PWMN_Start
-     /tmp/ccF3xyC9.s:2847   .text.HAL_TIMEx_PWMN_Start:000000e4 $d
-     /tmp/ccF3xyC9.s:2853   .text.HAL_TIMEx_PWMN_Stop:00000000 $t
-     /tmp/ccF3xyC9.s:2859   .text.HAL_TIMEx_PWMN_Stop:00000000 HAL_TIMEx_PWMN_Stop
-     /tmp/ccF3xyC9.s:2956   .text.HAL_TIMEx_PWMN_Start_IT:00000000 $t
-     /tmp/ccF3xyC9.s:2962   .text.HAL_TIMEx_PWMN_Start_IT:00000000 HAL_TIMEx_PWMN_Start_IT
-     /tmp/ccF3xyC9.s:3189   .text.HAL_TIMEx_PWMN_Start_IT:0000011c $d
-     /tmp/ccF3xyC9.s:3195   .text.HAL_TIMEx_PWMN_Stop_IT:00000000 $t
-     /tmp/ccF3xyC9.s:3201   .text.HAL_TIMEx_PWMN_Stop_IT:00000000 HAL_TIMEx_PWMN_Stop_IT
-     /tmp/ccF3xyC9.s:3367   .text.HAL_TIMEx_PWMN_Start_DMA:00000000 $t
-ARM GAS  /tmp/ccF3xyC9.s 			page 171
+     /tmp/cclKSaWM.s:21     .text.TIM_CCxNChannelCmd:00000000 $t
+     /tmp/cclKSaWM.s:26     .text.TIM_CCxNChannelCmd:00000000 TIM_CCxNChannelCmd
+     /tmp/cclKSaWM.s:64     .text.TIM_DMAErrorCCxN:00000000 $t
+     /tmp/cclKSaWM.s:69     .text.TIM_DMAErrorCCxN:00000000 TIM_DMAErrorCCxN
+     /tmp/cclKSaWM.s:149    .text.TIM_DMADelayPulseNCplt:00000000 $t
+     /tmp/cclKSaWM.s:154    .text.TIM_DMADelayPulseNCplt:00000000 TIM_DMADelayPulseNCplt
+     /tmp/cclKSaWM.s:253    .text.HAL_TIMEx_HallSensor_MspInit:00000000 $t
+     /tmp/cclKSaWM.s:259    .text.HAL_TIMEx_HallSensor_MspInit:00000000 HAL_TIMEx_HallSensor_MspInit
+     /tmp/cclKSaWM.s:274    .text.HAL_TIMEx_HallSensor_Init:00000000 $t
+     /tmp/cclKSaWM.s:280    .text.HAL_TIMEx_HallSensor_Init:00000000 HAL_TIMEx_HallSensor_Init
+     /tmp/cclKSaWM.s:498    .text.HAL_TIMEx_HallSensor_MspDeInit:00000000 $t
+     /tmp/cclKSaWM.s:504    .text.HAL_TIMEx_HallSensor_MspDeInit:00000000 HAL_TIMEx_HallSensor_MspDeInit
+     /tmp/cclKSaWM.s:519    .text.HAL_TIMEx_HallSensor_DeInit:00000000 $t
+     /tmp/cclKSaWM.s:525    .text.HAL_TIMEx_HallSensor_DeInit:00000000 HAL_TIMEx_HallSensor_DeInit
+     /tmp/cclKSaWM.s:595    .text.HAL_TIMEx_HallSensor_Start:00000000 $t
+     /tmp/cclKSaWM.s:601    .text.HAL_TIMEx_HallSensor_Start:00000000 HAL_TIMEx_HallSensor_Start
+     /tmp/cclKSaWM.s:757    .text.HAL_TIMEx_HallSensor_Start:000000b4 $d
+     /tmp/cclKSaWM.s:763    .text.HAL_TIMEx_HallSensor_Stop:00000000 $t
+     /tmp/cclKSaWM.s:769    .text.HAL_TIMEx_HallSensor_Stop:00000000 HAL_TIMEx_HallSensor_Stop
+     /tmp/cclKSaWM.s:828    .text.HAL_TIMEx_HallSensor_Start_IT:00000000 $t
+     /tmp/cclKSaWM.s:834    .text.HAL_TIMEx_HallSensor_Start_IT:00000000 HAL_TIMEx_HallSensor_Start_IT
+     /tmp/cclKSaWM.s:998    .text.HAL_TIMEx_HallSensor_Start_IT:000000c0 $d
+     /tmp/cclKSaWM.s:1004   .text.HAL_TIMEx_HallSensor_Stop_IT:00000000 $t
+     /tmp/cclKSaWM.s:1010   .text.HAL_TIMEx_HallSensor_Stop_IT:00000000 HAL_TIMEx_HallSensor_Stop_IT
+     /tmp/cclKSaWM.s:1074   .text.HAL_TIMEx_HallSensor_Start_DMA:00000000 $t
+     /tmp/cclKSaWM.s:1080   .text.HAL_TIMEx_HallSensor_Start_DMA:00000000 HAL_TIMEx_HallSensor_Start_DMA
+     /tmp/cclKSaWM.s:1274   .text.HAL_TIMEx_HallSensor_Start_DMA:000000d4 $d
+     /tmp/cclKSaWM.s:1283   .text.HAL_TIMEx_HallSensor_Stop_DMA:00000000 $t
+     /tmp/cclKSaWM.s:1289   .text.HAL_TIMEx_HallSensor_Stop_DMA:00000000 HAL_TIMEx_HallSensor_Stop_DMA
+     /tmp/cclKSaWM.s:1354   .text.HAL_TIMEx_OCN_Start:00000000 $t
+     /tmp/cclKSaWM.s:1360   .text.HAL_TIMEx_OCN_Start:00000000 HAL_TIMEx_OCN_Start
+     /tmp/cclKSaWM.s:1544   .text.HAL_TIMEx_OCN_Start:000000e4 $d
+     /tmp/cclKSaWM.s:1550   .text.HAL_TIMEx_OCN_Stop:00000000 $t
+     /tmp/cclKSaWM.s:1556   .text.HAL_TIMEx_OCN_Stop:00000000 HAL_TIMEx_OCN_Stop
+     /tmp/cclKSaWM.s:1653   .text.HAL_TIMEx_OCN_Start_IT:00000000 $t
+     /tmp/cclKSaWM.s:1659   .text.HAL_TIMEx_OCN_Start_IT:00000000 HAL_TIMEx_OCN_Start_IT
+     /tmp/cclKSaWM.s:1886   .text.HAL_TIMEx_OCN_Start_IT:0000011c $d
+     /tmp/cclKSaWM.s:1892   .text.HAL_TIMEx_OCN_Stop_IT:00000000 $t
+     /tmp/cclKSaWM.s:1898   .text.HAL_TIMEx_OCN_Stop_IT:00000000 HAL_TIMEx_OCN_Stop_IT
+     /tmp/cclKSaWM.s:2064   .text.HAL_TIMEx_OCN_Start_DMA:00000000 $t
+     /tmp/cclKSaWM.s:2070   .text.HAL_TIMEx_OCN_Start_DMA:00000000 HAL_TIMEx_OCN_Start_DMA
+     /tmp/cclKSaWM.s:2478   .text.HAL_TIMEx_OCN_Start_DMA:000001f8 $d
+     /tmp/cclKSaWM.s:2487   .text.HAL_TIMEx_OCN_Stop_DMA:00000000 $t
+     /tmp/cclKSaWM.s:2493   .text.HAL_TIMEx_OCN_Stop_DMA:00000000 HAL_TIMEx_OCN_Stop_DMA
+     /tmp/cclKSaWM.s:2657   .text.HAL_TIMEx_PWMN_Start:00000000 $t
+     /tmp/cclKSaWM.s:2663   .text.HAL_TIMEx_PWMN_Start:00000000 HAL_TIMEx_PWMN_Start
+     /tmp/cclKSaWM.s:2847   .text.HAL_TIMEx_PWMN_Start:000000e4 $d
+     /tmp/cclKSaWM.s:2853   .text.HAL_TIMEx_PWMN_Stop:00000000 $t
+     /tmp/cclKSaWM.s:2859   .text.HAL_TIMEx_PWMN_Stop:00000000 HAL_TIMEx_PWMN_Stop
+     /tmp/cclKSaWM.s:2956   .text.HAL_TIMEx_PWMN_Start_IT:00000000 $t
+     /tmp/cclKSaWM.s:2962   .text.HAL_TIMEx_PWMN_Start_IT:00000000 HAL_TIMEx_PWMN_Start_IT
+     /tmp/cclKSaWM.s:3189   .text.HAL_TIMEx_PWMN_Start_IT:0000011c $d
+     /tmp/cclKSaWM.s:3195   .text.HAL_TIMEx_PWMN_Stop_IT:00000000 $t
+     /tmp/cclKSaWM.s:3201   .text.HAL_TIMEx_PWMN_Stop_IT:00000000 HAL_TIMEx_PWMN_Stop_IT
+     /tmp/cclKSaWM.s:3367   .text.HAL_TIMEx_PWMN_Start_DMA:00000000 $t
+ARM GAS  /tmp/cclKSaWM.s 			page 171
 
 
-     /tmp/ccF3xyC9.s:3373   .text.HAL_TIMEx_PWMN_Start_DMA:00000000 HAL_TIMEx_PWMN_Start_DMA
-     /tmp/ccF3xyC9.s:3781   .text.HAL_TIMEx_PWMN_Start_DMA:000001f8 $d
-     /tmp/ccF3xyC9.s:3790   .text.HAL_TIMEx_PWMN_Stop_DMA:00000000 $t
-     /tmp/ccF3xyC9.s:3796   .text.HAL_TIMEx_PWMN_Stop_DMA:00000000 HAL_TIMEx_PWMN_Stop_DMA
-     /tmp/ccF3xyC9.s:3960   .text.HAL_TIMEx_OnePulseN_Start:00000000 $t
-     /tmp/ccF3xyC9.s:3966   .text.HAL_TIMEx_OnePulseN_Start:00000000 HAL_TIMEx_OnePulseN_Start
-     /tmp/ccF3xyC9.s:4093   .text.HAL_TIMEx_OnePulseN_Stop:00000000 $t
-     /tmp/ccF3xyC9.s:4099   .text.HAL_TIMEx_OnePulseN_Stop:00000000 HAL_TIMEx_OnePulseN_Stop
-     /tmp/ccF3xyC9.s:4195   .text.HAL_TIMEx_OnePulseN_Start_IT:00000000 $t
-     /tmp/ccF3xyC9.s:4201   .text.HAL_TIMEx_OnePulseN_Start_IT:00000000 HAL_TIMEx_OnePulseN_Start_IT
-     /tmp/ccF3xyC9.s:4338   .text.HAL_TIMEx_OnePulseN_Stop_IT:00000000 $t
-     /tmp/ccF3xyC9.s:4344   .text.HAL_TIMEx_OnePulseN_Stop_IT:00000000 HAL_TIMEx_OnePulseN_Stop_IT
-     /tmp/ccF3xyC9.s:4450   .text.HAL_TIMEx_ConfigCommutEvent:00000000 $t
-     /tmp/ccF3xyC9.s:4456   .text.HAL_TIMEx_ConfigCommutEvent:00000000 HAL_TIMEx_ConfigCommutEvent
-     /tmp/ccF3xyC9.s:4580   .text.HAL_TIMEx_ConfigCommutEvent_IT:00000000 $t
-     /tmp/ccF3xyC9.s:4586   .text.HAL_TIMEx_ConfigCommutEvent_IT:00000000 HAL_TIMEx_ConfigCommutEvent_IT
-     /tmp/ccF3xyC9.s:4710   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000000 $t
-     /tmp/ccF3xyC9.s:4716   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000000 HAL_TIMEx_ConfigCommutEvent_DMA
-     /tmp/ccF3xyC9.s:4857   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000088 $d
-     /tmp/ccF3xyC9.s:5357   .text.TIMEx_DMACommutationCplt:00000000 TIMEx_DMACommutationCplt
-     /tmp/ccF3xyC9.s:5414   .text.TIMEx_DMACommutationHalfCplt:00000000 TIMEx_DMACommutationHalfCplt
-     /tmp/ccF3xyC9.s:4864   .text.HAL_TIMEx_MasterConfigSynchronization:00000000 $t
-     /tmp/ccF3xyC9.s:4870   .text.HAL_TIMEx_MasterConfigSynchronization:00000000 HAL_TIMEx_MasterConfigSynchronization
-     /tmp/ccF3xyC9.s:5021   .text.HAL_TIMEx_MasterConfigSynchronization:0000008c $d
-     /tmp/ccF3xyC9.s:5026   .text.HAL_TIMEx_ConfigBreakDeadTime:00000000 $t
-     /tmp/ccF3xyC9.s:5032   .text.HAL_TIMEx_ConfigBreakDeadTime:00000000 HAL_TIMEx_ConfigBreakDeadTime
-     /tmp/ccF3xyC9.s:5197   .text.HAL_TIMEx_ConfigBreakDeadTime:0000008c $d
-     /tmp/ccF3xyC9.s:5202   .text.HAL_TIMEx_RemapConfig:00000000 $t
-     /tmp/ccF3xyC9.s:5208   .text.HAL_TIMEx_RemapConfig:00000000 HAL_TIMEx_RemapConfig
-     /tmp/ccF3xyC9.s:5251   .text.HAL_TIMEx_GroupChannel5:00000000 $t
-     /tmp/ccF3xyC9.s:5257   .text.HAL_TIMEx_GroupChannel5:00000000 HAL_TIMEx_GroupChannel5
-     /tmp/ccF3xyC9.s:5330   .text.HAL_TIMEx_CommutCallback:00000000 $t
-     /tmp/ccF3xyC9.s:5336   .text.HAL_TIMEx_CommutCallback:00000000 HAL_TIMEx_CommutCallback
-     /tmp/ccF3xyC9.s:5351   .text.TIMEx_DMACommutationCplt:00000000 $t
-     /tmp/ccF3xyC9.s:5387   .text.HAL_TIMEx_CommutHalfCpltCallback:00000000 $t
-     /tmp/ccF3xyC9.s:5393   .text.HAL_TIMEx_CommutHalfCpltCallback:00000000 HAL_TIMEx_CommutHalfCpltCallback
-     /tmp/ccF3xyC9.s:5408   .text.TIMEx_DMACommutationHalfCplt:00000000 $t
-     /tmp/ccF3xyC9.s:5444   .text.HAL_TIMEx_BreakCallback:00000000 $t
-     /tmp/ccF3xyC9.s:5450   .text.HAL_TIMEx_BreakCallback:00000000 HAL_TIMEx_BreakCallback
-     /tmp/ccF3xyC9.s:5465   .text.HAL_TIMEx_Break2Callback:00000000 $t
-     /tmp/ccF3xyC9.s:5471   .text.HAL_TIMEx_Break2Callback:00000000 HAL_TIMEx_Break2Callback
-     /tmp/ccF3xyC9.s:5486   .text.HAL_TIMEx_HallSensor_GetState:00000000 $t
-     /tmp/ccF3xyC9.s:5492   .text.HAL_TIMEx_HallSensor_GetState:00000000 HAL_TIMEx_HallSensor_GetState
-     /tmp/ccF3xyC9.s:5510   .text.HAL_TIMEx_GetChannelNState:00000000 $t
-     /tmp/ccF3xyC9.s:5516   .text.HAL_TIMEx_GetChannelNState:00000000 HAL_TIMEx_GetChannelNState
+     /tmp/cclKSaWM.s:3373   .text.HAL_TIMEx_PWMN_Start_DMA:00000000 HAL_TIMEx_PWMN_Start_DMA
+     /tmp/cclKSaWM.s:3781   .text.HAL_TIMEx_PWMN_Start_DMA:000001f8 $d
+     /tmp/cclKSaWM.s:3790   .text.HAL_TIMEx_PWMN_Stop_DMA:00000000 $t
+     /tmp/cclKSaWM.s:3796   .text.HAL_TIMEx_PWMN_Stop_DMA:00000000 HAL_TIMEx_PWMN_Stop_DMA
+     /tmp/cclKSaWM.s:3960   .text.HAL_TIMEx_OnePulseN_Start:00000000 $t
+     /tmp/cclKSaWM.s:3966   .text.HAL_TIMEx_OnePulseN_Start:00000000 HAL_TIMEx_OnePulseN_Start
+     /tmp/cclKSaWM.s:4093   .text.HAL_TIMEx_OnePulseN_Stop:00000000 $t
+     /tmp/cclKSaWM.s:4099   .text.HAL_TIMEx_OnePulseN_Stop:00000000 HAL_TIMEx_OnePulseN_Stop
+     /tmp/cclKSaWM.s:4195   .text.HAL_TIMEx_OnePulseN_Start_IT:00000000 $t
+     /tmp/cclKSaWM.s:4201   .text.HAL_TIMEx_OnePulseN_Start_IT:00000000 HAL_TIMEx_OnePulseN_Start_IT
+     /tmp/cclKSaWM.s:4338   .text.HAL_TIMEx_OnePulseN_Stop_IT:00000000 $t
+     /tmp/cclKSaWM.s:4344   .text.HAL_TIMEx_OnePulseN_Stop_IT:00000000 HAL_TIMEx_OnePulseN_Stop_IT
+     /tmp/cclKSaWM.s:4450   .text.HAL_TIMEx_ConfigCommutEvent:00000000 $t
+     /tmp/cclKSaWM.s:4456   .text.HAL_TIMEx_ConfigCommutEvent:00000000 HAL_TIMEx_ConfigCommutEvent
+     /tmp/cclKSaWM.s:4580   .text.HAL_TIMEx_ConfigCommutEvent_IT:00000000 $t
+     /tmp/cclKSaWM.s:4586   .text.HAL_TIMEx_ConfigCommutEvent_IT:00000000 HAL_TIMEx_ConfigCommutEvent_IT
+     /tmp/cclKSaWM.s:4710   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000000 $t
+     /tmp/cclKSaWM.s:4716   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000000 HAL_TIMEx_ConfigCommutEvent_DMA
+     /tmp/cclKSaWM.s:4857   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000088 $d
+     /tmp/cclKSaWM.s:5357   .text.TIMEx_DMACommutationCplt:00000000 TIMEx_DMACommutationCplt
+     /tmp/cclKSaWM.s:5414   .text.TIMEx_DMACommutationHalfCplt:00000000 TIMEx_DMACommutationHalfCplt
+     /tmp/cclKSaWM.s:4864   .text.HAL_TIMEx_MasterConfigSynchronization:00000000 $t
+     /tmp/cclKSaWM.s:4870   .text.HAL_TIMEx_MasterConfigSynchronization:00000000 HAL_TIMEx_MasterConfigSynchronization
+     /tmp/cclKSaWM.s:5021   .text.HAL_TIMEx_MasterConfigSynchronization:0000008c $d
+     /tmp/cclKSaWM.s:5026   .text.HAL_TIMEx_ConfigBreakDeadTime:00000000 $t
+     /tmp/cclKSaWM.s:5032   .text.HAL_TIMEx_ConfigBreakDeadTime:00000000 HAL_TIMEx_ConfigBreakDeadTime
+     /tmp/cclKSaWM.s:5197   .text.HAL_TIMEx_ConfigBreakDeadTime:0000008c $d
+     /tmp/cclKSaWM.s:5202   .text.HAL_TIMEx_RemapConfig:00000000 $t
+     /tmp/cclKSaWM.s:5208   .text.HAL_TIMEx_RemapConfig:00000000 HAL_TIMEx_RemapConfig
+     /tmp/cclKSaWM.s:5251   .text.HAL_TIMEx_GroupChannel5:00000000 $t
+     /tmp/cclKSaWM.s:5257   .text.HAL_TIMEx_GroupChannel5:00000000 HAL_TIMEx_GroupChannel5
+     /tmp/cclKSaWM.s:5330   .text.HAL_TIMEx_CommutCallback:00000000 $t
+     /tmp/cclKSaWM.s:5336   .text.HAL_TIMEx_CommutCallback:00000000 HAL_TIMEx_CommutCallback
+     /tmp/cclKSaWM.s:5351   .text.TIMEx_DMACommutationCplt:00000000 $t
+     /tmp/cclKSaWM.s:5387   .text.HAL_TIMEx_CommutHalfCpltCallback:00000000 $t
+     /tmp/cclKSaWM.s:5393   .text.HAL_TIMEx_CommutHalfCpltCallback:00000000 HAL_TIMEx_CommutHalfCpltCallback
+     /tmp/cclKSaWM.s:5408   .text.TIMEx_DMACommutationHalfCplt:00000000 $t
+     /tmp/cclKSaWM.s:5444   .text.HAL_TIMEx_BreakCallback:00000000 $t
+     /tmp/cclKSaWM.s:5450   .text.HAL_TIMEx_BreakCallback:00000000 HAL_TIMEx_BreakCallback
+     /tmp/cclKSaWM.s:5465   .text.HAL_TIMEx_Break2Callback:00000000 $t
+     /tmp/cclKSaWM.s:5471   .text.HAL_TIMEx_Break2Callback:00000000 HAL_TIMEx_Break2Callback
+     /tmp/cclKSaWM.s:5486   .text.HAL_TIMEx_HallSensor_GetState:00000000 $t
+     /tmp/cclKSaWM.s:5492   .text.HAL_TIMEx_HallSensor_GetState:00000000 HAL_TIMEx_HallSensor_GetState
+     /tmp/cclKSaWM.s:5510   .text.HAL_TIMEx_GetChannelNState:00000000 $t
+     /tmp/cclKSaWM.s:5516   .text.HAL_TIMEx_GetChannelNState:00000000 HAL_TIMEx_GetChannelNState
 
 UNDEFINED SYMBOLS
 HAL_TIM_ErrorCallback
@@ -10242,7 +10242,7 @@ HAL_DMA_Start_IT
 TIM_DMACaptureCplt
 TIM_DMACaptureHalfCplt
 TIM_DMAError
-ARM GAS  /tmp/ccF3xyC9.s 			page 172
+ARM GAS  /tmp/cclKSaWM.s 			page 172
 
 
 HAL_DMA_Abort_IT

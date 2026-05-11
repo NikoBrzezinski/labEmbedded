@@ -20,12 +20,10 @@
 #include "main.h"
 #include "stm32f3xx_hal.h"
 #include "stm32f3xx_hal_def.h"
-#include "stm32f3xx_hal_gpio.h"
-#include "stm32f3xx_hal_i2c.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "stdio.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -37,7 +35,7 @@
 /* USER CODE BEGIN PD */
 #define LCD_ADDR 0x4E
 #define LCD_I2C &hi2c1
-#define SENSOR_ADDR 0x10
+#define SENSOR_ADDR 0x20
 #define SENSOR_I2C &hi2c2 
 /* USER CODE END PD */
 
@@ -49,23 +47,44 @@
 
 /* Private variables ---------------------------------------------------------*/
 I2C_HandleTypeDef hi2c1;
+I2C_HandleTypeDef hi2c2;
+DMA_HandleTypeDef hdma_i2c2_rx;
+
 TIM_HandleTypeDef htim1;
 
 /* USER CODE BEGIN PV */
+uint8_t rx_buffer[2];
+volatile uint16_t full_word;
+volatile uint8_t sensor_read_flag=0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
+static void MX_DMA_Init(void);
 static void MX_TIM1_Init(void);
 static void MX_I2C1_Init(void);
+static void MX_I2C2_Init(void);
 /* USER CODE BEGIN PFP */
+
+HAL_StatusTypeDef lcd_Display(I2C_HandleTypeDef*,uint8_t, uint8_t, const char*);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
    void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 	HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_8);
+   if (*SENSOR_I2C.State==HAL_I2C_STATE_READY){
+
+      if(HAL_I2C_Mem_Read_DMA(SENSOR_I2C, SENSOR_ADDR, 0x04, I2C_MEMADD_SIZE_8BIT, rx_buffer, 2)!=HAL_OK){
+         SENSOR_ERROR
+      }
+   }
+}
+
+void HAL_I2C_MemRxCpltCallback(I2C_HandleTypeDef *hi2c) {
+   full_word = (rx_buffer[1] << 8) | rx_buffer[0];
+   sensor_read_flag=1;
 }
 
 HAL_StatusTypeDef lcd_SendCmd(I2C_HandleTypeDef *hi2c, uint8_t cmd) {
@@ -138,7 +157,16 @@ HAL_StatusTypeDef lcd_Display(I2C_HandleTypeDef *hi2c,uint8_t row, uint8_t col, 
         status=lcd_SendData(hi2c,(uint8_t)*str++);
     }
     return status;
-}/* USER CODE END 0 */
+}
+
+void sensor_init(void) {
+    uint8_t config_data[2] = {0x00, 0x00};
+    if (HAL_I2C_Mem_Write(SENSOR_I2C, SENSOR_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, config_data, 2, 100) != HAL_OK) {
+       SENSOR_ERROR
+    }
+    HAL_Delay(5); 
+}
+/* USER CODE END 0 */
 
 /**
   * @brief  The application entry point.
@@ -148,6 +176,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
+   char msg[16];
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -168,8 +197,10 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_TIM1_Init();
   MX_I2C1_Init();
+  MX_I2C2_Init();
   /* USER CODE BEGIN 2 */
   HAL_TIM_Base_Start_IT(&htim1);
 
@@ -181,9 +212,7 @@ int main(void)
      LCD_ERROR
    }
    HAL_Delay(20);
-   if(lcd_Display(LCD_I2C,1,1,"11111111")!=HAL_OK){
-     LCD_ERROR
-  }
+  sensor_init();
   HAL_Delay(20);
 
   /* USER CODE END 2 */
@@ -192,6 +221,12 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+     if(sensor_read_flag==1){
+        sensor_read_flag=0;
+        sprintf(msg,"%u",full_word);
+        lcd_Display(LCD_I2C, 1, 1, msg);
+     }
+     HAL_Delay(100);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -236,8 +271,10 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
-  PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_I2C1|RCC_PERIPHCLK_TIM1;
+  PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_I2C1|RCC_PERIPHCLK_I2C2
+                              |RCC_PERIPHCLK_TIM1;
   PeriphClkInit.I2c1ClockSelection = RCC_I2C1CLKSOURCE_HSI;
+  PeriphClkInit.I2c2ClockSelection = RCC_I2C2CLKSOURCE_HSI;
   PeriphClkInit.Tim1ClockSelection = RCC_TIM1CLK_HCLK;
   if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
   {
@@ -294,6 +331,54 @@ static void MX_I2C1_Init(void)
 }
 
 /**
+  * @brief I2C2 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_I2C2_Init(void)
+{
+
+  /* USER CODE BEGIN I2C2_Init 0 */
+
+  /* USER CODE END I2C2_Init 0 */
+
+  /* USER CODE BEGIN I2C2_Init 1 */
+
+  /* USER CODE END I2C2_Init 1 */
+  hi2c2.Instance = I2C2;
+  hi2c2.Init.Timing = 0x00201D2B;
+  hi2c2.Init.OwnAddress1 = 0;
+  hi2c2.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+  hi2c2.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+  hi2c2.Init.OwnAddress2 = 0;
+  hi2c2.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+  hi2c2.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+  hi2c2.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+  if (HAL_I2C_Init(&hi2c2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Configure Analogue filter
+  */
+  if (HAL_I2CEx_ConfigAnalogFilter(&hi2c2, I2C_ANALOGFILTER_ENABLE) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Configure Digital filter
+  */
+  if (HAL_I2CEx_ConfigDigitalFilter(&hi2c2, 0) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN I2C2_Init 2 */
+
+  /* USER CODE END I2C2_Init 2 */
+
+}
+
+/**
   * @brief TIM1 Initialization Function
   * @param None
   * @retval None
@@ -337,6 +422,22 @@ static void MX_TIM1_Init(void)
   /* USER CODE BEGIN TIM1_Init 2 */
 
   /* USER CODE END TIM1_Init 2 */
+
+}
+
+/**
+  * Enable DMA controller clock
+  */
+static void MX_DMA_Init(void)
+{
+
+  /* DMA controller clock enable */
+  __HAL_RCC_DMA1_CLK_ENABLE();
+
+  /* DMA interrupt init */
+  /* DMA1_Channel5_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
 
 }
 

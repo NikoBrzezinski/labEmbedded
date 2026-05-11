@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cchnWK1C.s 			page 1
+ARM GAS  /tmp/ccGH2Jrf.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
   28:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****          (+) HAL Initialization and de-initialization functions
   29:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****          (+) HAL Control functions
   30:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** 
-ARM GAS  /tmp/cchnWK1C.s 			page 2
+ARM GAS  /tmp/ccGH2Jrf.s 			page 2
 
 
   31:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   @endverbatim
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
   85:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** /** @defgroup HAL_Exported_Functions HAL Exported Functions
   86:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   * @{
   87:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   */
-ARM GAS  /tmp/cchnWK1C.s 			page 3
+ARM GAS  /tmp/ccGH2Jrf.s 			page 3
 
 
   88:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** 
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  142:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   __HAL_FLASH_PREFETCH_BUFFER_ENABLE();
  143:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** #endif /* PREFETCH_ENABLE */
  144:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** 
-ARM GAS  /tmp/cchnWK1C.s 			page 4
+ARM GAS  /tmp/ccGH2Jrf.s 			page 4
 
 
  145:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   /* Set Interrupt Group Priority */
@@ -238,7 +238,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
   36              		.cfi_endproc
   37              	.LFE132:
   39              		.section	.text.HAL_MspDeInit,"ax",%progbits
-ARM GAS  /tmp/cchnWK1C.s 			page 5
+ARM GAS  /tmp/ccGH2Jrf.s 			page 5
 
 
   40              		.align	1
@@ -298,7 +298,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  169:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   __HAL_RCC_APB2_RELEASE_RESET();
   83              		.loc 1 169 3 view .LVU7
   84 000e DA60     		str	r2, [r3, #12]
-ARM GAS  /tmp/cchnWK1C.s 			page 6
+ARM GAS  /tmp/ccGH2Jrf.s 			page 6
 
 
  170:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** 
@@ -358,7 +358,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  116              		.cfi_startproc
  117              		@ args = 0, pretend = 0, frame = 0
  118              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/cchnWK1C.s 			page 7
+ARM GAS  /tmp/ccGH2Jrf.s 			page 7
 
 
  119              		.loc 1 221 1 is_stmt 0 view .LVU15
@@ -418,7 +418,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  156              		.loc 1 232 5 view .LVU25
  232:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   }
  157              		.loc 1 232 16 is_stmt 0 view .LVU26
-ARM GAS  /tmp/cchnWK1C.s 			page 8
+ARM GAS  /tmp/ccGH2Jrf.s 			page 8
 
 
  158 0032 054B     		ldr	r3, .L13+8
@@ -478,7 +478,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  206 000e FFF7FEFF 		bl	HAL_NVIC_SetPriorityGrouping
  207              	.LVL6:
  149:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** 
-ARM GAS  /tmp/cchnWK1C.s 			page 9
+ARM GAS  /tmp/ccGH2Jrf.s 			page 9
 
 
  208              		.loc 1 149 3 view .LVU35
@@ -538,7 +538,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  267:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   */
  268:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** 
  269:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** /**
-ARM GAS  /tmp/cchnWK1C.s 			page 10
+ARM GAS  /tmp/ccGH2Jrf.s 			page 10
 
 
  270:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   * @brief  This function is called to increment  a global variable "uwTick"
@@ -598,7 +598,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  270              		@ frame_needed = 0, uses_anonymous_args = 0
  271              		@ link register save eliminated.
  291:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   return uwTick;  
-ARM GAS  /tmp/cchnWK1C.s 			page 11
+ARM GAS  /tmp/ccGH2Jrf.s 			page 11
 
 
  272              		.loc 1 291 3 view .LVU44
@@ -658,7 +658,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  320              	.LFB138:
  302:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** 
  303:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** /**
-ARM GAS  /tmp/cchnWK1C.s 			page 12
+ARM GAS  /tmp/ccGH2Jrf.s 			page 12
 
 
  304:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   * @brief Set new tick Freq.
@@ -718,7 +718,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  332:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   return status;
  346              		.loc 1 332 3 is_stmt 1 view .LVU59
  333:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** }
-ARM GAS  /tmp/cchnWK1C.s 			page 13
+ARM GAS  /tmp/ccGH2Jrf.s 			page 13
 
 
  347              		.loc 1 333 1 is_stmt 0 view .LVU60
@@ -778,7 +778,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  338:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   *         Value of @ref HAL_TickFreqTypeDef.
  339:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   */
  340:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** HAL_TickFreqTypeDef HAL_GetTickFreq(void)
-ARM GAS  /tmp/cchnWK1C.s 			page 14
+ARM GAS  /tmp/ccGH2Jrf.s 			page 14
 
 
  341:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** {
@@ -838,7 +838,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  428 0002 0446     		mov	r4, r0
  358:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   uint32_t tickstart = HAL_GetTick();
  429              		.loc 1 358 3 is_stmt 1 view .LVU76
-ARM GAS  /tmp/cchnWK1C.s 			page 15
+ARM GAS  /tmp/ccGH2Jrf.s 			page 15
 
 
  430              		.loc 1 358 24 is_stmt 0 view .LVU77
@@ -898,7 +898,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  468              	.LFE140:
  470              		.section	.text.HAL_SuspendTick,"ax",%progbits
  471              		.align	1
-ARM GAS  /tmp/cchnWK1C.s 			page 16
+ARM GAS  /tmp/ccGH2Jrf.s 			page 16
 
 
  472              		.weak	HAL_SuspendTick
@@ -958,7 +958,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  395:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   *         is resumed.
  396:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   *         The function is declared as __Weak  to be overwritten  in case of other
  397:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   *         implementations  in user file.
-ARM GAS  /tmp/cchnWK1C.s 			page 17
+ARM GAS  /tmp/ccGH2Jrf.s 			page 17
 
 
  398:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   * @retval None
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  544              		.cfi_endproc
  545              	.LFE143:
  547              		.section	.text.HAL_GetREVID,"ax",%progbits
-ARM GAS  /tmp/cchnWK1C.s 			page 18
+ARM GAS  /tmp/ccGH2Jrf.s 			page 18
 
 
  548              		.align	1
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  431:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   return((DBGMCU->IDCODE) & IDCODE_DEVID_MASK);
  589              		.loc 1 431 3 view .LVU110
  590              		.loc 1 431 17 is_stmt 0 view .LVU111
-ARM GAS  /tmp/cchnWK1C.s 			page 19
+ARM GAS  /tmp/ccGH2Jrf.s 			page 19
 
 
  591 0000 024B     		ldr	r3, .L53
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  443:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** /**
  444:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   * @brief  Returns second word of the unique device identifier (UID based on 96 bits)
  445:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   * @retval Device identifier
-ARM GAS  /tmp/cchnWK1C.s 			page 20
+ARM GAS  /tmp/ccGH2Jrf.s 			page 20
 
 
  446:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   */
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  681              		.section	.text.HAL_DBGMCU_EnableDBGSleepMode,"ax",%progbits
  682              		.align	1
  683              		.global	HAL_DBGMCU_EnableDBGSleepMode
-ARM GAS  /tmp/cchnWK1C.s 			page 21
+ARM GAS  /tmp/ccGH2Jrf.s 			page 21
 
 
  684              		.syntax unified
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  724 0000 024A     		ldr	r2, .L68
  725 0002 5368     		ldr	r3, [r2, #4]
  726 0004 23F00103 		bic	r3, r3, #1
-ARM GAS  /tmp/cchnWK1C.s 			page 22
+ARM GAS  /tmp/ccGH2Jrf.s 			page 22
 
 
  727 0008 5360     		str	r3, [r2, #4]
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  488:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c **** /**
  489:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   * @brief  Disable the Debug Module during STOP mode
  490:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   * @retval None
-ARM GAS  /tmp/cchnWK1C.s 			page 23
+ARM GAS  /tmp/ccGH2Jrf.s 			page 23
 
 
  491:Drivers/STM32F3xx_HAL_Driver/Src/stm32f3xx_hal.c ****   */
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  816              	.L77:
  817 000c 002004E0 		.word	-536600576
  818              		.cfi_endproc
-ARM GAS  /tmp/cchnWK1C.s 			page 24
+ARM GAS  /tmp/ccGH2Jrf.s 			page 24
 
 
  819              	.LFE153:
@@ -1438,96 +1438,96 @@ ARM GAS  /tmp/cchnWK1C.s 			page 1
  873              		.file 4 "/usr/arm-none-eabi/include/sys/_stdint.h"
  874              		.file 5 "Drivers/CMSIS/Include/core_cm4.h"
  875              		.file 6 "Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_def.h"
-ARM GAS  /tmp/cchnWK1C.s 			page 25
+ARM GAS  /tmp/ccGH2Jrf.s 			page 25
 
 
  876              		.file 7 "Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal.h"
  877              		.file 8 "Drivers/CMSIS/Device/ST/STM32F3xx/Include/system_stm32f3xx.h"
  878              		.file 9 "Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal_cortex.h"
-ARM GAS  /tmp/cchnWK1C.s 			page 26
+ARM GAS  /tmp/ccGH2Jrf.s 			page 26
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32f3xx_hal.c
-     /tmp/cchnWK1C.s:21     .text.HAL_MspInit:00000000 $t
-     /tmp/cchnWK1C.s:27     .text.HAL_MspInit:00000000 HAL_MspInit
-     /tmp/cchnWK1C.s:40     .text.HAL_MspDeInit:00000000 $t
-     /tmp/cchnWK1C.s:46     .text.HAL_MspDeInit:00000000 HAL_MspDeInit
-     /tmp/cchnWK1C.s:59     .text.HAL_DeInit:00000000 $t
-     /tmp/cchnWK1C.s:65     .text.HAL_DeInit:00000000 HAL_DeInit
-     /tmp/cchnWK1C.s:101    .text.HAL_DeInit:00000020 $d
-     /tmp/cchnWK1C.s:106    .text.HAL_InitTick:00000000 $t
-     /tmp/cchnWK1C.s:112    .text.HAL_InitTick:00000000 HAL_InitTick
-     /tmp/cchnWK1C.s:175    .text.HAL_InitTick:00000040 $d
-     /tmp/cchnWK1C.s:853    .data.uwTickFreq:00000000 uwTickFreq
-     /tmp/cchnWK1C.s:860    .data.uwTickPrio:00000000 uwTickPrio
-     /tmp/cchnWK1C.s:182    .text.HAL_Init:00000000 $t
-     /tmp/cchnWK1C.s:188    .text.HAL_Init:00000000 HAL_Init
-     /tmp/cchnWK1C.s:222    .text.HAL_Init:00000020 $d
-     /tmp/cchnWK1C.s:227    .text.HAL_IncTick:00000000 $t
-     /tmp/cchnWK1C.s:233    .text.HAL_IncTick:00000000 HAL_IncTick
-     /tmp/cchnWK1C.s:253    .text.HAL_IncTick:00000010 $d
-     /tmp/cchnWK1C.s:867    .bss.uwTick:00000000 uwTick
-     /tmp/cchnWK1C.s:259    .text.HAL_GetTick:00000000 $t
-     /tmp/cchnWK1C.s:265    .text.HAL_GetTick:00000000 HAL_GetTick
-     /tmp/cchnWK1C.s:281    .text.HAL_GetTick:00000008 $d
-     /tmp/cchnWK1C.s:286    .text.HAL_GetTickPrio:00000000 $t
-     /tmp/cchnWK1C.s:292    .text.HAL_GetTickPrio:00000000 HAL_GetTickPrio
-     /tmp/cchnWK1C.s:307    .text.HAL_GetTickPrio:00000008 $d
-     /tmp/cchnWK1C.s:312    .text.HAL_SetTickFreq:00000000 $t
-     /tmp/cchnWK1C.s:318    .text.HAL_SetTickFreq:00000000 HAL_SetTickFreq
-     /tmp/cchnWK1C.s:375    .text.HAL_SetTickFreq:00000024 $d
-     /tmp/cchnWK1C.s:381    .text.HAL_GetTickFreq:00000000 $t
-     /tmp/cchnWK1C.s:387    .text.HAL_GetTickFreq:00000000 HAL_GetTickFreq
-     /tmp/cchnWK1C.s:402    .text.HAL_GetTickFreq:00000008 $d
-     /tmp/cchnWK1C.s:407    .text.HAL_Delay:00000000 $t
-     /tmp/cchnWK1C.s:413    .text.HAL_Delay:00000000 HAL_Delay
-     /tmp/cchnWK1C.s:466    .text.HAL_Delay:00000024 $d
-     /tmp/cchnWK1C.s:471    .text.HAL_SuspendTick:00000000 $t
-     /tmp/cchnWK1C.s:477    .text.HAL_SuspendTick:00000000 HAL_SuspendTick
-     /tmp/cchnWK1C.s:497    .text.HAL_ResumeTick:00000000 $t
-     /tmp/cchnWK1C.s:503    .text.HAL_ResumeTick:00000000 HAL_ResumeTick
-     /tmp/cchnWK1C.s:523    .text.HAL_GetHalVersion:00000000 $t
-     /tmp/cchnWK1C.s:529    .text.HAL_GetHalVersion:00000000 HAL_GetHalVersion
-     /tmp/cchnWK1C.s:543    .text.HAL_GetHalVersion:00000004 $d
-     /tmp/cchnWK1C.s:548    .text.HAL_GetREVID:00000000 $t
-     /tmp/cchnWK1C.s:554    .text.HAL_GetREVID:00000000 HAL_GetREVID
-     /tmp/cchnWK1C.s:571    .text.HAL_GetREVID:00000008 $d
-     /tmp/cchnWK1C.s:576    .text.HAL_GetDEVID:00000000 $t
-     /tmp/cchnWK1C.s:582    .text.HAL_GetDEVID:00000000 HAL_GetDEVID
-     /tmp/cchnWK1C.s:599    .text.HAL_GetDEVID:0000000c $d
-     /tmp/cchnWK1C.s:604    .text.HAL_GetUIDw0:00000000 $t
-     /tmp/cchnWK1C.s:610    .text.HAL_GetUIDw0:00000000 HAL_GetUIDw0
-     /tmp/cchnWK1C.s:625    .text.HAL_GetUIDw0:00000008 $d
-     /tmp/cchnWK1C.s:630    .text.HAL_GetUIDw1:00000000 $t
-     /tmp/cchnWK1C.s:636    .text.HAL_GetUIDw1:00000000 HAL_GetUIDw1
-     /tmp/cchnWK1C.s:651    .text.HAL_GetUIDw1:00000008 $d
-     /tmp/cchnWK1C.s:656    .text.HAL_GetUIDw2:00000000 $t
-     /tmp/cchnWK1C.s:662    .text.HAL_GetUIDw2:00000000 HAL_GetUIDw2
-ARM GAS  /tmp/cchnWK1C.s 			page 27
+     /tmp/ccGH2Jrf.s:21     .text.HAL_MspInit:00000000 $t
+     /tmp/ccGH2Jrf.s:27     .text.HAL_MspInit:00000000 HAL_MspInit
+     /tmp/ccGH2Jrf.s:40     .text.HAL_MspDeInit:00000000 $t
+     /tmp/ccGH2Jrf.s:46     .text.HAL_MspDeInit:00000000 HAL_MspDeInit
+     /tmp/ccGH2Jrf.s:59     .text.HAL_DeInit:00000000 $t
+     /tmp/ccGH2Jrf.s:65     .text.HAL_DeInit:00000000 HAL_DeInit
+     /tmp/ccGH2Jrf.s:101    .text.HAL_DeInit:00000020 $d
+     /tmp/ccGH2Jrf.s:106    .text.HAL_InitTick:00000000 $t
+     /tmp/ccGH2Jrf.s:112    .text.HAL_InitTick:00000000 HAL_InitTick
+     /tmp/ccGH2Jrf.s:175    .text.HAL_InitTick:00000040 $d
+     /tmp/ccGH2Jrf.s:853    .data.uwTickFreq:00000000 uwTickFreq
+     /tmp/ccGH2Jrf.s:860    .data.uwTickPrio:00000000 uwTickPrio
+     /tmp/ccGH2Jrf.s:182    .text.HAL_Init:00000000 $t
+     /tmp/ccGH2Jrf.s:188    .text.HAL_Init:00000000 HAL_Init
+     /tmp/ccGH2Jrf.s:222    .text.HAL_Init:00000020 $d
+     /tmp/ccGH2Jrf.s:227    .text.HAL_IncTick:00000000 $t
+     /tmp/ccGH2Jrf.s:233    .text.HAL_IncTick:00000000 HAL_IncTick
+     /tmp/ccGH2Jrf.s:253    .text.HAL_IncTick:00000010 $d
+     /tmp/ccGH2Jrf.s:867    .bss.uwTick:00000000 uwTick
+     /tmp/ccGH2Jrf.s:259    .text.HAL_GetTick:00000000 $t
+     /tmp/ccGH2Jrf.s:265    .text.HAL_GetTick:00000000 HAL_GetTick
+     /tmp/ccGH2Jrf.s:281    .text.HAL_GetTick:00000008 $d
+     /tmp/ccGH2Jrf.s:286    .text.HAL_GetTickPrio:00000000 $t
+     /tmp/ccGH2Jrf.s:292    .text.HAL_GetTickPrio:00000000 HAL_GetTickPrio
+     /tmp/ccGH2Jrf.s:307    .text.HAL_GetTickPrio:00000008 $d
+     /tmp/ccGH2Jrf.s:312    .text.HAL_SetTickFreq:00000000 $t
+     /tmp/ccGH2Jrf.s:318    .text.HAL_SetTickFreq:00000000 HAL_SetTickFreq
+     /tmp/ccGH2Jrf.s:375    .text.HAL_SetTickFreq:00000024 $d
+     /tmp/ccGH2Jrf.s:381    .text.HAL_GetTickFreq:00000000 $t
+     /tmp/ccGH2Jrf.s:387    .text.HAL_GetTickFreq:00000000 HAL_GetTickFreq
+     /tmp/ccGH2Jrf.s:402    .text.HAL_GetTickFreq:00000008 $d
+     /tmp/ccGH2Jrf.s:407    .text.HAL_Delay:00000000 $t
+     /tmp/ccGH2Jrf.s:413    .text.HAL_Delay:00000000 HAL_Delay
+     /tmp/ccGH2Jrf.s:466    .text.HAL_Delay:00000024 $d
+     /tmp/ccGH2Jrf.s:471    .text.HAL_SuspendTick:00000000 $t
+     /tmp/ccGH2Jrf.s:477    .text.HAL_SuspendTick:00000000 HAL_SuspendTick
+     /tmp/ccGH2Jrf.s:497    .text.HAL_ResumeTick:00000000 $t
+     /tmp/ccGH2Jrf.s:503    .text.HAL_ResumeTick:00000000 HAL_ResumeTick
+     /tmp/ccGH2Jrf.s:523    .text.HAL_GetHalVersion:00000000 $t
+     /tmp/ccGH2Jrf.s:529    .text.HAL_GetHalVersion:00000000 HAL_GetHalVersion
+     /tmp/ccGH2Jrf.s:543    .text.HAL_GetHalVersion:00000004 $d
+     /tmp/ccGH2Jrf.s:548    .text.HAL_GetREVID:00000000 $t
+     /tmp/ccGH2Jrf.s:554    .text.HAL_GetREVID:00000000 HAL_GetREVID
+     /tmp/ccGH2Jrf.s:571    .text.HAL_GetREVID:00000008 $d
+     /tmp/ccGH2Jrf.s:576    .text.HAL_GetDEVID:00000000 $t
+     /tmp/ccGH2Jrf.s:582    .text.HAL_GetDEVID:00000000 HAL_GetDEVID
+     /tmp/ccGH2Jrf.s:599    .text.HAL_GetDEVID:0000000c $d
+     /tmp/ccGH2Jrf.s:604    .text.HAL_GetUIDw0:00000000 $t
+     /tmp/ccGH2Jrf.s:610    .text.HAL_GetUIDw0:00000000 HAL_GetUIDw0
+     /tmp/ccGH2Jrf.s:625    .text.HAL_GetUIDw0:00000008 $d
+     /tmp/ccGH2Jrf.s:630    .text.HAL_GetUIDw1:00000000 $t
+     /tmp/ccGH2Jrf.s:636    .text.HAL_GetUIDw1:00000000 HAL_GetUIDw1
+     /tmp/ccGH2Jrf.s:651    .text.HAL_GetUIDw1:00000008 $d
+     /tmp/ccGH2Jrf.s:656    .text.HAL_GetUIDw2:00000000 $t
+     /tmp/ccGH2Jrf.s:662    .text.HAL_GetUIDw2:00000000 HAL_GetUIDw2
+ARM GAS  /tmp/ccGH2Jrf.s 			page 27
 
 
-     /tmp/cchnWK1C.s:677    .text.HAL_GetUIDw2:00000008 $d
-     /tmp/cchnWK1C.s:682    .text.HAL_DBGMCU_EnableDBGSleepMode:00000000 $t
-     /tmp/cchnWK1C.s:688    .text.HAL_DBGMCU_EnableDBGSleepMode:00000000 HAL_DBGMCU_EnableDBGSleepMode
-     /tmp/cchnWK1C.s:705    .text.HAL_DBGMCU_EnableDBGSleepMode:0000000c $d
-     /tmp/cchnWK1C.s:710    .text.HAL_DBGMCU_DisableDBGSleepMode:00000000 $t
-     /tmp/cchnWK1C.s:716    .text.HAL_DBGMCU_DisableDBGSleepMode:00000000 HAL_DBGMCU_DisableDBGSleepMode
-     /tmp/cchnWK1C.s:733    .text.HAL_DBGMCU_DisableDBGSleepMode:0000000c $d
-     /tmp/cchnWK1C.s:738    .text.HAL_DBGMCU_EnableDBGStopMode:00000000 $t
-     /tmp/cchnWK1C.s:744    .text.HAL_DBGMCU_EnableDBGStopMode:00000000 HAL_DBGMCU_EnableDBGStopMode
-     /tmp/cchnWK1C.s:761    .text.HAL_DBGMCU_EnableDBGStopMode:0000000c $d
-     /tmp/cchnWK1C.s:766    .text.HAL_DBGMCU_DisableDBGStopMode:00000000 $t
-     /tmp/cchnWK1C.s:772    .text.HAL_DBGMCU_DisableDBGStopMode:00000000 HAL_DBGMCU_DisableDBGStopMode
-     /tmp/cchnWK1C.s:789    .text.HAL_DBGMCU_DisableDBGStopMode:0000000c $d
-     /tmp/cchnWK1C.s:794    .text.HAL_DBGMCU_EnableDBGStandbyMode:00000000 $t
-     /tmp/cchnWK1C.s:800    .text.HAL_DBGMCU_EnableDBGStandbyMode:00000000 HAL_DBGMCU_EnableDBGStandbyMode
-     /tmp/cchnWK1C.s:817    .text.HAL_DBGMCU_EnableDBGStandbyMode:0000000c $d
-     /tmp/cchnWK1C.s:822    .text.HAL_DBGMCU_DisableDBGStandbyMode:00000000 $t
-     /tmp/cchnWK1C.s:828    .text.HAL_DBGMCU_DisableDBGStandbyMode:00000000 HAL_DBGMCU_DisableDBGStandbyMode
-     /tmp/cchnWK1C.s:845    .text.HAL_DBGMCU_DisableDBGStandbyMode:0000000c $d
-     /tmp/cchnWK1C.s:857    .data.uwTickPrio:00000000 $d
-     /tmp/cchnWK1C.s:864    .bss.uwTick:00000000 $d
+     /tmp/ccGH2Jrf.s:677    .text.HAL_GetUIDw2:00000008 $d
+     /tmp/ccGH2Jrf.s:682    .text.HAL_DBGMCU_EnableDBGSleepMode:00000000 $t
+     /tmp/ccGH2Jrf.s:688    .text.HAL_DBGMCU_EnableDBGSleepMode:00000000 HAL_DBGMCU_EnableDBGSleepMode
+     /tmp/ccGH2Jrf.s:705    .text.HAL_DBGMCU_EnableDBGSleepMode:0000000c $d
+     /tmp/ccGH2Jrf.s:710    .text.HAL_DBGMCU_DisableDBGSleepMode:00000000 $t
+     /tmp/ccGH2Jrf.s:716    .text.HAL_DBGMCU_DisableDBGSleepMode:00000000 HAL_DBGMCU_DisableDBGSleepMode
+     /tmp/ccGH2Jrf.s:733    .text.HAL_DBGMCU_DisableDBGSleepMode:0000000c $d
+     /tmp/ccGH2Jrf.s:738    .text.HAL_DBGMCU_EnableDBGStopMode:00000000 $t
+     /tmp/ccGH2Jrf.s:744    .text.HAL_DBGMCU_EnableDBGStopMode:00000000 HAL_DBGMCU_EnableDBGStopMode
+     /tmp/ccGH2Jrf.s:761    .text.HAL_DBGMCU_EnableDBGStopMode:0000000c $d
+     /tmp/ccGH2Jrf.s:766    .text.HAL_DBGMCU_DisableDBGStopMode:00000000 $t
+     /tmp/ccGH2Jrf.s:772    .text.HAL_DBGMCU_DisableDBGStopMode:00000000 HAL_DBGMCU_DisableDBGStopMode
+     /tmp/ccGH2Jrf.s:789    .text.HAL_DBGMCU_DisableDBGStopMode:0000000c $d
+     /tmp/ccGH2Jrf.s:794    .text.HAL_DBGMCU_EnableDBGStandbyMode:00000000 $t
+     /tmp/ccGH2Jrf.s:800    .text.HAL_DBGMCU_EnableDBGStandbyMode:00000000 HAL_DBGMCU_EnableDBGStandbyMode
+     /tmp/ccGH2Jrf.s:817    .text.HAL_DBGMCU_EnableDBGStandbyMode:0000000c $d
+     /tmp/ccGH2Jrf.s:822    .text.HAL_DBGMCU_DisableDBGStandbyMode:00000000 $t
+     /tmp/ccGH2Jrf.s:828    .text.HAL_DBGMCU_DisableDBGStandbyMode:00000000 HAL_DBGMCU_DisableDBGStandbyMode
+     /tmp/ccGH2Jrf.s:845    .text.HAL_DBGMCU_DisableDBGStandbyMode:0000000c $d
+     /tmp/ccGH2Jrf.s:857    .data.uwTickPrio:00000000 $d
+     /tmp/ccGH2Jrf.s:864    .bss.uwTick:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_SYSTICK_Config
