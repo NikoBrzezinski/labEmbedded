@@ -18,8 +18,6 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "stm32f3xx_hal.h"
-#include "stm32f3xx_hal_def.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -125,7 +123,7 @@ HAL_StatusTypeDef lcd_SendData(I2C_HandleTypeDef *hi2c, uint8_t data) {
 HAL_StatusTypeDef lcd_Init(I2C_HandleTypeDef *hi2c) {
    HAL_StatusTypeDef status;
     // 4-bit initialization sequence as per HD44780 datasheet
-    HAL_Delay(50);  // Wait >40ms after power on
+    HAL_Delay(100);  // Wait >40ms after power on
     
     status=lcd_SendCmd(hi2c, 0x30);
     HAL_Delay(5);   // Wait >4.1ms
@@ -399,7 +397,7 @@ static void MX_TIM1_Init(void)
   htim1.Instance = TIM1;
   htim1.Init.Prescaler = 2996;
   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim1.Init.Period = 999;
+  htim1.Init.Period = 1999;
   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV2;
   htim1.Init.RepetitionCounter = 0;
   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;

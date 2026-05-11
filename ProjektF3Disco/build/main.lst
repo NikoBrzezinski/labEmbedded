@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cczOMkX7.s 			page 1
+ARM GAS  /tmp/ccH3treI.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -47,461 +47,459 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
   18:Src/main.c    **** /* USER CODE END Header */
   19:Src/main.c    **** /* Includes ------------------------------------------------------------------*/
   20:Src/main.c    **** #include "main.h"
-  21:Src/main.c    **** #include "stm32f3xx_hal.h"
-  22:Src/main.c    **** #include "stm32f3xx_hal_def.h"
-  23:Src/main.c    **** 
-  24:Src/main.c    **** /* Private includes ----------------------------------------------------------*/
-  25:Src/main.c    **** /* USER CODE BEGIN Includes */
-  26:Src/main.c    **** #include "stdio.h"
-  27:Src/main.c    **** /* USER CODE END Includes */
-  28:Src/main.c    **** 
-  29:Src/main.c    **** /* Private typedef -----------------------------------------------------------*/
-  30:Src/main.c    **** /* USER CODE BEGIN PTD */
+  21:Src/main.c    **** 
+  22:Src/main.c    **** /* Private includes ----------------------------------------------------------*/
+  23:Src/main.c    **** /* USER CODE BEGIN Includes */
+  24:Src/main.c    **** #include "stdio.h"
+  25:Src/main.c    **** /* USER CODE END Includes */
+  26:Src/main.c    **** 
+  27:Src/main.c    **** /* Private typedef -----------------------------------------------------------*/
+  28:Src/main.c    **** /* USER CODE BEGIN PTD */
+  29:Src/main.c    **** 
+  30:Src/main.c    **** /* USER CODE END PTD */
   31:Src/main.c    **** 
-ARM GAS  /tmp/cczOMkX7.s 			page 2
+ARM GAS  /tmp/ccH3treI.s 			page 2
 
 
-  32:Src/main.c    **** /* USER CODE END PTD */
-  33:Src/main.c    **** 
-  34:Src/main.c    **** /* Private define ------------------------------------------------------------*/
-  35:Src/main.c    **** /* USER CODE BEGIN PD */
-  36:Src/main.c    **** #define LCD_ADDR 0x4E
-  37:Src/main.c    **** #define LCD_I2C &hi2c1
-  38:Src/main.c    **** #define SENSOR_ADDR 0x20
-  39:Src/main.c    **** #define SENSOR_I2C &hi2c2 
-  40:Src/main.c    **** /* USER CODE END PD */
-  41:Src/main.c    **** 
-  42:Src/main.c    **** /* Private macro -------------------------------------------------------------*/
-  43:Src/main.c    **** /* USER CODE BEGIN PM */
-  44:Src/main.c    **** #define LCD_ERROR HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
-  45:Src/main.c    **** #define SENSOR_ERROR HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_9);
-  46:Src/main.c    **** /* USER CODE END PM */
-  47:Src/main.c    **** 
-  48:Src/main.c    **** /* Private variables ---------------------------------------------------------*/
-  49:Src/main.c    **** I2C_HandleTypeDef hi2c1;
-  50:Src/main.c    **** I2C_HandleTypeDef hi2c2;
-  51:Src/main.c    **** DMA_HandleTypeDef hdma_i2c2_rx;
+  32:Src/main.c    **** /* Private define ------------------------------------------------------------*/
+  33:Src/main.c    **** /* USER CODE BEGIN PD */
+  34:Src/main.c    **** #define LCD_ADDR 0x4E
+  35:Src/main.c    **** #define LCD_I2C &hi2c1
+  36:Src/main.c    **** #define SENSOR_ADDR 0x20
+  37:Src/main.c    **** #define SENSOR_I2C &hi2c2 
+  38:Src/main.c    **** /* USER CODE END PD */
+  39:Src/main.c    **** 
+  40:Src/main.c    **** /* Private macro -------------------------------------------------------------*/
+  41:Src/main.c    **** /* USER CODE BEGIN PM */
+  42:Src/main.c    **** #define LCD_ERROR HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
+  43:Src/main.c    **** #define SENSOR_ERROR HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_9);
+  44:Src/main.c    **** /* USER CODE END PM */
+  45:Src/main.c    **** 
+  46:Src/main.c    **** /* Private variables ---------------------------------------------------------*/
+  47:Src/main.c    **** I2C_HandleTypeDef hi2c1;
+  48:Src/main.c    **** I2C_HandleTypeDef hi2c2;
+  49:Src/main.c    **** DMA_HandleTypeDef hdma_i2c2_rx;
+  50:Src/main.c    **** 
+  51:Src/main.c    **** TIM_HandleTypeDef htim1;
   52:Src/main.c    **** 
-  53:Src/main.c    **** TIM_HandleTypeDef htim1;
-  54:Src/main.c    **** 
-  55:Src/main.c    **** /* USER CODE BEGIN PV */
-  56:Src/main.c    **** uint8_t rx_buffer[2];
-  57:Src/main.c    **** volatile uint16_t full_word;
-  58:Src/main.c    **** volatile uint8_t sensor_read_flag=0;
-  59:Src/main.c    **** /* USER CODE END PV */
-  60:Src/main.c    **** 
-  61:Src/main.c    **** /* Private function prototypes -----------------------------------------------*/
-  62:Src/main.c    **** void SystemClock_Config(void);
-  63:Src/main.c    **** static void MX_GPIO_Init(void);
-  64:Src/main.c    **** static void MX_DMA_Init(void);
-  65:Src/main.c    **** static void MX_TIM1_Init(void);
-  66:Src/main.c    **** static void MX_I2C1_Init(void);
-  67:Src/main.c    **** static void MX_I2C2_Init(void);
-  68:Src/main.c    **** /* USER CODE BEGIN PFP */
-  69:Src/main.c    **** 
-  70:Src/main.c    **** HAL_StatusTypeDef lcd_Display(I2C_HandleTypeDef*,uint8_t, uint8_t, const char*);
-  71:Src/main.c    **** /* USER CODE END PFP */
-  72:Src/main.c    **** 
-  73:Src/main.c    **** /* Private user code ---------------------------------------------------------*/
-  74:Src/main.c    **** /* USER CODE BEGIN 0 */
-  75:Src/main.c    ****    void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
-  76:Src/main.c    **** 	HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_8);
-  77:Src/main.c    ****    if (*SENSOR_I2C.State==HAL_I2C_STATE_READY){
-  78:Src/main.c    **** 
-  79:Src/main.c    ****       if(HAL_I2C_Mem_Read_DMA(SENSOR_I2C, SENSOR_ADDR, 0x04, I2C_MEMADD_SIZE_8BIT, rx_buffer, 2)!=H
-  80:Src/main.c    ****          SENSOR_ERROR
-  81:Src/main.c    ****       }
-  82:Src/main.c    ****    }
-  83:Src/main.c    **** }
-  84:Src/main.c    **** 
-  85:Src/main.c    **** void HAL_I2C_MemRxCpltCallback(I2C_HandleTypeDef *hi2c) {
-  86:Src/main.c    ****    full_word = (rx_buffer[1] << 8) | rx_buffer[0];
-  87:Src/main.c    ****    sensor_read_flag=1;
-  88:Src/main.c    **** }
-ARM GAS  /tmp/cczOMkX7.s 			page 3
+  53:Src/main.c    **** /* USER CODE BEGIN PV */
+  54:Src/main.c    **** uint8_t rx_buffer[2];
+  55:Src/main.c    **** volatile uint16_t full_word;
+  56:Src/main.c    **** volatile uint8_t sensor_read_flag=0;
+  57:Src/main.c    **** /* USER CODE END PV */
+  58:Src/main.c    **** 
+  59:Src/main.c    **** /* Private function prototypes -----------------------------------------------*/
+  60:Src/main.c    **** void SystemClock_Config(void);
+  61:Src/main.c    **** static void MX_GPIO_Init(void);
+  62:Src/main.c    **** static void MX_DMA_Init(void);
+  63:Src/main.c    **** static void MX_TIM1_Init(void);
+  64:Src/main.c    **** static void MX_I2C1_Init(void);
+  65:Src/main.c    **** static void MX_I2C2_Init(void);
+  66:Src/main.c    **** /* USER CODE BEGIN PFP */
+  67:Src/main.c    **** 
+  68:Src/main.c    **** HAL_StatusTypeDef lcd_Display(I2C_HandleTypeDef*,uint8_t, uint8_t, const char*);
+  69:Src/main.c    **** /* USER CODE END PFP */
+  70:Src/main.c    **** 
+  71:Src/main.c    **** /* Private user code ---------------------------------------------------------*/
+  72:Src/main.c    **** /* USER CODE BEGIN 0 */
+  73:Src/main.c    ****    void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
+  74:Src/main.c    **** 	HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_8);
+  75:Src/main.c    ****    if (*SENSOR_I2C.State==HAL_I2C_STATE_READY){
+  76:Src/main.c    **** 
+  77:Src/main.c    ****       if(HAL_I2C_Mem_Read_DMA(SENSOR_I2C, SENSOR_ADDR, 0x04, I2C_MEMADD_SIZE_8BIT, rx_buffer, 2)!=H
+  78:Src/main.c    ****          SENSOR_ERROR
+  79:Src/main.c    ****       }
+  80:Src/main.c    ****    }
+  81:Src/main.c    **** }
+  82:Src/main.c    **** 
+  83:Src/main.c    **** void HAL_I2C_MemRxCpltCallback(I2C_HandleTypeDef *hi2c) {
+  84:Src/main.c    ****    full_word = (rx_buffer[1] << 8) | rx_buffer[0];
+  85:Src/main.c    ****    sensor_read_flag=1;
+  86:Src/main.c    **** }
+  87:Src/main.c    **** 
+  88:Src/main.c    **** HAL_StatusTypeDef lcd_SendCmd(I2C_HandleTypeDef *hi2c, uint8_t cmd) {
+ARM GAS  /tmp/ccH3treI.s 			page 3
 
 
-  89:Src/main.c    **** 
-  90:Src/main.c    **** HAL_StatusTypeDef lcd_SendCmd(I2C_HandleTypeDef *hi2c, uint8_t cmd) {
-  91:Src/main.c    ****     uint8_t data_u, data_l;
-  92:Src/main.c    ****     uint8_t data_t[4];
-  93:Src/main.c    ****     
-  94:Src/main.c    ****     data_u = (cmd & 0xF0);         // Upper nibble
-  95:Src/main.c    ****     data_l = ((cmd << 4) & 0xF0);  // Lower nibble
-  96:Src/main.c    ****     
-  97:Src/main.c    ****     // The PCF8574 pinout: Bit 7-4=Data, Bit 3=Backlight, Bit 2=EN, Bit 1=RW, Bit 0=RS
-  98:Src/main.c    ****     // Backlight = 1 (0x08), EN = 1 (0x04), RS = 0 (Command)
-  99:Src/main.c    ****     
- 100:Src/main.c    ****     data_t[0] = data_u | 0x0C;  // EN=1, RS=0, Backlight=1
- 101:Src/main.c    ****     data_t[1] = data_u | 0x08;  // EN=0, RS=0, Backlight=1
- 102:Src/main.c    ****     data_t[2] = data_l | 0x0C;  // EN=1, RS=0, Backlight=1
- 103:Src/main.c    ****     data_t[3] = data_l | 0x08;  // EN=0, RS=0, Backlight=1
- 104:Src/main.c    ****     
- 105:Src/main.c    ****     return HAL_I2C_Master_Transmit(&hi2c1, LCD_ADDR, data_t, 4, 100);
- 106:Src/main.c    **** }
- 107:Src/main.c    **** 
- 108:Src/main.c    **** HAL_StatusTypeDef lcd_SendData(I2C_HandleTypeDef *hi2c, uint8_t data) {
- 109:Src/main.c    ****     uint8_t data_u, data_l;
- 110:Src/main.c    ****     uint8_t data_t[4];
- 111:Src/main.c    ****     
- 112:Src/main.c    ****     data_u = (data & 0xF0);
- 113:Src/main.c    ****     data_l = ((data << 4) & 0xF0);
+  89:Src/main.c    ****     uint8_t data_u, data_l;
+  90:Src/main.c    ****     uint8_t data_t[4];
+  91:Src/main.c    ****     
+  92:Src/main.c    ****     data_u = (cmd & 0xF0);         // Upper nibble
+  93:Src/main.c    ****     data_l = ((cmd << 4) & 0xF0);  // Lower nibble
+  94:Src/main.c    ****     
+  95:Src/main.c    ****     // The PCF8574 pinout: Bit 7-4=Data, Bit 3=Backlight, Bit 2=EN, Bit 1=RW, Bit 0=RS
+  96:Src/main.c    ****     // Backlight = 1 (0x08), EN = 1 (0x04), RS = 0 (Command)
+  97:Src/main.c    ****     
+  98:Src/main.c    ****     data_t[0] = data_u | 0x0C;  // EN=1, RS=0, Backlight=1
+  99:Src/main.c    ****     data_t[1] = data_u | 0x08;  // EN=0, RS=0, Backlight=1
+ 100:Src/main.c    ****     data_t[2] = data_l | 0x0C;  // EN=1, RS=0, Backlight=1
+ 101:Src/main.c    ****     data_t[3] = data_l | 0x08;  // EN=0, RS=0, Backlight=1
+ 102:Src/main.c    ****     
+ 103:Src/main.c    ****     return HAL_I2C_Master_Transmit(&hi2c1, LCD_ADDR, data_t, 4, 100);
+ 104:Src/main.c    **** }
+ 105:Src/main.c    **** 
+ 106:Src/main.c    **** HAL_StatusTypeDef lcd_SendData(I2C_HandleTypeDef *hi2c, uint8_t data) {
+ 107:Src/main.c    ****     uint8_t data_u, data_l;
+ 108:Src/main.c    ****     uint8_t data_t[4];
+ 109:Src/main.c    ****     
+ 110:Src/main.c    ****     data_u = (data & 0xF0);
+ 111:Src/main.c    ****     data_l = ((data << 4) & 0xF0);
+ 112:Src/main.c    ****     
+ 113:Src/main.c    ****     // Backlight = 1 (0x08), EN = 1 (0x04), RS = 1 (Data)
  114:Src/main.c    ****     
- 115:Src/main.c    ****     // Backlight = 1 (0x08), EN = 1 (0x04), RS = 1 (Data)
- 116:Src/main.c    ****     
- 117:Src/main.c    ****     data_t[0] = data_u | 0x0D;  // EN=1, RS=1, Backlight=1
- 118:Src/main.c    ****     data_t[1] = data_u | 0x09;  // EN=0, RS=1, Backlight=1
- 119:Src/main.c    ****     data_t[2] = data_l | 0x0D;  // EN=1, RS=1, Backlight=1
- 120:Src/main.c    ****     data_t[3] = data_l | 0x09;  // EN=0, RS=1, Backlight=1
- 121:Src/main.c    ****     
- 122:Src/main.c    ****     return HAL_I2C_Master_Transmit(&hi2c1, LCD_ADDR, data_t, 4, 100);
- 123:Src/main.c    **** }
- 124:Src/main.c    **** 
- 125:Src/main.c    **** HAL_StatusTypeDef lcd_Init(I2C_HandleTypeDef *hi2c) {
- 126:Src/main.c    ****    HAL_StatusTypeDef status;
- 127:Src/main.c    ****     // 4-bit initialization sequence as per HD44780 datasheet
- 128:Src/main.c    ****     HAL_Delay(50);  // Wait >40ms after power on
- 129:Src/main.c    ****     
- 130:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x30);
- 131:Src/main.c    ****     HAL_Delay(5);   // Wait >4.1ms
- 132:Src/main.c    ****     
- 133:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x20);  // Switch to 4-bit mode
- 134:Src/main.c    ****     HAL_Delay(10);
- 135:Src/main.c    **** 
- 136:Src/main.c    ****     // Display initialization
- 137:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x28); // Function set: 4-bit mode, 2 lines, 5x8 font
+ 115:Src/main.c    ****     data_t[0] = data_u | 0x0D;  // EN=1, RS=1, Backlight=1
+ 116:Src/main.c    ****     data_t[1] = data_u | 0x09;  // EN=0, RS=1, Backlight=1
+ 117:Src/main.c    ****     data_t[2] = data_l | 0x0D;  // EN=1, RS=1, Backlight=1
+ 118:Src/main.c    ****     data_t[3] = data_l | 0x09;  // EN=0, RS=1, Backlight=1
+ 119:Src/main.c    ****     
+ 120:Src/main.c    ****     return HAL_I2C_Master_Transmit(&hi2c1, LCD_ADDR, data_t, 4, 100);
+ 121:Src/main.c    **** }
+ 122:Src/main.c    **** 
+ 123:Src/main.c    **** HAL_StatusTypeDef lcd_Init(I2C_HandleTypeDef *hi2c) {
+ 124:Src/main.c    ****    HAL_StatusTypeDef status;
+ 125:Src/main.c    ****     // 4-bit initialization sequence as per HD44780 datasheet
+ 126:Src/main.c    ****     HAL_Delay(100);  // Wait >40ms after power on
+ 127:Src/main.c    ****     
+ 128:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x30);
+ 129:Src/main.c    ****     HAL_Delay(5);   // Wait >4.1ms
+ 130:Src/main.c    ****     
+ 131:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x20);  // Switch to 4-bit mode
+ 132:Src/main.c    ****     HAL_Delay(10);
+ 133:Src/main.c    **** 
+ 134:Src/main.c    ****     // Display initialization
+ 135:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x28); // Function set: 4-bit mode, 2 lines, 5x8 font
+ 136:Src/main.c    ****     HAL_Delay(1);
+ 137:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x08); // Display ON/OFF control: Display off
  138:Src/main.c    ****     HAL_Delay(1);
- 139:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x08); // Display ON/OFF control: Display off
- 140:Src/main.c    ****     HAL_Delay(1);
- 141:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x01); // Clear display
- 142:Src/main.c    ****     HAL_Delay(2);      // Clearing needs extra time
- 143:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x06); // Entry mode set: Increment cursor
- 144:Src/main.c    ****     HAL_Delay(1);
- 145:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x0C); // Display ON, Cursor OFF, Blink OFF
-ARM GAS  /tmp/cczOMkX7.s 			page 4
+ 139:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x01); // Clear display
+ 140:Src/main.c    ****     HAL_Delay(2);      // Clearing needs extra time
+ 141:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x06); // Entry mode set: Increment cursor
+ 142:Src/main.c    ****     HAL_Delay(1);
+ 143:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x0C); // Display ON, Cursor OFF, Blink OFF
+ 144:Src/main.c    ****    return status;
+ 145:Src/main.c    **** }
+ARM GAS  /tmp/ccH3treI.s 			page 4
 
 
- 146:Src/main.c    ****    return status;
- 147:Src/main.c    **** }
- 148:Src/main.c    **** 
- 149:Src/main.c    **** HAL_StatusTypeDef lcd_Display(I2C_HandleTypeDef *hi2c,uint8_t row, uint8_t col, const char *str) {
- 150:Src/main.c    ****     uint8_t address = (row == 0) ? 0x80 : 0xC0;
- 151:Src/main.c    ****     address += col;
- 152:Src/main.c    ****     HAL_StatusTypeDef status;
+ 146:Src/main.c    **** 
+ 147:Src/main.c    **** HAL_StatusTypeDef lcd_Display(I2C_HandleTypeDef *hi2c,uint8_t row, uint8_t col, const char *str) {
+ 148:Src/main.c    ****     uint8_t address = (row == 0) ? 0x80 : 0xC0;
+ 149:Src/main.c    ****     address += col;
+ 150:Src/main.c    ****     HAL_StatusTypeDef status;
+ 151:Src/main.c    ****     
+ 152:Src/main.c    ****     status=lcd_SendCmd(hi2c,address);
  153:Src/main.c    ****     
- 154:Src/main.c    ****     status=lcd_SendCmd(hi2c,address);
- 155:Src/main.c    ****     
- 156:Src/main.c    ****     while (*str) {
- 157:Src/main.c    ****         status=lcd_SendData(hi2c,(uint8_t)*str++);
- 158:Src/main.c    ****     }
- 159:Src/main.c    ****     return status;
- 160:Src/main.c    **** }
- 161:Src/main.c    **** 
- 162:Src/main.c    **** void sensor_init(void) {
- 163:Src/main.c    ****     uint8_t config_data[2] = {0x00, 0x00};
- 164:Src/main.c    ****     if (HAL_I2C_Mem_Write(SENSOR_I2C, SENSOR_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, config_data, 2, 100)
- 165:Src/main.c    ****        SENSOR_ERROR
- 166:Src/main.c    ****     }
- 167:Src/main.c    ****     HAL_Delay(5); 
- 168:Src/main.c    **** }
- 169:Src/main.c    **** /* USER CODE END 0 */
- 170:Src/main.c    **** 
- 171:Src/main.c    **** /**
- 172:Src/main.c    ****   * @brief  The application entry point.
- 173:Src/main.c    ****   * @retval int
- 174:Src/main.c    ****   */
- 175:Src/main.c    **** int main(void)
- 176:Src/main.c    **** {
- 177:Src/main.c    **** 
- 178:Src/main.c    ****   /* USER CODE BEGIN 1 */
- 179:Src/main.c    ****    char msg[16];
- 180:Src/main.c    ****   /* USER CODE END 1 */
+ 154:Src/main.c    ****     while (*str) {
+ 155:Src/main.c    ****         status=lcd_SendData(hi2c,(uint8_t)*str++);
+ 156:Src/main.c    ****     }
+ 157:Src/main.c    ****     return status;
+ 158:Src/main.c    **** }
+ 159:Src/main.c    **** 
+ 160:Src/main.c    **** void sensor_init(void) {
+ 161:Src/main.c    ****     uint8_t config_data[2] = {0x00, 0x00};
+ 162:Src/main.c    ****     if (HAL_I2C_Mem_Write(SENSOR_I2C, SENSOR_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, config_data, 2, 100)
+ 163:Src/main.c    ****        SENSOR_ERROR
+ 164:Src/main.c    ****     }
+ 165:Src/main.c    ****     HAL_Delay(5); 
+ 166:Src/main.c    **** }
+ 167:Src/main.c    **** /* USER CODE END 0 */
+ 168:Src/main.c    **** 
+ 169:Src/main.c    **** /**
+ 170:Src/main.c    ****   * @brief  The application entry point.
+ 171:Src/main.c    ****   * @retval int
+ 172:Src/main.c    ****   */
+ 173:Src/main.c    **** int main(void)
+ 174:Src/main.c    **** {
+ 175:Src/main.c    **** 
+ 176:Src/main.c    ****   /* USER CODE BEGIN 1 */
+ 177:Src/main.c    ****    char msg[16];
+ 178:Src/main.c    ****   /* USER CODE END 1 */
+ 179:Src/main.c    **** 
+ 180:Src/main.c    ****   /* MCU Configuration--------------------------------------------------------*/
  181:Src/main.c    **** 
- 182:Src/main.c    ****   /* MCU Configuration--------------------------------------------------------*/
- 183:Src/main.c    **** 
- 184:Src/main.c    ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
- 185:Src/main.c    ****   HAL_Init();
+ 182:Src/main.c    ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+ 183:Src/main.c    ****   HAL_Init();
+ 184:Src/main.c    **** 
+ 185:Src/main.c    ****   /* USER CODE BEGIN Init */
  186:Src/main.c    **** 
- 187:Src/main.c    ****   /* USER CODE BEGIN Init */
+ 187:Src/main.c    ****   /* USER CODE END Init */
  188:Src/main.c    **** 
- 189:Src/main.c    ****   /* USER CODE END Init */
- 190:Src/main.c    **** 
- 191:Src/main.c    ****   /* Configure the system clock */
- 192:Src/main.c    ****   SystemClock_Config();
+ 189:Src/main.c    ****   /* Configure the system clock */
+ 190:Src/main.c    ****   SystemClock_Config();
+ 191:Src/main.c    **** 
+ 192:Src/main.c    ****   /* USER CODE BEGIN SysInit */
  193:Src/main.c    **** 
- 194:Src/main.c    ****   /* USER CODE BEGIN SysInit */
+ 194:Src/main.c    ****   /* USER CODE END SysInit */
  195:Src/main.c    **** 
- 196:Src/main.c    ****   /* USER CODE END SysInit */
- 197:Src/main.c    **** 
- 198:Src/main.c    ****   /* Initialize all configured peripherals */
- 199:Src/main.c    ****   MX_GPIO_Init();
- 200:Src/main.c    ****   MX_DMA_Init();
- 201:Src/main.c    ****   MX_TIM1_Init();
- 202:Src/main.c    ****   MX_I2C1_Init();
-ARM GAS  /tmp/cczOMkX7.s 			page 5
+ 196:Src/main.c    ****   /* Initialize all configured peripherals */
+ 197:Src/main.c    ****   MX_GPIO_Init();
+ 198:Src/main.c    ****   MX_DMA_Init();
+ 199:Src/main.c    ****   MX_TIM1_Init();
+ 200:Src/main.c    ****   MX_I2C1_Init();
+ 201:Src/main.c    ****   MX_I2C2_Init();
+ 202:Src/main.c    ****   /* USER CODE BEGIN 2 */
+ARM GAS  /tmp/ccH3treI.s 			page 5
 
 
- 203:Src/main.c    ****   MX_I2C2_Init();
- 204:Src/main.c    ****   /* USER CODE BEGIN 2 */
- 205:Src/main.c    ****   HAL_TIM_Base_Start_IT(&htim1);
- 206:Src/main.c    **** 
- 207:Src/main.c    ****   if(lcd_Init(LCD_I2C)!=HAL_OK){
- 208:Src/main.c    ****      LCD_ERROR
- 209:Src/main.c    ****   }
- 210:Src/main.c    ****    HAL_Delay(20);
- 211:Src/main.c    ****    if(lcd_Display(LCD_I2C,0,1,"Light Level")!=HAL_OK){
- 212:Src/main.c    ****      LCD_ERROR
- 213:Src/main.c    ****    }
- 214:Src/main.c    ****    HAL_Delay(20);
- 215:Src/main.c    ****   sensor_init();
- 216:Src/main.c    ****   HAL_Delay(20);
+ 203:Src/main.c    ****   HAL_TIM_Base_Start_IT(&htim1);
+ 204:Src/main.c    **** 
+ 205:Src/main.c    ****   if(lcd_Init(LCD_I2C)!=HAL_OK){
+ 206:Src/main.c    ****      LCD_ERROR
+ 207:Src/main.c    ****   }
+ 208:Src/main.c    ****    HAL_Delay(20);
+ 209:Src/main.c    ****    if(lcd_Display(LCD_I2C,0,1,"Light Level")!=HAL_OK){
+ 210:Src/main.c    ****      LCD_ERROR
+ 211:Src/main.c    ****    }
+ 212:Src/main.c    ****    HAL_Delay(20);
+ 213:Src/main.c    ****   sensor_init();
+ 214:Src/main.c    ****   HAL_Delay(20);
+ 215:Src/main.c    **** 
+ 216:Src/main.c    ****   /* USER CODE END 2 */
  217:Src/main.c    **** 
- 218:Src/main.c    ****   /* USER CODE END 2 */
- 219:Src/main.c    **** 
- 220:Src/main.c    ****   /* Infinite loop */
- 221:Src/main.c    ****   /* USER CODE BEGIN WHILE */
- 222:Src/main.c    ****   while (1)
- 223:Src/main.c    ****   {
- 224:Src/main.c    ****      if(sensor_read_flag==1){
- 225:Src/main.c    ****         sensor_read_flag=0;
- 226:Src/main.c    ****         sprintf(msg,"%u",full_word);
- 227:Src/main.c    ****         lcd_Display(LCD_I2C, 1, 1, msg);
- 228:Src/main.c    ****      }
- 229:Src/main.c    ****      HAL_Delay(100);
- 230:Src/main.c    ****     /* USER CODE END WHILE */
- 231:Src/main.c    **** 
- 232:Src/main.c    ****     /* USER CODE BEGIN 3 */
- 233:Src/main.c    ****   }
- 234:Src/main.c    ****   /* USER CODE END 3 */
- 235:Src/main.c    **** }
- 236:Src/main.c    **** 
- 237:Src/main.c    **** /**
- 238:Src/main.c    ****   * @brief System Clock Configuration
- 239:Src/main.c    ****   * @retval None
- 240:Src/main.c    ****   */
- 241:Src/main.c    **** void SystemClock_Config(void)
- 242:Src/main.c    **** {
- 243:Src/main.c    ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
- 244:Src/main.c    ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 245:Src/main.c    ****   RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
- 246:Src/main.c    **** 
- 247:Src/main.c    ****   /** Initializes the RCC Oscillators according to the specified parameters
- 248:Src/main.c    ****   * in the RCC_OscInitTypeDef structure.
- 249:Src/main.c    ****   */
- 250:Src/main.c    ****   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
- 251:Src/main.c    ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
- 252:Src/main.c    ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
- 253:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
- 254:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
- 255:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL12;
- 256:Src/main.c    ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 257:Src/main.c    ****   {
- 258:Src/main.c    ****     Error_Handler();
- 259:Src/main.c    ****   }
-ARM GAS  /tmp/cczOMkX7.s 			page 6
+ 218:Src/main.c    ****   /* Infinite loop */
+ 219:Src/main.c    ****   /* USER CODE BEGIN WHILE */
+ 220:Src/main.c    ****   while (1)
+ 221:Src/main.c    ****   {
+ 222:Src/main.c    ****      if(sensor_read_flag==1){
+ 223:Src/main.c    ****         sensor_read_flag=0;
+ 224:Src/main.c    ****         sprintf(msg,"%u",full_word);
+ 225:Src/main.c    ****         lcd_Display(LCD_I2C, 1, 1, msg);
+ 226:Src/main.c    ****      }
+ 227:Src/main.c    ****      HAL_Delay(100);
+ 228:Src/main.c    ****     /* USER CODE END WHILE */
+ 229:Src/main.c    **** 
+ 230:Src/main.c    ****     /* USER CODE BEGIN 3 */
+ 231:Src/main.c    ****   }
+ 232:Src/main.c    ****   /* USER CODE END 3 */
+ 233:Src/main.c    **** }
+ 234:Src/main.c    **** 
+ 235:Src/main.c    **** /**
+ 236:Src/main.c    ****   * @brief System Clock Configuration
+ 237:Src/main.c    ****   * @retval None
+ 238:Src/main.c    ****   */
+ 239:Src/main.c    **** void SystemClock_Config(void)
+ 240:Src/main.c    **** {
+ 241:Src/main.c    ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+ 242:Src/main.c    ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 243:Src/main.c    ****   RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
+ 244:Src/main.c    **** 
+ 245:Src/main.c    ****   /** Initializes the RCC Oscillators according to the specified parameters
+ 246:Src/main.c    ****   * in the RCC_OscInitTypeDef structure.
+ 247:Src/main.c    ****   */
+ 248:Src/main.c    ****   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+ 249:Src/main.c    ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+ 250:Src/main.c    ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 251:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+ 252:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+ 253:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL12;
+ 254:Src/main.c    ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 255:Src/main.c    ****   {
+ 256:Src/main.c    ****     Error_Handler();
+ 257:Src/main.c    ****   }
+ 258:Src/main.c    **** 
+ 259:Src/main.c    ****   /** Initializes the CPU, AHB and APB buses clocks
+ARM GAS  /tmp/ccH3treI.s 			page 6
 
 
- 260:Src/main.c    **** 
- 261:Src/main.c    ****   /** Initializes the CPU, AHB and APB buses clocks
- 262:Src/main.c    ****   */
- 263:Src/main.c    ****   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
- 264:Src/main.c    ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
- 265:Src/main.c    ****   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
- 266:Src/main.c    ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV2;
- 267:Src/main.c    ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV8;
- 268:Src/main.c    ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV8;
- 269:Src/main.c    **** 
- 270:Src/main.c    ****   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
- 271:Src/main.c    ****   {
- 272:Src/main.c    ****     Error_Handler();
- 273:Src/main.c    ****   }
- 274:Src/main.c    ****   PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_I2C1|RCC_PERIPHCLK_I2C2
- 275:Src/main.c    ****                               |RCC_PERIPHCLK_TIM1;
- 276:Src/main.c    ****   PeriphClkInit.I2c1ClockSelection = RCC_I2C1CLKSOURCE_HSI;
- 277:Src/main.c    ****   PeriphClkInit.I2c2ClockSelection = RCC_I2C2CLKSOURCE_HSI;
- 278:Src/main.c    ****   PeriphClkInit.Tim1ClockSelection = RCC_TIM1CLK_HCLK;
- 279:Src/main.c    ****   if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
- 280:Src/main.c    ****   {
- 281:Src/main.c    ****     Error_Handler();
- 282:Src/main.c    ****   }
- 283:Src/main.c    **** }
- 284:Src/main.c    **** 
- 285:Src/main.c    **** /**
- 286:Src/main.c    ****   * @brief I2C1 Initialization Function
- 287:Src/main.c    ****   * @param None
- 288:Src/main.c    ****   * @retval None
- 289:Src/main.c    ****   */
- 290:Src/main.c    **** static void MX_I2C1_Init(void)
- 291:Src/main.c    **** {
+ 260:Src/main.c    ****   */
+ 261:Src/main.c    ****   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+ 262:Src/main.c    ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+ 263:Src/main.c    ****   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+ 264:Src/main.c    ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV2;
+ 265:Src/main.c    ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV8;
+ 266:Src/main.c    ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV8;
+ 267:Src/main.c    **** 
+ 268:Src/main.c    ****   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
+ 269:Src/main.c    ****   {
+ 270:Src/main.c    ****     Error_Handler();
+ 271:Src/main.c    ****   }
+ 272:Src/main.c    ****   PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_I2C1|RCC_PERIPHCLK_I2C2
+ 273:Src/main.c    ****                               |RCC_PERIPHCLK_TIM1;
+ 274:Src/main.c    ****   PeriphClkInit.I2c1ClockSelection = RCC_I2C1CLKSOURCE_HSI;
+ 275:Src/main.c    ****   PeriphClkInit.I2c2ClockSelection = RCC_I2C2CLKSOURCE_HSI;
+ 276:Src/main.c    ****   PeriphClkInit.Tim1ClockSelection = RCC_TIM1CLK_HCLK;
+ 277:Src/main.c    ****   if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
+ 278:Src/main.c    ****   {
+ 279:Src/main.c    ****     Error_Handler();
+ 280:Src/main.c    ****   }
+ 281:Src/main.c    **** }
+ 282:Src/main.c    **** 
+ 283:Src/main.c    **** /**
+ 284:Src/main.c    ****   * @brief I2C1 Initialization Function
+ 285:Src/main.c    ****   * @param None
+ 286:Src/main.c    ****   * @retval None
+ 287:Src/main.c    ****   */
+ 288:Src/main.c    **** static void MX_I2C1_Init(void)
+ 289:Src/main.c    **** {
+ 290:Src/main.c    **** 
+ 291:Src/main.c    ****   /* USER CODE BEGIN I2C1_Init 0 */
  292:Src/main.c    **** 
- 293:Src/main.c    ****   /* USER CODE BEGIN I2C1_Init 0 */
+ 293:Src/main.c    ****   /* USER CODE END I2C1_Init 0 */
  294:Src/main.c    **** 
- 295:Src/main.c    ****   /* USER CODE END I2C1_Init 0 */
+ 295:Src/main.c    ****   /* USER CODE BEGIN I2C1_Init 1 */
  296:Src/main.c    **** 
- 297:Src/main.c    ****   /* USER CODE BEGIN I2C1_Init 1 */
- 298:Src/main.c    **** 
- 299:Src/main.c    ****   /* USER CODE END I2C1_Init 1 */
- 300:Src/main.c    ****   hi2c1.Instance = I2C1;
- 301:Src/main.c    ****   hi2c1.Init.Timing = 0x00201D2B;
- 302:Src/main.c    ****   hi2c1.Init.OwnAddress1 = 0;
- 303:Src/main.c    ****   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
- 304:Src/main.c    ****   hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
- 305:Src/main.c    ****   hi2c1.Init.OwnAddress2 = 0;
- 306:Src/main.c    ****   hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
- 307:Src/main.c    ****   hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
- 308:Src/main.c    ****   hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
- 309:Src/main.c    ****   if (HAL_I2C_Init(&hi2c1) != HAL_OK)
- 310:Src/main.c    ****   {
- 311:Src/main.c    ****     Error_Handler();
- 312:Src/main.c    ****   }
- 313:Src/main.c    **** 
- 314:Src/main.c    ****   /** Configure Analogue filter
- 315:Src/main.c    ****   */
- 316:Src/main.c    ****   if (HAL_I2CEx_ConfigAnalogFilter(&hi2c1, I2C_ANALOGFILTER_ENABLE) != HAL_OK)
-ARM GAS  /tmp/cczOMkX7.s 			page 7
+ 297:Src/main.c    ****   /* USER CODE END I2C1_Init 1 */
+ 298:Src/main.c    ****   hi2c1.Instance = I2C1;
+ 299:Src/main.c    ****   hi2c1.Init.Timing = 0x00201D2B;
+ 300:Src/main.c    ****   hi2c1.Init.OwnAddress1 = 0;
+ 301:Src/main.c    ****   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+ 302:Src/main.c    ****   hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+ 303:Src/main.c    ****   hi2c1.Init.OwnAddress2 = 0;
+ 304:Src/main.c    ****   hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+ 305:Src/main.c    ****   hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+ 306:Src/main.c    ****   hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+ 307:Src/main.c    ****   if (HAL_I2C_Init(&hi2c1) != HAL_OK)
+ 308:Src/main.c    ****   {
+ 309:Src/main.c    ****     Error_Handler();
+ 310:Src/main.c    ****   }
+ 311:Src/main.c    **** 
+ 312:Src/main.c    ****   /** Configure Analogue filter
+ 313:Src/main.c    ****   */
+ 314:Src/main.c    ****   if (HAL_I2CEx_ConfigAnalogFilter(&hi2c1, I2C_ANALOGFILTER_ENABLE) != HAL_OK)
+ 315:Src/main.c    ****   {
+ 316:Src/main.c    ****     Error_Handler();
+ARM GAS  /tmp/ccH3treI.s 			page 7
 
 
- 317:Src/main.c    ****   {
- 318:Src/main.c    ****     Error_Handler();
- 319:Src/main.c    ****   }
- 320:Src/main.c    **** 
- 321:Src/main.c    ****   /** Configure Digital filter
- 322:Src/main.c    ****   */
- 323:Src/main.c    ****   if (HAL_I2CEx_ConfigDigitalFilter(&hi2c1, 0) != HAL_OK)
- 324:Src/main.c    ****   {
- 325:Src/main.c    ****     Error_Handler();
- 326:Src/main.c    ****   }
- 327:Src/main.c    ****   /* USER CODE BEGIN I2C1_Init 2 */
+ 317:Src/main.c    ****   }
+ 318:Src/main.c    **** 
+ 319:Src/main.c    ****   /** Configure Digital filter
+ 320:Src/main.c    ****   */
+ 321:Src/main.c    ****   if (HAL_I2CEx_ConfigDigitalFilter(&hi2c1, 0) != HAL_OK)
+ 322:Src/main.c    ****   {
+ 323:Src/main.c    ****     Error_Handler();
+ 324:Src/main.c    ****   }
+ 325:Src/main.c    ****   /* USER CODE BEGIN I2C1_Init 2 */
+ 326:Src/main.c    **** 
+ 327:Src/main.c    ****   /* USER CODE END I2C1_Init 2 */
  328:Src/main.c    **** 
- 329:Src/main.c    ****   /* USER CODE END I2C1_Init 2 */
+ 329:Src/main.c    **** }
  330:Src/main.c    **** 
- 331:Src/main.c    **** }
- 332:Src/main.c    **** 
- 333:Src/main.c    **** /**
- 334:Src/main.c    ****   * @brief I2C2 Initialization Function
- 335:Src/main.c    ****   * @param None
- 336:Src/main.c    ****   * @retval None
- 337:Src/main.c    ****   */
- 338:Src/main.c    **** static void MX_I2C2_Init(void)
- 339:Src/main.c    **** {
+ 331:Src/main.c    **** /**
+ 332:Src/main.c    ****   * @brief I2C2 Initialization Function
+ 333:Src/main.c    ****   * @param None
+ 334:Src/main.c    ****   * @retval None
+ 335:Src/main.c    ****   */
+ 336:Src/main.c    **** static void MX_I2C2_Init(void)
+ 337:Src/main.c    **** {
+ 338:Src/main.c    **** 
+ 339:Src/main.c    ****   /* USER CODE BEGIN I2C2_Init 0 */
  340:Src/main.c    **** 
- 341:Src/main.c    ****   /* USER CODE BEGIN I2C2_Init 0 */
+ 341:Src/main.c    ****   /* USER CODE END I2C2_Init 0 */
  342:Src/main.c    **** 
- 343:Src/main.c    ****   /* USER CODE END I2C2_Init 0 */
+ 343:Src/main.c    ****   /* USER CODE BEGIN I2C2_Init 1 */
  344:Src/main.c    **** 
- 345:Src/main.c    ****   /* USER CODE BEGIN I2C2_Init 1 */
- 346:Src/main.c    **** 
- 347:Src/main.c    ****   /* USER CODE END I2C2_Init 1 */
- 348:Src/main.c    ****   hi2c2.Instance = I2C2;
- 349:Src/main.c    ****   hi2c2.Init.Timing = 0x00201D2B;
- 350:Src/main.c    ****   hi2c2.Init.OwnAddress1 = 0;
- 351:Src/main.c    ****   hi2c2.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
- 352:Src/main.c    ****   hi2c2.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
- 353:Src/main.c    ****   hi2c2.Init.OwnAddress2 = 0;
- 354:Src/main.c    ****   hi2c2.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
- 355:Src/main.c    ****   hi2c2.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
- 356:Src/main.c    ****   hi2c2.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
- 357:Src/main.c    ****   if (HAL_I2C_Init(&hi2c2) != HAL_OK)
- 358:Src/main.c    ****   {
- 359:Src/main.c    ****     Error_Handler();
- 360:Src/main.c    ****   }
- 361:Src/main.c    **** 
- 362:Src/main.c    ****   /** Configure Analogue filter
- 363:Src/main.c    ****   */
- 364:Src/main.c    ****   if (HAL_I2CEx_ConfigAnalogFilter(&hi2c2, I2C_ANALOGFILTER_ENABLE) != HAL_OK)
- 365:Src/main.c    ****   {
- 366:Src/main.c    ****     Error_Handler();
- 367:Src/main.c    ****   }
- 368:Src/main.c    **** 
- 369:Src/main.c    ****   /** Configure Digital filter
- 370:Src/main.c    ****   */
- 371:Src/main.c    ****   if (HAL_I2CEx_ConfigDigitalFilter(&hi2c2, 0) != HAL_OK)
- 372:Src/main.c    ****   {
- 373:Src/main.c    ****     Error_Handler();
-ARM GAS  /tmp/cczOMkX7.s 			page 8
+ 345:Src/main.c    ****   /* USER CODE END I2C2_Init 1 */
+ 346:Src/main.c    ****   hi2c2.Instance = I2C2;
+ 347:Src/main.c    ****   hi2c2.Init.Timing = 0x00201D2B;
+ 348:Src/main.c    ****   hi2c2.Init.OwnAddress1 = 0;
+ 349:Src/main.c    ****   hi2c2.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+ 350:Src/main.c    ****   hi2c2.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+ 351:Src/main.c    ****   hi2c2.Init.OwnAddress2 = 0;
+ 352:Src/main.c    ****   hi2c2.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+ 353:Src/main.c    ****   hi2c2.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+ 354:Src/main.c    ****   hi2c2.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+ 355:Src/main.c    ****   if (HAL_I2C_Init(&hi2c2) != HAL_OK)
+ 356:Src/main.c    ****   {
+ 357:Src/main.c    ****     Error_Handler();
+ 358:Src/main.c    ****   }
+ 359:Src/main.c    **** 
+ 360:Src/main.c    ****   /** Configure Analogue filter
+ 361:Src/main.c    ****   */
+ 362:Src/main.c    ****   if (HAL_I2CEx_ConfigAnalogFilter(&hi2c2, I2C_ANALOGFILTER_ENABLE) != HAL_OK)
+ 363:Src/main.c    ****   {
+ 364:Src/main.c    ****     Error_Handler();
+ 365:Src/main.c    ****   }
+ 366:Src/main.c    **** 
+ 367:Src/main.c    ****   /** Configure Digital filter
+ 368:Src/main.c    ****   */
+ 369:Src/main.c    ****   if (HAL_I2CEx_ConfigDigitalFilter(&hi2c2, 0) != HAL_OK)
+ 370:Src/main.c    ****   {
+ 371:Src/main.c    ****     Error_Handler();
+ 372:Src/main.c    ****   }
+ 373:Src/main.c    ****   /* USER CODE BEGIN I2C2_Init 2 */
+ARM GAS  /tmp/ccH3treI.s 			page 8
 
 
- 374:Src/main.c    ****   }
- 375:Src/main.c    ****   /* USER CODE BEGIN I2C2_Init 2 */
+ 374:Src/main.c    **** 
+ 375:Src/main.c    ****   /* USER CODE END I2C2_Init 2 */
  376:Src/main.c    **** 
- 377:Src/main.c    ****   /* USER CODE END I2C2_Init 2 */
+ 377:Src/main.c    **** }
  378:Src/main.c    **** 
- 379:Src/main.c    **** }
- 380:Src/main.c    **** 
- 381:Src/main.c    **** /**
- 382:Src/main.c    ****   * @brief TIM1 Initialization Function
- 383:Src/main.c    ****   * @param None
- 384:Src/main.c    ****   * @retval None
- 385:Src/main.c    ****   */
- 386:Src/main.c    **** static void MX_TIM1_Init(void)
- 387:Src/main.c    **** {
+ 379:Src/main.c    **** /**
+ 380:Src/main.c    ****   * @brief TIM1 Initialization Function
+ 381:Src/main.c    ****   * @param None
+ 382:Src/main.c    ****   * @retval None
+ 383:Src/main.c    ****   */
+ 384:Src/main.c    **** static void MX_TIM1_Init(void)
+ 385:Src/main.c    **** {
+ 386:Src/main.c    **** 
+ 387:Src/main.c    ****   /* USER CODE BEGIN TIM1_Init 0 */
  388:Src/main.c    **** 
- 389:Src/main.c    ****   /* USER CODE BEGIN TIM1_Init 0 */
+ 389:Src/main.c    ****   /* USER CODE END TIM1_Init 0 */
  390:Src/main.c    **** 
- 391:Src/main.c    ****   /* USER CODE END TIM1_Init 0 */
- 392:Src/main.c    **** 
- 393:Src/main.c    ****   TIM_ClockConfigTypeDef sClockSourceConfig = {0};
- 394:Src/main.c    ****   TIM_MasterConfigTypeDef sMasterConfig = {0};
+ 391:Src/main.c    ****   TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+ 392:Src/main.c    ****   TIM_MasterConfigTypeDef sMasterConfig = {0};
+ 393:Src/main.c    **** 
+ 394:Src/main.c    ****   /* USER CODE BEGIN TIM1_Init 1 */
  395:Src/main.c    **** 
- 396:Src/main.c    ****   /* USER CODE BEGIN TIM1_Init 1 */
- 397:Src/main.c    **** 
- 398:Src/main.c    ****   /* USER CODE END TIM1_Init 1 */
- 399:Src/main.c    ****   htim1.Instance = TIM1;
- 400:Src/main.c    ****   htim1.Init.Prescaler = 2996;
- 401:Src/main.c    ****   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
- 402:Src/main.c    ****   htim1.Init.Period = 999;
- 403:Src/main.c    ****   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV2;
- 404:Src/main.c    ****   htim1.Init.RepetitionCounter = 0;
- 405:Src/main.c    ****   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
- 406:Src/main.c    ****   if (HAL_TIM_Base_Init(&htim1) != HAL_OK)
- 407:Src/main.c    ****   {
- 408:Src/main.c    ****     Error_Handler();
- 409:Src/main.c    ****   }
- 410:Src/main.c    ****   sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
- 411:Src/main.c    ****   if (HAL_TIM_ConfigClockSource(&htim1, &sClockSourceConfig) != HAL_OK)
- 412:Src/main.c    ****   {
- 413:Src/main.c    ****     Error_Handler();
- 414:Src/main.c    ****   }
- 415:Src/main.c    ****   sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
- 416:Src/main.c    ****   sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
- 417:Src/main.c    ****   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
- 418:Src/main.c    ****   if (HAL_TIMEx_MasterConfigSynchronization(&htim1, &sMasterConfig) != HAL_OK)
- 419:Src/main.c    ****   {
- 420:Src/main.c    ****     Error_Handler();
- 421:Src/main.c    ****   }
- 422:Src/main.c    ****   /* USER CODE BEGIN TIM1_Init 2 */
+ 396:Src/main.c    ****   /* USER CODE END TIM1_Init 1 */
+ 397:Src/main.c    ****   htim1.Instance = TIM1;
+ 398:Src/main.c    ****   htim1.Init.Prescaler = 2996;
+ 399:Src/main.c    ****   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
+ 400:Src/main.c    ****   htim1.Init.Period = 1999;
+ 401:Src/main.c    ****   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV2;
+ 402:Src/main.c    ****   htim1.Init.RepetitionCounter = 0;
+ 403:Src/main.c    ****   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+ 404:Src/main.c    ****   if (HAL_TIM_Base_Init(&htim1) != HAL_OK)
+ 405:Src/main.c    ****   {
+ 406:Src/main.c    ****     Error_Handler();
+ 407:Src/main.c    ****   }
+ 408:Src/main.c    ****   sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+ 409:Src/main.c    ****   if (HAL_TIM_ConfigClockSource(&htim1, &sClockSourceConfig) != HAL_OK)
+ 410:Src/main.c    ****   {
+ 411:Src/main.c    ****     Error_Handler();
+ 412:Src/main.c    ****   }
+ 413:Src/main.c    ****   sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+ 414:Src/main.c    ****   sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
+ 415:Src/main.c    ****   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+ 416:Src/main.c    ****   if (HAL_TIMEx_MasterConfigSynchronization(&htim1, &sMasterConfig) != HAL_OK)
+ 417:Src/main.c    ****   {
+ 418:Src/main.c    ****     Error_Handler();
+ 419:Src/main.c    ****   }
+ 420:Src/main.c    ****   /* USER CODE BEGIN TIM1_Init 2 */
+ 421:Src/main.c    **** 
+ 422:Src/main.c    ****   /* USER CODE END TIM1_Init 2 */
  423:Src/main.c    **** 
- 424:Src/main.c    ****   /* USER CODE END TIM1_Init 2 */
+ 424:Src/main.c    **** }
  425:Src/main.c    **** 
- 426:Src/main.c    **** }
- 427:Src/main.c    **** 
- 428:Src/main.c    **** /**
- 429:Src/main.c    ****   * Enable DMA controller clock
- 430:Src/main.c    ****   */
-ARM GAS  /tmp/cczOMkX7.s 			page 9
+ 426:Src/main.c    **** /**
+ 427:Src/main.c    ****   * Enable DMA controller clock
+ 428:Src/main.c    ****   */
+ 429:Src/main.c    **** static void MX_DMA_Init(void)
+ 430:Src/main.c    **** {
+ARM GAS  /tmp/ccH3treI.s 			page 9
 
 
- 431:Src/main.c    **** static void MX_DMA_Init(void)
- 432:Src/main.c    **** {
- 433:Src/main.c    **** 
- 434:Src/main.c    ****   /* DMA controller clock enable */
- 435:Src/main.c    ****   __HAL_RCC_DMA1_CLK_ENABLE();
- 436:Src/main.c    **** 
- 437:Src/main.c    ****   /* DMA interrupt init */
- 438:Src/main.c    ****   /* DMA1_Channel5_IRQn interrupt configuration */
- 439:Src/main.c    ****   HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
- 440:Src/main.c    ****   HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
+ 431:Src/main.c    **** 
+ 432:Src/main.c    ****   /* DMA controller clock enable */
+ 433:Src/main.c    ****   __HAL_RCC_DMA1_CLK_ENABLE();
+ 434:Src/main.c    **** 
+ 435:Src/main.c    ****   /* DMA interrupt init */
+ 436:Src/main.c    ****   /* DMA1_Channel5_IRQn interrupt configuration */
+ 437:Src/main.c    ****   HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
+ 438:Src/main.c    ****   HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
+ 439:Src/main.c    **** 
+ 440:Src/main.c    **** }
  441:Src/main.c    **** 
- 442:Src/main.c    **** }
- 443:Src/main.c    **** 
- 444:Src/main.c    **** /**
- 445:Src/main.c    ****   * @brief GPIO Initialization Function
- 446:Src/main.c    ****   * @param None
- 447:Src/main.c    ****   * @retval None
- 448:Src/main.c    ****   */
- 449:Src/main.c    **** static void MX_GPIO_Init(void)
- 450:Src/main.c    **** {
-  28              		.loc 1 450 1 view -0
+ 442:Src/main.c    **** /**
+ 443:Src/main.c    ****   * @brief GPIO Initialization Function
+ 444:Src/main.c    ****   * @param None
+ 445:Src/main.c    ****   * @retval None
+ 446:Src/main.c    ****   */
+ 447:Src/main.c    **** static void MX_GPIO_Init(void)
+ 448:Src/main.c    **** {
+  28              		.loc 1 448 1 view -0
   29              		.cfi_startproc
   30              		@ args = 0, pretend = 0, frame = 40
   31              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -516,9 +514,9 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
   40 0002 8BB0     		sub	sp, sp, #44
   41              	.LCFI1:
   42              		.cfi_def_cfa_offset 64
- 451:Src/main.c    ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
-  43              		.loc 1 451 3 view .LVU1
-  44              		.loc 1 451 20 is_stmt 0 view .LVU2
+ 449:Src/main.c    ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+  43              		.loc 1 449 3 view .LVU1
+  44              		.loc 1 449 20 is_stmt 0 view .LVU2
   45 0004 05AD     		add	r5, sp, #20
   46 0006 0024     		movs	r4, #0
   47 0008 0594     		str	r4, [sp, #20]
@@ -526,263 +524,263 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
   49 000c 0794     		str	r4, [sp, #28]
   50 000e 0894     		str	r4, [sp, #32]
   51 0010 0994     		str	r4, [sp, #36]
- 452:Src/main.c    ****   /* USER CODE BEGIN MX_GPIO_Init_1 */
+ 450:Src/main.c    ****   /* USER CODE BEGIN MX_GPIO_Init_1 */
+ 451:Src/main.c    **** 
+ 452:Src/main.c    ****   /* USER CODE END MX_GPIO_Init_1 */
  453:Src/main.c    **** 
- 454:Src/main.c    ****   /* USER CODE END MX_GPIO_Init_1 */
- 455:Src/main.c    **** 
- 456:Src/main.c    ****   /* GPIO Ports Clock Enable */
- 457:Src/main.c    ****   __HAL_RCC_GPIOE_CLK_ENABLE();
-  52              		.loc 1 457 3 is_stmt 1 view .LVU3
+ 454:Src/main.c    ****   /* GPIO Ports Clock Enable */
+ 455:Src/main.c    ****   __HAL_RCC_GPIOE_CLK_ENABLE();
+  52              		.loc 1 455 3 is_stmt 1 view .LVU3
   53              	.LBB4:
-  54              		.loc 1 457 3 view .LVU4
-  55              		.loc 1 457 3 view .LVU5
+  54              		.loc 1 455 3 view .LVU4
+  55              		.loc 1 455 3 view .LVU5
   56 0012 374B     		ldr	r3, .L3
   57 0014 5A69     		ldr	r2, [r3, #20]
-ARM GAS  /tmp/cczOMkX7.s 			page 10
-
-
   58 0016 42F40012 		orr	r2, r2, #2097152
   59 001a 5A61     		str	r2, [r3, #20]
-  60              		.loc 1 457 3 view .LVU6
+ARM GAS  /tmp/ccH3treI.s 			page 10
+
+
+  60              		.loc 1 455 3 view .LVU6
   61 001c 5A69     		ldr	r2, [r3, #20]
   62 001e 02F40012 		and	r2, r2, #2097152
   63 0022 0092     		str	r2, [sp]
-  64              		.loc 1 457 3 view .LVU7
+  64              		.loc 1 455 3 view .LVU7
   65 0024 009A     		ldr	r2, [sp]
   66              	.LBE4:
-  67              		.loc 1 457 3 view .LVU8
- 458:Src/main.c    ****   __HAL_RCC_GPIOC_CLK_ENABLE();
-  68              		.loc 1 458 3 view .LVU9
+  67              		.loc 1 455 3 view .LVU8
+ 456:Src/main.c    ****   __HAL_RCC_GPIOC_CLK_ENABLE();
+  68              		.loc 1 456 3 view .LVU9
   69              	.LBB5:
-  70              		.loc 1 458 3 view .LVU10
-  71              		.loc 1 458 3 view .LVU11
+  70              		.loc 1 456 3 view .LVU10
+  71              		.loc 1 456 3 view .LVU11
   72 0026 5A69     		ldr	r2, [r3, #20]
   73 0028 42F40022 		orr	r2, r2, #524288
   74 002c 5A61     		str	r2, [r3, #20]
-  75              		.loc 1 458 3 view .LVU12
+  75              		.loc 1 456 3 view .LVU12
   76 002e 5A69     		ldr	r2, [r3, #20]
   77 0030 02F40022 		and	r2, r2, #524288
   78 0034 0192     		str	r2, [sp, #4]
-  79              		.loc 1 458 3 view .LVU13
+  79              		.loc 1 456 3 view .LVU13
   80 0036 019A     		ldr	r2, [sp, #4]
   81              	.LBE5:
-  82              		.loc 1 458 3 view .LVU14
- 459:Src/main.c    ****   __HAL_RCC_GPIOF_CLK_ENABLE();
-  83              		.loc 1 459 3 view .LVU15
+  82              		.loc 1 456 3 view .LVU14
+ 457:Src/main.c    ****   __HAL_RCC_GPIOF_CLK_ENABLE();
+  83              		.loc 1 457 3 view .LVU15
   84              	.LBB6:
-  85              		.loc 1 459 3 view .LVU16
-  86              		.loc 1 459 3 view .LVU17
+  85              		.loc 1 457 3 view .LVU16
+  86              		.loc 1 457 3 view .LVU17
   87 0038 5A69     		ldr	r2, [r3, #20]
   88 003a 42F48002 		orr	r2, r2, #4194304
   89 003e 5A61     		str	r2, [r3, #20]
-  90              		.loc 1 459 3 view .LVU18
+  90              		.loc 1 457 3 view .LVU18
   91 0040 5A69     		ldr	r2, [r3, #20]
   92 0042 02F48002 		and	r2, r2, #4194304
   93 0046 0292     		str	r2, [sp, #8]
-  94              		.loc 1 459 3 view .LVU19
+  94              		.loc 1 457 3 view .LVU19
   95 0048 029A     		ldr	r2, [sp, #8]
   96              	.LBE6:
-  97              		.loc 1 459 3 view .LVU20
- 460:Src/main.c    ****   __HAL_RCC_GPIOA_CLK_ENABLE();
-  98              		.loc 1 460 3 view .LVU21
+  97              		.loc 1 457 3 view .LVU20
+ 458:Src/main.c    ****   __HAL_RCC_GPIOA_CLK_ENABLE();
+  98              		.loc 1 458 3 view .LVU21
   99              	.LBB7:
- 100              		.loc 1 460 3 view .LVU22
- 101              		.loc 1 460 3 view .LVU23
+ 100              		.loc 1 458 3 view .LVU22
+ 101              		.loc 1 458 3 view .LVU23
  102 004a 5A69     		ldr	r2, [r3, #20]
  103 004c 42F40032 		orr	r2, r2, #131072
  104 0050 5A61     		str	r2, [r3, #20]
- 105              		.loc 1 460 3 view .LVU24
+ 105              		.loc 1 458 3 view .LVU24
  106 0052 5A69     		ldr	r2, [r3, #20]
  107 0054 02F40032 		and	r2, r2, #131072
  108 0058 0392     		str	r2, [sp, #12]
- 109              		.loc 1 460 3 view .LVU25
+ 109              		.loc 1 458 3 view .LVU25
  110 005a 039A     		ldr	r2, [sp, #12]
  111              	.LBE7:
-ARM GAS  /tmp/cczOMkX7.s 			page 11
+ 112              		.loc 1 458 3 view .LVU26
+ 459:Src/main.c    ****   __HAL_RCC_GPIOB_CLK_ENABLE();
+ARM GAS  /tmp/ccH3treI.s 			page 11
 
 
- 112              		.loc 1 460 3 view .LVU26
- 461:Src/main.c    ****   __HAL_RCC_GPIOB_CLK_ENABLE();
- 113              		.loc 1 461 3 view .LVU27
+ 113              		.loc 1 459 3 view .LVU27
  114              	.LBB8:
- 115              		.loc 1 461 3 view .LVU28
- 116              		.loc 1 461 3 view .LVU29
+ 115              		.loc 1 459 3 view .LVU28
+ 116              		.loc 1 459 3 view .LVU29
  117 005c 5A69     		ldr	r2, [r3, #20]
  118 005e 42F48022 		orr	r2, r2, #262144
  119 0062 5A61     		str	r2, [r3, #20]
- 120              		.loc 1 461 3 view .LVU30
+ 120              		.loc 1 459 3 view .LVU30
  121 0064 5B69     		ldr	r3, [r3, #20]
  122 0066 03F48023 		and	r3, r3, #262144
  123 006a 0493     		str	r3, [sp, #16]
- 124              		.loc 1 461 3 view .LVU31
+ 124              		.loc 1 459 3 view .LVU31
  125 006c 049B     		ldr	r3, [sp, #16]
  126              	.LBE8:
- 127              		.loc 1 461 3 view .LVU32
- 462:Src/main.c    **** 
- 463:Src/main.c    ****   /*Configure GPIO pin Output Level */
- 464:Src/main.c    ****   HAL_GPIO_WritePin(GPIOE, CS_I2C_SPI_Pin|LD4_Pin|LD3_Pin|LD5_Pin
- 128              		.loc 1 464 3 view .LVU33
+ 127              		.loc 1 459 3 view .LVU32
+ 460:Src/main.c    **** 
+ 461:Src/main.c    ****   /*Configure GPIO pin Output Level */
+ 462:Src/main.c    ****   HAL_GPIO_WritePin(GPIOE, CS_I2C_SPI_Pin|LD4_Pin|LD3_Pin|LD5_Pin
+ 128              		.loc 1 462 3 view .LVU33
  129 006e 214E     		ldr	r6, .L3+4
  130 0070 2246     		mov	r2, r4
  131 0072 4FF60871 		movw	r1, #65288
  132 0076 3046     		mov	r0, r6
  133 0078 FFF7FEFF 		bl	HAL_GPIO_WritePin
  134              	.LVL0:
- 465:Src/main.c    ****                           |LD7_Pin|LD9_Pin|LD10_Pin|LD8_Pin
- 466:Src/main.c    ****                           |LD6_Pin, GPIO_PIN_RESET);
- 467:Src/main.c    **** 
- 468:Src/main.c    ****   /*Configure GPIO pins : DRDY_Pin MEMS_INT3_Pin MEMS_INT4_Pin MEMS_INT1_Pin
- 469:Src/main.c    ****                            MEMS_INT2_Pin */
- 470:Src/main.c    ****   GPIO_InitStruct.Pin = DRDY_Pin|MEMS_INT3_Pin|MEMS_INT4_Pin|MEMS_INT1_Pin
- 135              		.loc 1 470 3 view .LVU34
- 136              		.loc 1 470 23 is_stmt 0 view .LVU35
+ 463:Src/main.c    ****                           |LD7_Pin|LD9_Pin|LD10_Pin|LD8_Pin
+ 464:Src/main.c    ****                           |LD6_Pin, GPIO_PIN_RESET);
+ 465:Src/main.c    **** 
+ 466:Src/main.c    ****   /*Configure GPIO pins : DRDY_Pin MEMS_INT3_Pin MEMS_INT4_Pin MEMS_INT1_Pin
+ 467:Src/main.c    ****                            MEMS_INT2_Pin */
+ 468:Src/main.c    ****   GPIO_InitStruct.Pin = DRDY_Pin|MEMS_INT3_Pin|MEMS_INT4_Pin|MEMS_INT1_Pin
+ 135              		.loc 1 468 3 view .LVU34
+ 136              		.loc 1 468 23 is_stmt 0 view .LVU35
  137 007c 3723     		movs	r3, #55
  138 007e 0593     		str	r3, [sp, #20]
- 471:Src/main.c    ****                           |MEMS_INT2_Pin;
- 472:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_EVT_RISING;
- 139              		.loc 1 472 3 is_stmt 1 view .LVU36
- 140              		.loc 1 472 24 is_stmt 0 view .LVU37
+ 469:Src/main.c    ****                           |MEMS_INT2_Pin;
+ 470:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_EVT_RISING;
+ 139              		.loc 1 470 3 is_stmt 1 view .LVU36
+ 140              		.loc 1 470 24 is_stmt 0 view .LVU37
  141 0080 4FF49013 		mov	r3, #1179648
  142 0084 0693     		str	r3, [sp, #24]
- 473:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
- 143              		.loc 1 473 3 is_stmt 1 view .LVU38
- 144              		.loc 1 473 24 is_stmt 0 view .LVU39
+ 471:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 143              		.loc 1 471 3 is_stmt 1 view .LVU38
+ 144              		.loc 1 471 24 is_stmt 0 view .LVU39
  145 0086 0794     		str	r4, [sp, #28]
- 474:Src/main.c    ****   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
- 146              		.loc 1 474 3 is_stmt 1 view .LVU40
+ 472:Src/main.c    ****   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+ 146              		.loc 1 472 3 is_stmt 1 view .LVU40
  147 0088 2946     		mov	r1, r5
  148 008a 3046     		mov	r0, r6
  149 008c FFF7FEFF 		bl	HAL_GPIO_Init
  150              	.LVL1:
- 475:Src/main.c    **** 
- 476:Src/main.c    ****   /*Configure GPIO pins : CS_I2C_SPI_Pin LD4_Pin LD3_Pin LD5_Pin
- 477:Src/main.c    ****                            LD7_Pin LD9_Pin LD10_Pin LD8_Pin
- 478:Src/main.c    ****                            LD6_Pin */
-ARM GAS  /tmp/cczOMkX7.s 			page 12
+ 473:Src/main.c    **** 
+ 474:Src/main.c    ****   /*Configure GPIO pins : CS_I2C_SPI_Pin LD4_Pin LD3_Pin LD5_Pin
+ 475:Src/main.c    ****                            LD7_Pin LD9_Pin LD10_Pin LD8_Pin
+ 476:Src/main.c    ****                            LD6_Pin */
+ 477:Src/main.c    ****   GPIO_InitStruct.Pin = CS_I2C_SPI_Pin|LD4_Pin|LD3_Pin|LD5_Pin
+ 151              		.loc 1 477 3 view .LVU41
+ARM GAS  /tmp/ccH3treI.s 			page 12
 
 
- 479:Src/main.c    ****   GPIO_InitStruct.Pin = CS_I2C_SPI_Pin|LD4_Pin|LD3_Pin|LD5_Pin
- 151              		.loc 1 479 3 view .LVU41
- 152              		.loc 1 479 23 is_stmt 0 view .LVU42
+ 152              		.loc 1 477 23 is_stmt 0 view .LVU42
  153 0090 4FF60873 		movw	r3, #65288
  154 0094 0593     		str	r3, [sp, #20]
- 480:Src/main.c    ****                           |LD7_Pin|LD9_Pin|LD10_Pin|LD8_Pin
- 481:Src/main.c    ****                           |LD6_Pin;
- 482:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
- 155              		.loc 1 482 3 is_stmt 1 view .LVU43
- 156              		.loc 1 482 24 is_stmt 0 view .LVU44
+ 478:Src/main.c    ****                           |LD7_Pin|LD9_Pin|LD10_Pin|LD8_Pin
+ 479:Src/main.c    ****                           |LD6_Pin;
+ 480:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 155              		.loc 1 480 3 is_stmt 1 view .LVU43
+ 156              		.loc 1 480 24 is_stmt 0 view .LVU44
  157 0096 0127     		movs	r7, #1
  158 0098 0697     		str	r7, [sp, #24]
- 483:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
- 159              		.loc 1 483 3 is_stmt 1 view .LVU45
- 160              		.loc 1 483 24 is_stmt 0 view .LVU46
+ 481:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 159              		.loc 1 481 3 is_stmt 1 view .LVU45
+ 160              		.loc 1 481 24 is_stmt 0 view .LVU46
  161 009a 0794     		str	r4, [sp, #28]
- 484:Src/main.c    ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 162              		.loc 1 484 3 is_stmt 1 view .LVU47
- 163              		.loc 1 484 25 is_stmt 0 view .LVU48
+ 482:Src/main.c    ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 162              		.loc 1 482 3 is_stmt 1 view .LVU47
+ 163              		.loc 1 482 25 is_stmt 0 view .LVU48
  164 009c 0894     		str	r4, [sp, #32]
- 485:Src/main.c    ****   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
- 165              		.loc 1 485 3 is_stmt 1 view .LVU49
+ 483:Src/main.c    ****   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+ 165              		.loc 1 483 3 is_stmt 1 view .LVU49
  166 009e 2946     		mov	r1, r5
  167 00a0 3046     		mov	r0, r6
  168 00a2 FFF7FEFF 		bl	HAL_GPIO_Init
  169              	.LVL2:
- 486:Src/main.c    **** 
- 487:Src/main.c    ****   /*Configure GPIO pin : B1_Pin */
- 488:Src/main.c    ****   GPIO_InitStruct.Pin = B1_Pin;
- 170              		.loc 1 488 3 view .LVU50
- 171              		.loc 1 488 23 is_stmt 0 view .LVU51
+ 484:Src/main.c    **** 
+ 485:Src/main.c    ****   /*Configure GPIO pin : B1_Pin */
+ 486:Src/main.c    ****   GPIO_InitStruct.Pin = B1_Pin;
+ 170              		.loc 1 486 3 view .LVU50
+ 171              		.loc 1 486 23 is_stmt 0 view .LVU51
  172 00a6 0597     		str	r7, [sp, #20]
- 489:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
- 173              		.loc 1 489 3 is_stmt 1 view .LVU52
- 174              		.loc 1 489 24 is_stmt 0 view .LVU53
+ 487:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+ 173              		.loc 1 487 3 is_stmt 1 view .LVU52
+ 174              		.loc 1 487 24 is_stmt 0 view .LVU53
  175 00a8 0694     		str	r4, [sp, #24]
- 490:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
- 176              		.loc 1 490 3 is_stmt 1 view .LVU54
- 177              		.loc 1 490 24 is_stmt 0 view .LVU55
+ 488:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 176              		.loc 1 488 3 is_stmt 1 view .LVU54
+ 177              		.loc 1 488 24 is_stmt 0 view .LVU55
  178 00aa 0794     		str	r4, [sp, #28]
- 491:Src/main.c    ****   HAL_GPIO_Init(B1_GPIO_Port, &GPIO_InitStruct);
- 179              		.loc 1 491 3 is_stmt 1 view .LVU56
+ 489:Src/main.c    ****   HAL_GPIO_Init(B1_GPIO_Port, &GPIO_InitStruct);
+ 179              		.loc 1 489 3 is_stmt 1 view .LVU56
  180 00ac 2946     		mov	r1, r5
  181 00ae 4FF09040 		mov	r0, #1207959552
  182 00b2 FFF7FEFF 		bl	HAL_GPIO_Init
  183              	.LVL3:
- 492:Src/main.c    **** 
- 493:Src/main.c    ****   /*Configure GPIO pins : SPI1_SCK_Pin SPI1_MISO_Pin SPI1_MISOA7_Pin */
- 494:Src/main.c    ****   GPIO_InitStruct.Pin = SPI1_SCK_Pin|SPI1_MISO_Pin|SPI1_MISOA7_Pin;
- 184              		.loc 1 494 3 view .LVU57
- 185              		.loc 1 494 23 is_stmt 0 view .LVU58
+ 490:Src/main.c    **** 
+ 491:Src/main.c    ****   /*Configure GPIO pins : SPI1_SCK_Pin SPI1_MISO_Pin SPI1_MISOA7_Pin */
+ 492:Src/main.c    ****   GPIO_InitStruct.Pin = SPI1_SCK_Pin|SPI1_MISO_Pin|SPI1_MISOA7_Pin;
+ 184              		.loc 1 492 3 view .LVU57
+ 185              		.loc 1 492 23 is_stmt 0 view .LVU58
  186 00b6 E023     		movs	r3, #224
  187 00b8 0593     		str	r3, [sp, #20]
- 495:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 188              		.loc 1 495 3 is_stmt 1 view .LVU59
- 189              		.loc 1 495 24 is_stmt 0 view .LVU60
+ 493:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 188              		.loc 1 493 3 is_stmt 1 view .LVU59
+ 189              		.loc 1 493 24 is_stmt 0 view .LVU60
  190 00ba 0226     		movs	r6, #2
-ARM GAS  /tmp/cczOMkX7.s 			page 13
-
-
  191 00bc 0696     		str	r6, [sp, #24]
- 496:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
- 192              		.loc 1 496 3 is_stmt 1 view .LVU61
- 193              		.loc 1 496 24 is_stmt 0 view .LVU62
+ 494:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ARM GAS  /tmp/ccH3treI.s 			page 13
+
+
+ 192              		.loc 1 494 3 is_stmt 1 view .LVU61
+ 193              		.loc 1 494 24 is_stmt 0 view .LVU62
  194 00be 0794     		str	r4, [sp, #28]
- 497:Src/main.c    ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 195              		.loc 1 497 3 is_stmt 1 view .LVU63
- 196              		.loc 1 497 25 is_stmt 0 view .LVU64
+ 495:Src/main.c    ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 195              		.loc 1 495 3 is_stmt 1 view .LVU63
+ 196              		.loc 1 495 25 is_stmt 0 view .LVU64
  197 00c0 0894     		str	r4, [sp, #32]
- 498:Src/main.c    ****   GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
- 198              		.loc 1 498 3 is_stmt 1 view .LVU65
- 199              		.loc 1 498 29 is_stmt 0 view .LVU66
+ 496:Src/main.c    ****   GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
+ 198              		.loc 1 496 3 is_stmt 1 view .LVU65
+ 199              		.loc 1 496 29 is_stmt 0 view .LVU66
  200 00c2 0523     		movs	r3, #5
  201 00c4 0993     		str	r3, [sp, #36]
- 499:Src/main.c    ****   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
- 202              		.loc 1 499 3 is_stmt 1 view .LVU67
+ 497:Src/main.c    ****   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 202              		.loc 1 497 3 is_stmt 1 view .LVU67
  203 00c6 2946     		mov	r1, r5
  204 00c8 4FF09040 		mov	r0, #1207959552
  205 00cc FFF7FEFF 		bl	HAL_GPIO_Init
  206              	.LVL4:
- 500:Src/main.c    **** 
- 501:Src/main.c    ****   /*Configure GPIO pins : DM_Pin DP_Pin */
- 502:Src/main.c    ****   GPIO_InitStruct.Pin = DM_Pin|DP_Pin;
- 207              		.loc 1 502 3 view .LVU68
- 208              		.loc 1 502 23 is_stmt 0 view .LVU69
+ 498:Src/main.c    **** 
+ 499:Src/main.c    ****   /*Configure GPIO pins : DM_Pin DP_Pin */
+ 500:Src/main.c    ****   GPIO_InitStruct.Pin = DM_Pin|DP_Pin;
+ 207              		.loc 1 500 3 view .LVU68
+ 208              		.loc 1 500 23 is_stmt 0 view .LVU69
  209 00d0 4FF4C053 		mov	r3, #6144
  210 00d4 0593     		str	r3, [sp, #20]
- 503:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 211              		.loc 1 503 3 is_stmt 1 view .LVU70
- 212              		.loc 1 503 24 is_stmt 0 view .LVU71
+ 501:Src/main.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 211              		.loc 1 501 3 is_stmt 1 view .LVU70
+ 212              		.loc 1 501 24 is_stmt 0 view .LVU71
  213 00d6 0696     		str	r6, [sp, #24]
- 504:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
- 214              		.loc 1 504 3 is_stmt 1 view .LVU72
- 215              		.loc 1 504 24 is_stmt 0 view .LVU73
+ 502:Src/main.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 214              		.loc 1 502 3 is_stmt 1 view .LVU72
+ 215              		.loc 1 502 24 is_stmt 0 view .LVU73
  216 00d8 0794     		str	r4, [sp, #28]
- 505:Src/main.c    ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
- 217              		.loc 1 505 3 is_stmt 1 view .LVU74
- 218              		.loc 1 505 25 is_stmt 0 view .LVU75
+ 503:Src/main.c    ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+ 217              		.loc 1 503 3 is_stmt 1 view .LVU74
+ 218              		.loc 1 503 25 is_stmt 0 view .LVU75
  219 00da 0323     		movs	r3, #3
  220 00dc 0893     		str	r3, [sp, #32]
- 506:Src/main.c    ****   GPIO_InitStruct.Alternate = GPIO_AF14_USB;
- 221              		.loc 1 506 3 is_stmt 1 view .LVU76
- 222              		.loc 1 506 29 is_stmt 0 view .LVU77
+ 504:Src/main.c    ****   GPIO_InitStruct.Alternate = GPIO_AF14_USB;
+ 221              		.loc 1 504 3 is_stmt 1 view .LVU76
+ 222              		.loc 1 504 29 is_stmt 0 view .LVU77
  223 00de 0E23     		movs	r3, #14
  224 00e0 0993     		str	r3, [sp, #36]
- 507:Src/main.c    ****   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
- 225              		.loc 1 507 3 is_stmt 1 view .LVU78
+ 505:Src/main.c    ****   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 225              		.loc 1 505 3 is_stmt 1 view .LVU78
  226 00e2 2946     		mov	r1, r5
  227 00e4 4FF09040 		mov	r0, #1207959552
  228 00e8 FFF7FEFF 		bl	HAL_GPIO_Init
  229              	.LVL5:
+ 506:Src/main.c    **** 
+ 507:Src/main.c    ****   /* USER CODE BEGIN MX_GPIO_Init_2 */
  508:Src/main.c    **** 
- 509:Src/main.c    ****   /* USER CODE BEGIN MX_GPIO_Init_2 */
- 510:Src/main.c    **** 
- 511:Src/main.c    ****   /* USER CODE END MX_GPIO_Init_2 */
- 512:Src/main.c    **** }
- 230              		.loc 1 512 1 is_stmt 0 view .LVU79
-ARM GAS  /tmp/cczOMkX7.s 			page 14
-
-
+ 509:Src/main.c    ****   /* USER CODE END MX_GPIO_Init_2 */
+ 510:Src/main.c    **** }
+ 230              		.loc 1 510 1 is_stmt 0 view .LVU79
  231 00ec 0BB0     		add	sp, sp, #44
  232              	.LCFI2:
+ARM GAS  /tmp/ccH3treI.s 			page 14
+
+
  233              		.cfi_def_cfa_offset 20
  234              		@ sp needed
  235 00ee F0BD     		pop	{r4, r5, r6, r7, pc}
@@ -800,8 +798,8 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  248              		.thumb_func
  250              	MX_DMA_Init:
  251              	.LFB145:
- 432:Src/main.c    **** 
- 252              		.loc 1 432 1 is_stmt 1 view -0
+ 430:Src/main.c    **** 
+ 252              		.loc 1 430 1 is_stmt 1 view -0
  253              		.cfi_startproc
  254              		@ args = 0, pretend = 0, frame = 8
  255              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -812,45 +810,45 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  260 0002 83B0     		sub	sp, sp, #12
  261              	.LCFI4:
  262              		.cfi_def_cfa_offset 16
- 435:Src/main.c    **** 
- 263              		.loc 1 435 3 view .LVU81
+ 433:Src/main.c    **** 
+ 263              		.loc 1 433 3 view .LVU81
  264              	.LBB9:
- 435:Src/main.c    **** 
- 265              		.loc 1 435 3 view .LVU82
- 435:Src/main.c    **** 
- 266              		.loc 1 435 3 view .LVU83
+ 433:Src/main.c    **** 
+ 265              		.loc 1 433 3 view .LVU82
+ 433:Src/main.c    **** 
+ 266              		.loc 1 433 3 view .LVU83
  267 0004 0A4B     		ldr	r3, .L7
  268 0006 5A69     		ldr	r2, [r3, #20]
  269 0008 42F00102 		orr	r2, r2, #1
  270 000c 5A61     		str	r2, [r3, #20]
- 435:Src/main.c    **** 
- 271              		.loc 1 435 3 view .LVU84
+ 433:Src/main.c    **** 
+ 271              		.loc 1 433 3 view .LVU84
  272 000e 5B69     		ldr	r3, [r3, #20]
  273 0010 03F00103 		and	r3, r3, #1
  274 0014 0193     		str	r3, [sp, #4]
- 435:Src/main.c    **** 
- 275              		.loc 1 435 3 view .LVU85
+ 433:Src/main.c    **** 
+ 275              		.loc 1 433 3 view .LVU85
  276 0016 019B     		ldr	r3, [sp, #4]
  277              	.LBE9:
- 435:Src/main.c    **** 
- 278              		.loc 1 435 3 view .LVU86
- 439:Src/main.c    ****   HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
- 279              		.loc 1 439 3 view .LVU87
+ 433:Src/main.c    **** 
+ 278              		.loc 1 433 3 view .LVU86
+ 437:Src/main.c    ****   HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
+ 279              		.loc 1 437 3 view .LVU87
  280 0018 0022     		movs	r2, #0
  281 001a 1146     		mov	r1, r2
-ARM GAS  /tmp/cczOMkX7.s 			page 15
-
-
  282 001c 0F20     		movs	r0, #15
  283 001e FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ARM GAS  /tmp/ccH3treI.s 			page 15
+
+
  284              	.LVL6:
- 440:Src/main.c    **** 
- 285              		.loc 1 440 3 view .LVU88
+ 438:Src/main.c    **** 
+ 285              		.loc 1 438 3 view .LVU88
  286 0022 0F20     		movs	r0, #15
  287 0024 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
  288              	.LVL7:
- 442:Src/main.c    **** 
- 289              		.loc 1 442 1 is_stmt 0 view .LVU89
+ 440:Src/main.c    **** 
+ 289              		.loc 1 440 1 is_stmt 0 view .LVU89
  290 0028 03B0     		add	sp, sp, #12
  291              	.LCFI5:
  292              		.cfi_def_cfa_offset 4
@@ -871,13 +869,13 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  309              	HAL_TIM_PeriodElapsedCallback:
  310              	.LVL8:
  311              	.LFB133:
-  75:Src/main.c    **** 	HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_8);
- 312              		.loc 1 75 63 is_stmt 1 view -0
+  73:Src/main.c    **** 	HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_8);
+ 312              		.loc 1 73 63 is_stmt 1 view -0
  313              		.cfi_startproc
  314              		@ args = 0, pretend = 0, frame = 0
  315              		@ frame_needed = 0, uses_anonymous_args = 0
-  75:Src/main.c    **** 	HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_8);
- 316              		.loc 1 75 63 is_stmt 0 view .LVU91
+  73:Src/main.c    **** 	HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_8);
+ 316              		.loc 1 73 63 is_stmt 0 view .LVU91
  317 0000 00B5     		push	{lr}
  318              	.LCFI6:
  319              		.cfi_def_cfa_offset 4
@@ -885,31 +883,31 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  321 0002 83B0     		sub	sp, sp, #12
  322              	.LCFI7:
  323              		.cfi_def_cfa_offset 16
-  76:Src/main.c    ****    if (*SENSOR_I2C.State==HAL_I2C_STATE_READY){
- 324              		.loc 1 76 2 is_stmt 1 view .LVU92
+  74:Src/main.c    ****    if (*SENSOR_I2C.State==HAL_I2C_STATE_READY){
+ 324              		.loc 1 74 2 is_stmt 1 view .LVU92
  325 0004 4FF48071 		mov	r1, #256
  326 0008 0E48     		ldr	r0, .L13
  327              	.LVL9:
-  76:Src/main.c    ****    if (*SENSOR_I2C.State==HAL_I2C_STATE_READY){
- 328              		.loc 1 76 2 is_stmt 0 view .LVU93
+  74:Src/main.c    ****    if (*SENSOR_I2C.State==HAL_I2C_STATE_READY){
+ 328              		.loc 1 74 2 is_stmt 0 view .LVU93
  329 000a FFF7FEFF 		bl	HAL_GPIO_TogglePin
  330              	.LVL10:
-  77:Src/main.c    **** 
- 331              		.loc 1 77 4 is_stmt 1 view .LVU94
-  77:Src/main.c    **** 
- 332              		.loc 1 77 8 is_stmt 0 view .LVU95
-ARM GAS  /tmp/cczOMkX7.s 			page 16
-
-
+  75:Src/main.c    **** 
+ 331              		.loc 1 75 4 is_stmt 1 view .LVU94
+  75:Src/main.c    **** 
+ 332              		.loc 1 75 8 is_stmt 0 view .LVU95
  333 000e 0E4B     		ldr	r3, .L13+4
  334 0010 93F84130 		ldrb	r3, [r3, #65]	@ zero_extendqisi2
-  77:Src/main.c    **** 
- 335              		.loc 1 77 7 view .LVU96
+ARM GAS  /tmp/ccH3treI.s 			page 16
+
+
+  75:Src/main.c    **** 
+ 335              		.loc 1 75 7 view .LVU96
  336 0014 202B     		cmp	r3, #32
  337 0016 02D0     		beq	.L12
  338              	.L9:
-  83:Src/main.c    **** 
- 339              		.loc 1 83 1 view .LVU97
+  81:Src/main.c    **** 
+ 339              		.loc 1 81 1 view .LVU97
  340 0018 03B0     		add	sp, sp, #12
  341              	.LCFI8:
  342              		.cfi_remember_state
@@ -919,10 +917,10 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  346              	.L12:
  347              	.LCFI9:
  348              		.cfi_restore_state
-  79:Src/main.c    ****          SENSOR_ERROR
- 349              		.loc 1 79 7 is_stmt 1 view .LVU98
-  79:Src/main.c    ****          SENSOR_ERROR
- 350              		.loc 1 79 10 is_stmt 0 view .LVU99
+  77:Src/main.c    ****          SENSOR_ERROR
+ 349              		.loc 1 77 7 is_stmt 1 view .LVU98
+  77:Src/main.c    ****          SENSOR_ERROR
+ 350              		.loc 1 77 10 is_stmt 0 view .LVU99
  351 001e 0223     		movs	r3, #2
  352 0020 0193     		str	r3, [sp, #4]
  353 0022 0A4B     		ldr	r3, .L13+8
@@ -933,18 +931,18 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  358 002c 0648     		ldr	r0, .L13+4
  359 002e FFF7FEFF 		bl	HAL_I2C_Mem_Read_DMA
  360              	.LVL11:
-  79:Src/main.c    ****          SENSOR_ERROR
- 361              		.loc 1 79 9 discriminator 1 view .LVU100
+  77:Src/main.c    ****          SENSOR_ERROR
+ 361              		.loc 1 77 9 discriminator 1 view .LVU100
  362 0032 0028     		cmp	r0, #0
  363 0034 F0D0     		beq	.L9
-  80:Src/main.c    ****       }
- 364              		.loc 1 80 10 is_stmt 1 view .LVU101
+  78:Src/main.c    ****       }
+ 364              		.loc 1 78 10 is_stmt 1 view .LVU101
  365 0036 4FF40071 		mov	r1, #512
  366 003a 0248     		ldr	r0, .L13
  367 003c FFF7FEFF 		bl	HAL_GPIO_TogglePin
  368              	.LVL12:
-  83:Src/main.c    **** 
- 369              		.loc 1 83 1 is_stmt 0 view .LVU102
+  81:Src/main.c    **** 
+ 369              		.loc 1 81 1 is_stmt 0 view .LVU102
  370 0040 EAE7     		b	.L9
  371              	.L14:
  372 0042 00BF     		.align	2
@@ -958,45 +956,45 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  381              		.align	1
  382              		.global	HAL_I2C_MemRxCpltCallback
  383              		.syntax unified
-ARM GAS  /tmp/cczOMkX7.s 			page 17
-
-
  384              		.thumb
  385              		.thumb_func
+ARM GAS  /tmp/ccH3treI.s 			page 17
+
+
  387              	HAL_I2C_MemRxCpltCallback:
  388              	.LVL13:
  389              	.LFB134:
-  85:Src/main.c    ****    full_word = (rx_buffer[1] << 8) | rx_buffer[0];
- 390              		.loc 1 85 57 is_stmt 1 view -0
+  83:Src/main.c    ****    full_word = (rx_buffer[1] << 8) | rx_buffer[0];
+ 390              		.loc 1 83 57 is_stmt 1 view -0
  391              		.cfi_startproc
  392              		@ args = 0, pretend = 0, frame = 0
  393              		@ frame_needed = 0, uses_anonymous_args = 0
  394              		@ link register save eliminated.
-  86:Src/main.c    ****    sensor_read_flag=1;
- 395              		.loc 1 86 4 view .LVU104
-  86:Src/main.c    ****    sensor_read_flag=1;
- 396              		.loc 1 86 26 is_stmt 0 view .LVU105
+  84:Src/main.c    ****    sensor_read_flag=1;
+ 395              		.loc 1 84 4 view .LVU104
+  84:Src/main.c    ****    sensor_read_flag=1;
+ 396              		.loc 1 84 26 is_stmt 0 view .LVU105
  397 0000 054B     		ldr	r3, .L16
  398 0002 5A78     		ldrb	r2, [r3, #1]	@ zero_extendqisi2
-  86:Src/main.c    ****    sensor_read_flag=1;
- 399              		.loc 1 86 47 view .LVU106
+  84:Src/main.c    ****    sensor_read_flag=1;
+ 399              		.loc 1 84 47 view .LVU106
  400 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
-  86:Src/main.c    ****    sensor_read_flag=1;
- 401              		.loc 1 86 36 view .LVU107
+  84:Src/main.c    ****    sensor_read_flag=1;
+ 401              		.loc 1 84 36 view .LVU107
  402 0006 43EA0223 		orr	r3, r3, r2, lsl #8
-  86:Src/main.c    ****    sensor_read_flag=1;
- 403              		.loc 1 86 14 view .LVU108
+  84:Src/main.c    ****    sensor_read_flag=1;
+ 403              		.loc 1 84 14 view .LVU108
  404 000a 044A     		ldr	r2, .L16+4
  405 000c 1380     		strh	r3, [r2]	@ movhi
-  87:Src/main.c    **** }
- 406              		.loc 1 87 4 is_stmt 1 view .LVU109
-  87:Src/main.c    **** }
- 407              		.loc 1 87 20 is_stmt 0 view .LVU110
+  85:Src/main.c    **** }
+ 406              		.loc 1 85 4 is_stmt 1 view .LVU109
+  85:Src/main.c    **** }
+ 407              		.loc 1 85 20 is_stmt 0 view .LVU110
  408 000e 044B     		ldr	r3, .L16+8
  409 0010 0122     		movs	r2, #1
  410 0012 1A70     		strb	r2, [r3]
-  88:Src/main.c    **** 
- 411              		.loc 1 88 1 view .LVU111
+  86:Src/main.c    **** 
+ 411              		.loc 1 86 1 view .LVU111
  412 0014 7047     		bx	lr
  413              	.L17:
  414 0016 00BF     		.align	2
@@ -1015,16 +1013,16 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  429              	lcd_SendCmd:
  430              	.LVL14:
  431              	.LFB135:
-  90:Src/main.c    ****     uint8_t data_u, data_l;
- 432              		.loc 1 90 69 is_stmt 1 view -0
+  88:Src/main.c    ****     uint8_t data_u, data_l;
+ 432              		.loc 1 88 69 is_stmt 1 view -0
  433              		.cfi_startproc
-ARM GAS  /tmp/cczOMkX7.s 			page 18
-
-
  434              		@ args = 0, pretend = 0, frame = 8
  435              		@ frame_needed = 0, uses_anonymous_args = 0
-  90:Src/main.c    ****     uint8_t data_u, data_l;
- 436              		.loc 1 90 69 is_stmt 0 view .LVU113
+ARM GAS  /tmp/ccH3treI.s 			page 18
+
+
+  88:Src/main.c    ****     uint8_t data_u, data_l;
+ 436              		.loc 1 88 69 is_stmt 0 view .LVU113
  437 0000 00B5     		push	{lr}
  438              	.LCFI10:
  439              		.cfi_def_cfa_offset 4
@@ -1032,63 +1030,63 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  441 0002 85B0     		sub	sp, sp, #20
  442              	.LCFI11:
  443              		.cfi_def_cfa_offset 24
-  91:Src/main.c    ****     uint8_t data_t[4];
- 444              		.loc 1 91 5 is_stmt 1 view .LVU114
-  92:Src/main.c    ****     
- 445              		.loc 1 92 5 view .LVU115
-  94:Src/main.c    ****     data_l = ((cmd << 4) & 0xF0);  // Lower nibble
- 446              		.loc 1 94 5 view .LVU116
-  94:Src/main.c    ****     data_l = ((cmd << 4) & 0xF0);  // Lower nibble
- 447              		.loc 1 94 12 is_stmt 0 view .LVU117
+  89:Src/main.c    ****     uint8_t data_t[4];
+ 444              		.loc 1 89 5 is_stmt 1 view .LVU114
+  90:Src/main.c    ****     
+ 445              		.loc 1 90 5 view .LVU115
+  92:Src/main.c    ****     data_l = ((cmd << 4) & 0xF0);  // Lower nibble
+ 446              		.loc 1 92 5 view .LVU116
+  92:Src/main.c    ****     data_l = ((cmd << 4) & 0xF0);  // Lower nibble
+ 447              		.loc 1 92 12 is_stmt 0 view .LVU117
  448 0004 01F0F003 		and	r3, r1, #240
  449              	.LVL15:
-  95:Src/main.c    ****     
- 450              		.loc 1 95 5 is_stmt 1 view .LVU118
-  95:Src/main.c    ****     
- 451              		.loc 1 95 12 is_stmt 0 view .LVU119
+  93:Src/main.c    ****     
+ 450              		.loc 1 93 5 is_stmt 1 view .LVU118
+  93:Src/main.c    ****     
+ 451              		.loc 1 93 12 is_stmt 0 view .LVU119
  452 0008 0901     		lsls	r1, r1, #4
  453              	.LVL16:
-  95:Src/main.c    ****     
- 454              		.loc 1 95 12 view .LVU120
+  93:Src/main.c    ****     
+ 454              		.loc 1 93 12 view .LVU120
  455 000a C9B2     		uxtb	r1, r1
  456              	.LVL17:
- 100:Src/main.c    ****     data_t[1] = data_u | 0x08;  // EN=0, RS=0, Backlight=1
- 457              		.loc 1 100 5 is_stmt 1 view .LVU121
- 100:Src/main.c    ****     data_t[1] = data_u | 0x08;  // EN=0, RS=0, Backlight=1
- 458              		.loc 1 100 15 is_stmt 0 view .LVU122
+  98:Src/main.c    ****     data_t[1] = data_u | 0x08;  // EN=0, RS=0, Backlight=1
+ 457              		.loc 1 98 5 is_stmt 1 view .LVU121
+  98:Src/main.c    ****     data_t[1] = data_u | 0x08;  // EN=0, RS=0, Backlight=1
+ 458              		.loc 1 98 15 is_stmt 0 view .LVU122
  459 000c 43F00C02 		orr	r2, r3, #12
  460 0010 8DF80C20 		strb	r2, [sp, #12]
- 101:Src/main.c    ****     data_t[2] = data_l | 0x0C;  // EN=1, RS=0, Backlight=1
- 461              		.loc 1 101 5 is_stmt 1 view .LVU123
- 101:Src/main.c    ****     data_t[2] = data_l | 0x0C;  // EN=1, RS=0, Backlight=1
- 462              		.loc 1 101 15 is_stmt 0 view .LVU124
+  99:Src/main.c    ****     data_t[2] = data_l | 0x0C;  // EN=1, RS=0, Backlight=1
+ 461              		.loc 1 99 5 is_stmt 1 view .LVU123
+  99:Src/main.c    ****     data_t[2] = data_l | 0x0C;  // EN=1, RS=0, Backlight=1
+ 462              		.loc 1 99 15 is_stmt 0 view .LVU124
  463 0014 43F00803 		orr	r3, r3, #8
  464              	.LVL18:
- 101:Src/main.c    ****     data_t[2] = data_l | 0x0C;  // EN=1, RS=0, Backlight=1
- 465              		.loc 1 101 15 view .LVU125
+  99:Src/main.c    ****     data_t[2] = data_l | 0x0C;  // EN=1, RS=0, Backlight=1
+ 465              		.loc 1 99 15 view .LVU125
  466 0018 8DF80D30 		strb	r3, [sp, #13]
- 102:Src/main.c    ****     data_t[3] = data_l | 0x08;  // EN=0, RS=0, Backlight=1
- 467              		.loc 1 102 5 is_stmt 1 view .LVU126
- 102:Src/main.c    ****     data_t[3] = data_l | 0x08;  // EN=0, RS=0, Backlight=1
- 468              		.loc 1 102 15 is_stmt 0 view .LVU127
+ 100:Src/main.c    ****     data_t[3] = data_l | 0x08;  // EN=0, RS=0, Backlight=1
+ 467              		.loc 1 100 5 is_stmt 1 view .LVU126
+ 100:Src/main.c    ****     data_t[3] = data_l | 0x08;  // EN=0, RS=0, Backlight=1
+ 468              		.loc 1 100 15 is_stmt 0 view .LVU127
  469 001c 41F00C03 		orr	r3, r1, #12
  470 0020 8DF80E30 		strb	r3, [sp, #14]
- 103:Src/main.c    ****     
- 471              		.loc 1 103 5 is_stmt 1 view .LVU128
- 103:Src/main.c    ****     
- 472              		.loc 1 103 15 is_stmt 0 view .LVU129
+ 101:Src/main.c    ****     
+ 471              		.loc 1 101 5 is_stmt 1 view .LVU128
+ 101:Src/main.c    ****     
+ 472              		.loc 1 101 15 is_stmt 0 view .LVU129
  473 0024 41F00801 		orr	r1, r1, #8
-ARM GAS  /tmp/cczOMkX7.s 			page 19
-
-
  474              	.LVL19:
- 103:Src/main.c    ****     
- 475              		.loc 1 103 15 view .LVU130
+ 101:Src/main.c    ****     
+ARM GAS  /tmp/ccH3treI.s 			page 19
+
+
+ 475              		.loc 1 101 15 view .LVU130
  476 0028 8DF80F10 		strb	r1, [sp, #15]
- 105:Src/main.c    **** }
- 477              		.loc 1 105 5 is_stmt 1 view .LVU131
- 105:Src/main.c    **** }
- 478              		.loc 1 105 12 is_stmt 0 view .LVU132
+ 103:Src/main.c    **** }
+ 477              		.loc 1 103 5 is_stmt 1 view .LVU131
+ 103:Src/main.c    **** }
+ 478              		.loc 1 103 12 is_stmt 0 view .LVU132
  479 002c 6423     		movs	r3, #100
  480 002e 0093     		str	r3, [sp]
  481 0030 0423     		movs	r3, #4
@@ -1096,12 +1094,12 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  483 0034 4E21     		movs	r1, #78
  484 0036 0348     		ldr	r0, .L20
  485              	.LVL20:
- 105:Src/main.c    **** }
- 486              		.loc 1 105 12 view .LVU133
+ 103:Src/main.c    **** }
+ 486              		.loc 1 103 12 view .LVU133
  487 0038 FFF7FEFF 		bl	HAL_I2C_Master_Transmit
  488              	.LVL21:
- 106:Src/main.c    **** 
- 489              		.loc 1 106 1 view .LVU134
+ 104:Src/main.c    **** 
+ 489              		.loc 1 104 1 view .LVU134
  490 003c 05B0     		add	sp, sp, #20
  491              	.LCFI12:
  492              		.cfi_def_cfa_offset 4
@@ -1122,13 +1120,13 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  509              	lcd_SendData:
  510              	.LVL22:
  511              	.LFB136:
- 108:Src/main.c    ****     uint8_t data_u, data_l;
- 512              		.loc 1 108 71 is_stmt 1 view -0
+ 106:Src/main.c    ****     uint8_t data_u, data_l;
+ 512              		.loc 1 106 71 is_stmt 1 view -0
  513              		.cfi_startproc
  514              		@ args = 0, pretend = 0, frame = 8
  515              		@ frame_needed = 0, uses_anonymous_args = 0
- 108:Src/main.c    ****     uint8_t data_u, data_l;
- 516              		.loc 1 108 71 is_stmt 0 view .LVU136
+ 106:Src/main.c    ****     uint8_t data_u, data_l;
+ 516              		.loc 1 106 71 is_stmt 0 view .LVU136
  517 0000 00B5     		push	{lr}
  518              	.LCFI13:
  519              		.cfi_def_cfa_offset 4
@@ -1136,79 +1134,79 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  521 0002 85B0     		sub	sp, sp, #20
  522              	.LCFI14:
  523              		.cfi_def_cfa_offset 24
- 109:Src/main.c    ****     uint8_t data_t[4];
- 524              		.loc 1 109 5 is_stmt 1 view .LVU137
-ARM GAS  /tmp/cczOMkX7.s 			page 20
+ 107:Src/main.c    ****     uint8_t data_t[4];
+ 524              		.loc 1 107 5 is_stmt 1 view .LVU137
+ 108:Src/main.c    ****     
+ 525              		.loc 1 108 5 view .LVU138
+ARM GAS  /tmp/ccH3treI.s 			page 20
 
 
- 110:Src/main.c    ****     
- 525              		.loc 1 110 5 view .LVU138
- 112:Src/main.c    ****     data_l = ((data << 4) & 0xF0);
- 526              		.loc 1 112 5 view .LVU139
- 112:Src/main.c    ****     data_l = ((data << 4) & 0xF0);
- 527              		.loc 1 112 12 is_stmt 0 view .LVU140
+ 110:Src/main.c    ****     data_l = ((data << 4) & 0xF0);
+ 526              		.loc 1 110 5 view .LVU139
+ 110:Src/main.c    ****     data_l = ((data << 4) & 0xF0);
+ 527              		.loc 1 110 12 is_stmt 0 view .LVU140
  528 0004 01F0F003 		and	r3, r1, #240
  529              	.LVL23:
- 113:Src/main.c    ****     
- 530              		.loc 1 113 5 is_stmt 1 view .LVU141
- 113:Src/main.c    ****     
- 531              		.loc 1 113 12 is_stmt 0 view .LVU142
+ 111:Src/main.c    ****     
+ 530              		.loc 1 111 5 is_stmt 1 view .LVU141
+ 111:Src/main.c    ****     
+ 531              		.loc 1 111 12 is_stmt 0 view .LVU142
  532 0008 0901     		lsls	r1, r1, #4
  533              	.LVL24:
- 113:Src/main.c    ****     
- 534              		.loc 1 113 12 view .LVU143
+ 111:Src/main.c    ****     
+ 534              		.loc 1 111 12 view .LVU143
  535 000a C9B2     		uxtb	r1, r1
  536              	.LVL25:
- 117:Src/main.c    ****     data_t[1] = data_u | 0x09;  // EN=0, RS=1, Backlight=1
- 537              		.loc 1 117 5 is_stmt 1 view .LVU144
- 117:Src/main.c    ****     data_t[1] = data_u | 0x09;  // EN=0, RS=1, Backlight=1
- 538              		.loc 1 117 15 is_stmt 0 view .LVU145
+ 115:Src/main.c    ****     data_t[1] = data_u | 0x09;  // EN=0, RS=1, Backlight=1
+ 537              		.loc 1 115 5 is_stmt 1 view .LVU144
+ 115:Src/main.c    ****     data_t[1] = data_u | 0x09;  // EN=0, RS=1, Backlight=1
+ 538              		.loc 1 115 15 is_stmt 0 view .LVU145
  539 000c 43F00D02 		orr	r2, r3, #13
  540 0010 8DF80C20 		strb	r2, [sp, #12]
- 118:Src/main.c    ****     data_t[2] = data_l | 0x0D;  // EN=1, RS=1, Backlight=1
- 541              		.loc 1 118 5 is_stmt 1 view .LVU146
- 118:Src/main.c    ****     data_t[2] = data_l | 0x0D;  // EN=1, RS=1, Backlight=1
- 542              		.loc 1 118 15 is_stmt 0 view .LVU147
+ 116:Src/main.c    ****     data_t[2] = data_l | 0x0D;  // EN=1, RS=1, Backlight=1
+ 541              		.loc 1 116 5 is_stmt 1 view .LVU146
+ 116:Src/main.c    ****     data_t[2] = data_l | 0x0D;  // EN=1, RS=1, Backlight=1
+ 542              		.loc 1 116 15 is_stmt 0 view .LVU147
  543 0014 43F00903 		orr	r3, r3, #9
  544              	.LVL26:
- 118:Src/main.c    ****     data_t[2] = data_l | 0x0D;  // EN=1, RS=1, Backlight=1
- 545              		.loc 1 118 15 view .LVU148
+ 116:Src/main.c    ****     data_t[2] = data_l | 0x0D;  // EN=1, RS=1, Backlight=1
+ 545              		.loc 1 116 15 view .LVU148
  546 0018 8DF80D30 		strb	r3, [sp, #13]
- 119:Src/main.c    ****     data_t[3] = data_l | 0x09;  // EN=0, RS=1, Backlight=1
- 547              		.loc 1 119 5 is_stmt 1 view .LVU149
- 119:Src/main.c    ****     data_t[3] = data_l | 0x09;  // EN=0, RS=1, Backlight=1
- 548              		.loc 1 119 15 is_stmt 0 view .LVU150
+ 117:Src/main.c    ****     data_t[3] = data_l | 0x09;  // EN=0, RS=1, Backlight=1
+ 547              		.loc 1 117 5 is_stmt 1 view .LVU149
+ 117:Src/main.c    ****     data_t[3] = data_l | 0x09;  // EN=0, RS=1, Backlight=1
+ 548              		.loc 1 117 15 is_stmt 0 view .LVU150
  549 001c 41F00D03 		orr	r3, r1, #13
  550 0020 8DF80E30 		strb	r3, [sp, #14]
- 120:Src/main.c    ****     
- 551              		.loc 1 120 5 is_stmt 1 view .LVU151
- 120:Src/main.c    ****     
- 552              		.loc 1 120 15 is_stmt 0 view .LVU152
+ 118:Src/main.c    ****     
+ 551              		.loc 1 118 5 is_stmt 1 view .LVU151
+ 118:Src/main.c    ****     
+ 552              		.loc 1 118 15 is_stmt 0 view .LVU152
  553 0024 41F00901 		orr	r1, r1, #9
  554              	.LVL27:
- 120:Src/main.c    ****     
- 555              		.loc 1 120 15 view .LVU153
+ 118:Src/main.c    ****     
+ 555              		.loc 1 118 15 view .LVU153
  556 0028 8DF80F10 		strb	r1, [sp, #15]
- 122:Src/main.c    **** }
- 557              		.loc 1 122 5 is_stmt 1 view .LVU154
- 122:Src/main.c    **** }
- 558              		.loc 1 122 12 is_stmt 0 view .LVU155
+ 120:Src/main.c    **** }
+ 557              		.loc 1 120 5 is_stmt 1 view .LVU154
+ 120:Src/main.c    **** }
+ 558              		.loc 1 120 12 is_stmt 0 view .LVU155
  559 002c 6423     		movs	r3, #100
  560 002e 0093     		str	r3, [sp]
  561 0030 0423     		movs	r3, #4
  562 0032 03AA     		add	r2, sp, #12
  563 0034 4E21     		movs	r1, #78
-ARM GAS  /tmp/cczOMkX7.s 			page 21
-
-
  564 0036 0348     		ldr	r0, .L24
  565              	.LVL28:
- 122:Src/main.c    **** }
- 566              		.loc 1 122 12 view .LVU156
+ARM GAS  /tmp/ccH3treI.s 			page 21
+
+
+ 120:Src/main.c    **** }
+ 566              		.loc 1 120 12 view .LVU156
  567 0038 FFF7FEFF 		bl	HAL_I2C_Master_Transmit
  568              	.LVL29:
- 123:Src/main.c    **** 
- 569              		.loc 1 123 1 view .LVU157
+ 121:Src/main.c    **** 
+ 569              		.loc 1 121 1 view .LVU157
  570 003c 05B0     		add	sp, sp, #20
  571              	.LCFI15:
  572              		.cfi_def_cfa_offset 4
@@ -1229,128 +1227,128 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  589              	lcd_Init:
  590              	.LVL30:
  591              	.LFB137:
- 125:Src/main.c    ****    HAL_StatusTypeDef status;
- 592              		.loc 1 125 53 is_stmt 1 view -0
+ 123:Src/main.c    ****    HAL_StatusTypeDef status;
+ 592              		.loc 1 123 53 is_stmt 1 view -0
  593              		.cfi_startproc
  594              		@ args = 0, pretend = 0, frame = 0
  595              		@ frame_needed = 0, uses_anonymous_args = 0
- 125:Src/main.c    ****    HAL_StatusTypeDef status;
- 596              		.loc 1 125 53 is_stmt 0 view .LVU159
+ 123:Src/main.c    ****    HAL_StatusTypeDef status;
+ 596              		.loc 1 123 53 is_stmt 0 view .LVU159
  597 0000 10B5     		push	{r4, lr}
  598              	.LCFI16:
  599              		.cfi_def_cfa_offset 8
  600              		.cfi_offset 4, -8
  601              		.cfi_offset 14, -4
  602 0002 0446     		mov	r4, r0
- 126:Src/main.c    ****     // 4-bit initialization sequence as per HD44780 datasheet
- 603              		.loc 1 126 4 is_stmt 1 view .LVU160
- 128:Src/main.c    ****     
- 604              		.loc 1 128 5 view .LVU161
- 605 0004 3220     		movs	r0, #50
+ 124:Src/main.c    ****     // 4-bit initialization sequence as per HD44780 datasheet
+ 603              		.loc 1 124 4 is_stmt 1 view .LVU160
+ 126:Src/main.c    ****     
+ 604              		.loc 1 126 5 view .LVU161
+ 605 0004 6420     		movs	r0, #100
  606              	.LVL31:
- 128:Src/main.c    ****     
- 607              		.loc 1 128 5 is_stmt 0 view .LVU162
+ 126:Src/main.c    ****     
+ 607              		.loc 1 126 5 is_stmt 0 view .LVU162
  608 0006 FFF7FEFF 		bl	HAL_Delay
  609              	.LVL32:
- 130:Src/main.c    ****     HAL_Delay(5);   // Wait >4.1ms
- 610              		.loc 1 130 5 is_stmt 1 view .LVU163
- 130:Src/main.c    ****     HAL_Delay(5);   // Wait >4.1ms
- 611              		.loc 1 130 12 is_stmt 0 view .LVU164
+ 128:Src/main.c    ****     HAL_Delay(5);   // Wait >4.1ms
+ 610              		.loc 1 128 5 is_stmt 1 view .LVU163
+ 128:Src/main.c    ****     HAL_Delay(5);   // Wait >4.1ms
+ 611              		.loc 1 128 12 is_stmt 0 view .LVU164
  612 000a 3021     		movs	r1, #48
  613 000c 2046     		mov	r0, r4
-ARM GAS  /tmp/cczOMkX7.s 			page 22
-
-
  614 000e FFF7FEFF 		bl	lcd_SendCmd
  615              	.LVL33:
- 131:Src/main.c    ****     
- 616              		.loc 1 131 5 is_stmt 1 view .LVU165
+ARM GAS  /tmp/ccH3treI.s 			page 22
+
+
+ 129:Src/main.c    ****     
+ 616              		.loc 1 129 5 is_stmt 1 view .LVU165
  617 0012 0520     		movs	r0, #5
  618 0014 FFF7FEFF 		bl	HAL_Delay
  619              	.LVL34:
- 133:Src/main.c    ****     HAL_Delay(10);
- 620              		.loc 1 133 5 view .LVU166
- 133:Src/main.c    ****     HAL_Delay(10);
- 621              		.loc 1 133 12 is_stmt 0 view .LVU167
+ 131:Src/main.c    ****     HAL_Delay(10);
+ 620              		.loc 1 131 5 view .LVU166
+ 131:Src/main.c    ****     HAL_Delay(10);
+ 621              		.loc 1 131 12 is_stmt 0 view .LVU167
  622 0018 2021     		movs	r1, #32
  623 001a 2046     		mov	r0, r4
  624 001c FFF7FEFF 		bl	lcd_SendCmd
  625              	.LVL35:
- 134:Src/main.c    **** 
- 626              		.loc 1 134 5 is_stmt 1 view .LVU168
+ 132:Src/main.c    **** 
+ 626              		.loc 1 132 5 is_stmt 1 view .LVU168
  627 0020 0A20     		movs	r0, #10
  628 0022 FFF7FEFF 		bl	HAL_Delay
  629              	.LVL36:
- 137:Src/main.c    ****     HAL_Delay(1);
- 630              		.loc 1 137 5 view .LVU169
- 137:Src/main.c    ****     HAL_Delay(1);
- 631              		.loc 1 137 12 is_stmt 0 view .LVU170
+ 135:Src/main.c    ****     HAL_Delay(1);
+ 630              		.loc 1 135 5 view .LVU169
+ 135:Src/main.c    ****     HAL_Delay(1);
+ 631              		.loc 1 135 12 is_stmt 0 view .LVU170
  632 0026 2821     		movs	r1, #40
  633 0028 2046     		mov	r0, r4
  634 002a FFF7FEFF 		bl	lcd_SendCmd
  635              	.LVL37:
- 138:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x08); // Display ON/OFF control: Display off
- 636              		.loc 1 138 5 is_stmt 1 view .LVU171
+ 136:Src/main.c    ****     status=lcd_SendCmd(hi2c, 0x08); // Display ON/OFF control: Display off
+ 636              		.loc 1 136 5 is_stmt 1 view .LVU171
  637 002e 0120     		movs	r0, #1
  638 0030 FFF7FEFF 		bl	HAL_Delay
  639              	.LVL38:
- 139:Src/main.c    ****     HAL_Delay(1);
- 640              		.loc 1 139 5 view .LVU172
- 139:Src/main.c    ****     HAL_Delay(1);
- 641              		.loc 1 139 12 is_stmt 0 view .LVU173
+ 137:Src/main.c    ****     HAL_Delay(1);
+ 640              		.loc 1 137 5 view .LVU172
+ 137:Src/main.c    ****     HAL_Delay(1);
+ 641              		.loc 1 137 12 is_stmt 0 view .LVU173
  642 0034 0821     		movs	r1, #8
  643 0036 2046     		mov	r0, r4
  644 0038 FFF7FEFF 		bl	lcd_SendCmd
  645              	.LVL39:
- 140:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x01); // Clear display
- 646              		.loc 1 140 5 is_stmt 1 view .LVU174
+ 138:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x01); // Clear display
+ 646              		.loc 1 138 5 is_stmt 1 view .LVU174
  647 003c 0120     		movs	r0, #1
  648 003e FFF7FEFF 		bl	HAL_Delay
  649              	.LVL40:
- 141:Src/main.c    ****     HAL_Delay(2);      // Clearing needs extra time
- 650              		.loc 1 141 5 view .LVU175
- 141:Src/main.c    ****     HAL_Delay(2);      // Clearing needs extra time
- 651              		.loc 1 141 12 is_stmt 0 view .LVU176
+ 139:Src/main.c    ****     HAL_Delay(2);      // Clearing needs extra time
+ 650              		.loc 1 139 5 view .LVU175
+ 139:Src/main.c    ****     HAL_Delay(2);      // Clearing needs extra time
+ 651              		.loc 1 139 12 is_stmt 0 view .LVU176
  652 0042 0121     		movs	r1, #1
  653 0044 2046     		mov	r0, r4
  654 0046 FFF7FEFF 		bl	lcd_SendCmd
  655              	.LVL41:
- 142:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x06); // Entry mode set: Increment cursor
- 656              		.loc 1 142 5 is_stmt 1 view .LVU177
+ 140:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x06); // Entry mode set: Increment cursor
+ 656              		.loc 1 140 5 is_stmt 1 view .LVU177
  657 004a 0220     		movs	r0, #2
-ARM GAS  /tmp/cczOMkX7.s 			page 23
-
-
  658 004c FFF7FEFF 		bl	HAL_Delay
  659              	.LVL42:
- 143:Src/main.c    ****     HAL_Delay(1);
- 660              		.loc 1 143 5 view .LVU178
- 143:Src/main.c    ****     HAL_Delay(1);
- 661              		.loc 1 143 12 is_stmt 0 view .LVU179
+ARM GAS  /tmp/ccH3treI.s 			page 23
+
+
+ 141:Src/main.c    ****     HAL_Delay(1);
+ 660              		.loc 1 141 5 view .LVU178
+ 141:Src/main.c    ****     HAL_Delay(1);
+ 661              		.loc 1 141 12 is_stmt 0 view .LVU179
  662 0050 0621     		movs	r1, #6
  663 0052 2046     		mov	r0, r4
  664 0054 FFF7FEFF 		bl	lcd_SendCmd
  665              	.LVL43:
- 144:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x0C); // Display ON, Cursor OFF, Blink OFF
- 666              		.loc 1 144 5 is_stmt 1 view .LVU180
+ 142:Src/main.c    ****     status=lcd_SendCmd(hi2c,0x0C); // Display ON, Cursor OFF, Blink OFF
+ 666              		.loc 1 142 5 is_stmt 1 view .LVU180
  667 0058 0120     		movs	r0, #1
  668 005a FFF7FEFF 		bl	HAL_Delay
  669              	.LVL44:
- 145:Src/main.c    ****    return status;
- 670              		.loc 1 145 5 view .LVU181
- 145:Src/main.c    ****    return status;
- 671              		.loc 1 145 12 is_stmt 0 view .LVU182
+ 143:Src/main.c    ****    return status;
+ 670              		.loc 1 143 5 view .LVU181
+ 143:Src/main.c    ****    return status;
+ 671              		.loc 1 143 12 is_stmt 0 view .LVU182
  672 005e 0C21     		movs	r1, #12
  673 0060 2046     		mov	r0, r4
  674 0062 FFF7FEFF 		bl	lcd_SendCmd
  675              	.LVL45:
- 146:Src/main.c    **** }
- 676              		.loc 1 146 4 is_stmt 1 view .LVU183
- 147:Src/main.c    **** 
- 677              		.loc 1 147 1 is_stmt 0 view .LVU184
+ 144:Src/main.c    **** }
+ 676              		.loc 1 144 4 is_stmt 1 view .LVU183
+ 145:Src/main.c    **** 
+ 677              		.loc 1 145 1 is_stmt 0 view .LVU184
  678 0066 10BD     		pop	{r4, pc}
- 147:Src/main.c    **** 
- 679              		.loc 1 147 1 view .LVU185
+ 145:Src/main.c    **** 
+ 679              		.loc 1 145 1 view .LVU185
  680              		.cfi_endproc
  681              	.LFE137:
  683              		.section	.text.lcd_Display,"ax",%progbits
@@ -1362,13 +1360,13 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  690              	lcd_Display:
  691              	.LVL46:
  692              	.LFB138:
- 149:Src/main.c    ****     uint8_t address = (row == 0) ? 0x80 : 0xC0;
- 693              		.loc 1 149 98 is_stmt 1 view -0
+ 147:Src/main.c    ****     uint8_t address = (row == 0) ? 0x80 : 0xC0;
+ 693              		.loc 1 147 98 is_stmt 1 view -0
  694              		.cfi_startproc
  695              		@ args = 0, pretend = 0, frame = 0
  696              		@ frame_needed = 0, uses_anonymous_args = 0
- 149:Src/main.c    ****     uint8_t address = (row == 0) ? 0x80 : 0xC0;
- 697              		.loc 1 149 98 is_stmt 0 view .LVU187
+ 147:Src/main.c    ****     uint8_t address = (row == 0) ? 0x80 : 0xC0;
+ 697              		.loc 1 147 98 is_stmt 0 view .LVU187
  698 0000 38B5     		push	{r3, r4, r5, lr}
  699              	.LCFI17:
  700              		.cfi_def_cfa_offset 16
@@ -1378,86 +1376,86 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  704              		.cfi_offset 14, -4
  705 0002 0546     		mov	r5, r0
  706 0004 1C46     		mov	r4, r3
-ARM GAS  /tmp/cczOMkX7.s 			page 24
+ 148:Src/main.c    ****     address += col;
+ 707              		.loc 1 148 5 is_stmt 1 view .LVU188
+ARM GAS  /tmp/ccH3treI.s 			page 24
 
 
- 150:Src/main.c    ****     address += col;
- 707              		.loc 1 150 5 is_stmt 1 view .LVU188
- 150:Src/main.c    ****     address += col;
- 708              		.loc 1 150 13 is_stmt 0 view .LVU189
+ 148:Src/main.c    ****     address += col;
+ 708              		.loc 1 148 13 is_stmt 0 view .LVU189
  709 0006 31B9     		cbnz	r1, .L32
- 150:Src/main.c    ****     address += col;
- 710              		.loc 1 150 13 discriminator 1 view .LVU190
+ 148:Src/main.c    ****     address += col;
+ 710              		.loc 1 148 13 discriminator 1 view .LVU190
  711 0008 8021     		movs	r1, #128
  712              	.LVL47:
  713              	.L29:
- 151:Src/main.c    ****     HAL_StatusTypeDef status;
- 714              		.loc 1 151 5 is_stmt 1 view .LVU191
- 151:Src/main.c    ****     HAL_StatusTypeDef status;
- 715              		.loc 1 151 13 is_stmt 0 view .LVU192
+ 149:Src/main.c    ****     HAL_StatusTypeDef status;
+ 714              		.loc 1 149 5 is_stmt 1 view .LVU191
+ 149:Src/main.c    ****     HAL_StatusTypeDef status;
+ 715              		.loc 1 149 13 is_stmt 0 view .LVU192
  716 000a 1144     		add	r1, r1, r2
  717              	.LVL48:
+ 150:Src/main.c    ****     
+ 718              		.loc 1 150 5 is_stmt 1 view .LVU193
  152:Src/main.c    ****     
- 718              		.loc 1 152 5 is_stmt 1 view .LVU193
- 154:Src/main.c    ****     
- 719              		.loc 1 154 5 view .LVU194
- 154:Src/main.c    ****     
- 720              		.loc 1 154 12 is_stmt 0 view .LVU195
+ 719              		.loc 1 152 5 view .LVU194
+ 152:Src/main.c    ****     
+ 720              		.loc 1 152 12 is_stmt 0 view .LVU195
  721 000c C9B2     		uxtb	r1, r1
- 154:Src/main.c    ****     
- 722              		.loc 1 154 12 view .LVU196
+ 152:Src/main.c    ****     
+ 722              		.loc 1 152 12 view .LVU196
  723 000e 2846     		mov	r0, r5
  724              	.LVL49:
- 154:Src/main.c    ****     
- 725              		.loc 1 154 12 view .LVU197
+ 152:Src/main.c    ****     
+ 725              		.loc 1 152 12 view .LVU197
  726 0010 FFF7FEFF 		bl	lcd_SendCmd
  727              	.LVL50:
- 156:Src/main.c    ****         status=lcd_SendData(hi2c,(uint8_t)*str++);
- 728              		.loc 1 156 5 is_stmt 1 view .LVU198
- 156:Src/main.c    ****         status=lcd_SendData(hi2c,(uint8_t)*str++);
- 729              		.loc 1 156 11 is_stmt 0 view .LVU199
+ 154:Src/main.c    ****         status=lcd_SendData(hi2c,(uint8_t)*str++);
+ 728              		.loc 1 154 5 is_stmt 1 view .LVU198
+ 154:Src/main.c    ****         status=lcd_SendData(hi2c,(uint8_t)*str++);
+ 729              		.loc 1 154 11 is_stmt 0 view .LVU199
  730 0014 05E0     		b	.L30
  731              	.LVL51:
  732              	.L32:
- 150:Src/main.c    ****     address += col;
- 733              		.loc 1 150 13 discriminator 2 view .LVU200
+ 148:Src/main.c    ****     address += col;
+ 733              		.loc 1 148 13 discriminator 2 view .LVU200
  734 0016 C021     		movs	r1, #192
  735              	.LVL52:
- 150:Src/main.c    ****     address += col;
- 736              		.loc 1 150 13 discriminator 2 view .LVU201
+ 148:Src/main.c    ****     address += col;
+ 736              		.loc 1 148 13 discriminator 2 view .LVU201
  737 0018 F7E7     		b	.L29
  738              	.LVL53:
  739              	.L31:
- 157:Src/main.c    ****     }
- 740              		.loc 1 157 9 is_stmt 1 view .LVU202
- 157:Src/main.c    ****     }
- 741              		.loc 1 157 47 is_stmt 0 view .LVU203
+ 155:Src/main.c    ****     }
+ 740              		.loc 1 155 9 is_stmt 1 view .LVU202
+ 155:Src/main.c    ****     }
+ 741              		.loc 1 155 47 is_stmt 0 view .LVU203
  742 001a 0134     		adds	r4, r4, #1
  743              	.LVL54:
- 157:Src/main.c    ****     }
- 744              		.loc 1 157 16 view .LVU204
+ 155:Src/main.c    ****     }
+ 744              		.loc 1 155 16 view .LVU204
  745 001c 2846     		mov	r0, r5
  746              	.LVL55:
-ARM GAS  /tmp/cczOMkX7.s 			page 25
+ 155:Src/main.c    ****     }
+ 747              		.loc 1 155 16 view .LVU205
+ARM GAS  /tmp/ccH3treI.s 			page 25
 
 
- 157:Src/main.c    ****     }
- 747              		.loc 1 157 16 view .LVU205
  748 001e FFF7FEFF 		bl	lcd_SendData
  749              	.LVL56:
  750              	.L30:
- 156:Src/main.c    ****         status=lcd_SendData(hi2c,(uint8_t)*str++);
- 751              		.loc 1 156 12 is_stmt 1 view .LVU206
+ 154:Src/main.c    ****         status=lcd_SendData(hi2c,(uint8_t)*str++);
+ 751              		.loc 1 154 12 is_stmt 1 view .LVU206
  752 0022 2178     		ldrb	r1, [r4]	@ zero_extendqisi2
  753 0024 0029     		cmp	r1, #0
  754 0026 F8D1     		bne	.L31
- 159:Src/main.c    **** }
- 755              		.loc 1 159 5 view .LVU207
- 160:Src/main.c    **** 
- 756              		.loc 1 160 1 is_stmt 0 view .LVU208
+ 157:Src/main.c    **** }
+ 755              		.loc 1 157 5 view .LVU207
+ 158:Src/main.c    **** 
+ 756              		.loc 1 158 1 is_stmt 0 view .LVU208
  757 0028 38BD     		pop	{r3, r4, r5, pc}
- 160:Src/main.c    **** 
- 758              		.loc 1 160 1 view .LVU209
+ 158:Src/main.c    **** 
+ 758              		.loc 1 158 1 view .LVU209
  759              		.cfi_endproc
  760              	.LFE138:
  762              		.section	.text.sensor_init,"ax",%progbits
@@ -1468,8 +1466,8 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  767              		.thumb_func
  769              	sensor_init:
  770              	.LFB139:
- 162:Src/main.c    ****     uint8_t config_data[2] = {0x00, 0x00};
- 771              		.loc 1 162 24 is_stmt 1 view -0
+ 160:Src/main.c    ****     uint8_t config_data[2] = {0x00, 0x00};
+ 771              		.loc 1 160 24 is_stmt 1 view -0
  772              		.cfi_startproc
  773              		@ args = 0, pretend = 0, frame = 8
  774              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -1480,16 +1478,16 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  779 0002 87B0     		sub	sp, sp, #28
  780              	.LCFI19:
  781              		.cfi_def_cfa_offset 32
- 163:Src/main.c    ****     if (HAL_I2C_Mem_Write(SENSOR_I2C, SENSOR_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, config_data, 2, 100)
- 782              		.loc 1 163 5 view .LVU211
- 163:Src/main.c    ****     if (HAL_I2C_Mem_Write(SENSOR_I2C, SENSOR_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, config_data, 2, 100)
- 783              		.loc 1 163 13 is_stmt 0 view .LVU212
+ 161:Src/main.c    ****     if (HAL_I2C_Mem_Write(SENSOR_I2C, SENSOR_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, config_data, 2, 100)
+ 782              		.loc 1 161 5 view .LVU211
+ 161:Src/main.c    ****     if (HAL_I2C_Mem_Write(SENSOR_I2C, SENSOR_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, config_data, 2, 100)
+ 783              		.loc 1 161 13 is_stmt 0 view .LVU212
  784 0004 0022     		movs	r2, #0
  785 0006 ADF81420 		strh	r2, [sp, #20]	@ movhi
- 164:Src/main.c    ****        SENSOR_ERROR
- 786              		.loc 1 164 5 is_stmt 1 view .LVU213
- 164:Src/main.c    ****        SENSOR_ERROR
- 787              		.loc 1 164 9 is_stmt 0 view .LVU214
+ 162:Src/main.c    ****        SENSOR_ERROR
+ 786              		.loc 1 162 5 is_stmt 1 view .LVU213
+ 162:Src/main.c    ****        SENSOR_ERROR
+ 787              		.loc 1 162 9 is_stmt 0 view .LVU214
  788 000a 6423     		movs	r3, #100
  789 000c 0293     		str	r3, [sp, #8]
  790 000e 0223     		movs	r3, #2
@@ -1498,23 +1496,23 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  793 0014 0093     		str	r3, [sp]
  794 0016 0123     		movs	r3, #1
  795 0018 2021     		movs	r1, #32
-ARM GAS  /tmp/cczOMkX7.s 			page 26
-
-
  796 001a 0848     		ldr	r0, .L38
  797 001c FFF7FEFF 		bl	HAL_I2C_Mem_Write
+ARM GAS  /tmp/ccH3treI.s 			page 26
+
+
  798              	.LVL57:
- 164:Src/main.c    ****        SENSOR_ERROR
- 799              		.loc 1 164 8 discriminator 1 view .LVU215
+ 162:Src/main.c    ****        SENSOR_ERROR
+ 799              		.loc 1 162 8 discriminator 1 view .LVU215
  800 0020 28B9     		cbnz	r0, .L37
  801              	.L35:
- 167:Src/main.c    **** }
- 802              		.loc 1 167 5 is_stmt 1 view .LVU216
+ 165:Src/main.c    **** }
+ 802              		.loc 1 165 5 is_stmt 1 view .LVU216
  803 0022 0520     		movs	r0, #5
  804 0024 FFF7FEFF 		bl	HAL_Delay
  805              	.LVL58:
- 168:Src/main.c    **** /* USER CODE END 0 */
- 806              		.loc 1 168 1 is_stmt 0 view .LVU217
+ 166:Src/main.c    **** /* USER CODE END 0 */
+ 806              		.loc 1 166 1 is_stmt 0 view .LVU217
  807 0028 07B0     		add	sp, sp, #28
  808              	.LCFI20:
  809              		.cfi_remember_state
@@ -1524,8 +1522,8 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  813              	.L37:
  814              	.LCFI21:
  815              		.cfi_restore_state
- 165:Src/main.c    ****     }
- 816              		.loc 1 165 8 is_stmt 1 view .LVU218
+ 163:Src/main.c    ****     }
+ 816              		.loc 1 163 8 is_stmt 1 view .LVU218
  817 002e 4FF40071 		mov	r1, #512
  818 0032 0348     		ldr	r0, .L38+4
  819 0034 FFF7FEFF 		bl	HAL_GPIO_TogglePin
@@ -1546,30 +1544,30 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  835              		.thumb_func
  837              	Error_Handler:
  838              	.LFB147:
+ 511:Src/main.c    **** 
+ 512:Src/main.c    **** /* USER CODE BEGIN 4 */
  513:Src/main.c    **** 
- 514:Src/main.c    **** /* USER CODE BEGIN 4 */
+ 514:Src/main.c    **** /* USER CODE END 4 */
  515:Src/main.c    **** 
- 516:Src/main.c    **** /* USER CODE END 4 */
- 517:Src/main.c    **** 
- 518:Src/main.c    **** /**
- 519:Src/main.c    ****   * @brief  This function is executed in case of error occurrence.
- 520:Src/main.c    ****   * @retval None
- 521:Src/main.c    ****   */
- 522:Src/main.c    **** void Error_Handler(void)
- 523:Src/main.c    **** {
- 839              		.loc 1 523 1 view -0
-ARM GAS  /tmp/cczOMkX7.s 			page 27
-
-
+ 516:Src/main.c    **** /**
+ 517:Src/main.c    ****   * @brief  This function is executed in case of error occurrence.
+ 518:Src/main.c    ****   * @retval None
+ 519:Src/main.c    ****   */
+ 520:Src/main.c    **** void Error_Handler(void)
+ 521:Src/main.c    **** {
+ 839              		.loc 1 521 1 view -0
  840              		.cfi_startproc
  841              		@ Volatile: function does not return.
+ARM GAS  /tmp/ccH3treI.s 			page 27
+
+
  842              		@ args = 0, pretend = 0, frame = 0
  843              		@ frame_needed = 0, uses_anonymous_args = 0
  844              		@ link register save eliminated.
- 524:Src/main.c    ****   /* USER CODE BEGIN Error_Handler_Debug */
- 525:Src/main.c    ****   /* User can add his own implementation to report the HAL error return state */
- 526:Src/main.c    ****   __disable_irq();
- 845              		.loc 1 526 3 view .LVU220
+ 522:Src/main.c    ****   /* USER CODE BEGIN Error_Handler_Debug */
+ 523:Src/main.c    ****   /* User can add his own implementation to report the HAL error return state */
+ 524:Src/main.c    ****   __disable_irq();
+ 845              		.loc 1 524 3 view .LVU220
  846              	.LBB10:
  847              	.LBI10:
  848              		.file 2 "Drivers/CMSIS/Include/cmsis_gcc.h"
@@ -1618,11 +1616,11 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
   43:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __INLINE
   44:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __INLINE                               inline
   45:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  /tmp/cczOMkX7.s 			page 28
-
-
   46:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __STATIC_INLINE
   47:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __STATIC_INLINE                        static inline
+ARM GAS  /tmp/ccH3treI.s 			page 28
+
+
   48:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
   49:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __STATIC_FORCEINLINE                 
   50:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static inline
@@ -1678,11 +1676,11 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  100:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32_WRITE(addr, val)    (void)((((struct T_UINT32_WRITE *)(void *)(addr))-
  101:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  102:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32_READ
-ARM GAS  /tmp/cczOMkX7.s 			page 29
-
-
  103:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
  104:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+ARM GAS  /tmp/ccH3treI.s 			page 29
+
+
  105:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
  106:Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT32_READ { uint32_t v; };
  107:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
@@ -1733,16 +1731,16 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  858              	.L41:
  859              	.LBE11:
  860              	.LBE10:
- 527:Src/main.c    ****   while (1)
- 861              		.loc 1 527 3 view .LVU223
- 528:Src/main.c    ****   {
- 529:Src/main.c    ****   }
- 862              		.loc 1 529 3 view .LVU224
-ARM GAS  /tmp/cczOMkX7.s 			page 30
+ 525:Src/main.c    ****   while (1)
+ 861              		.loc 1 525 3 view .LVU223
+ 526:Src/main.c    ****   {
+ 527:Src/main.c    ****   }
+ 862              		.loc 1 527 3 view .LVU224
+ 525:Src/main.c    ****   while (1)
+ 863              		.loc 1 525 9 view .LVU225
+ARM GAS  /tmp/ccH3treI.s 			page 30
 
 
- 527:Src/main.c    ****   while (1)
- 863              		.loc 1 527 9 view .LVU225
  864 0002 FEE7     		b	.L41
  865              		.cfi_endproc
  866              	.LFE147:
@@ -1753,8 +1751,8 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  872              		.thumb_func
  874              	MX_TIM1_Init:
  875              	.LFB144:
- 387:Src/main.c    **** 
- 876              		.loc 1 387 1 view -0
+ 385:Src/main.c    **** 
+ 876              		.loc 1 385 1 view -0
  877              		.cfi_startproc
  878              		@ args = 0, pretend = 0, frame = 32
  879              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -1765,123 +1763,123 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  884 0002 89B0     		sub	sp, sp, #36
  885              	.LCFI23:
  886              		.cfi_def_cfa_offset 40
- 393:Src/main.c    ****   TIM_MasterConfigTypeDef sMasterConfig = {0};
- 887              		.loc 1 393 3 view .LVU227
- 393:Src/main.c    ****   TIM_MasterConfigTypeDef sMasterConfig = {0};
- 888              		.loc 1 393 26 is_stmt 0 view .LVU228
+ 391:Src/main.c    ****   TIM_MasterConfigTypeDef sMasterConfig = {0};
+ 887              		.loc 1 391 3 view .LVU227
+ 391:Src/main.c    ****   TIM_MasterConfigTypeDef sMasterConfig = {0};
+ 888              		.loc 1 391 26 is_stmt 0 view .LVU228
  889 0004 0023     		movs	r3, #0
  890 0006 0493     		str	r3, [sp, #16]
  891 0008 0593     		str	r3, [sp, #20]
  892 000a 0693     		str	r3, [sp, #24]
  893 000c 0793     		str	r3, [sp, #28]
- 394:Src/main.c    **** 
- 894              		.loc 1 394 3 is_stmt 1 view .LVU229
- 394:Src/main.c    **** 
- 895              		.loc 1 394 27 is_stmt 0 view .LVU230
+ 392:Src/main.c    **** 
+ 894              		.loc 1 392 3 is_stmt 1 view .LVU229
+ 392:Src/main.c    **** 
+ 895              		.loc 1 392 27 is_stmt 0 view .LVU230
  896 000e 0193     		str	r3, [sp, #4]
  897 0010 0293     		str	r3, [sp, #8]
  898 0012 0393     		str	r3, [sp, #12]
- 399:Src/main.c    ****   htim1.Init.Prescaler = 2996;
- 899              		.loc 1 399 3 is_stmt 1 view .LVU231
- 399:Src/main.c    ****   htim1.Init.Prescaler = 2996;
- 900              		.loc 1 399 18 is_stmt 0 view .LVU232
+ 397:Src/main.c    ****   htim1.Init.Prescaler = 2996;
+ 899              		.loc 1 397 3 is_stmt 1 view .LVU231
+ 397:Src/main.c    ****   htim1.Init.Prescaler = 2996;
+ 900              		.loc 1 397 18 is_stmt 0 view .LVU232
  901 0014 1548     		ldr	r0, .L50
  902 0016 164A     		ldr	r2, .L50+4
  903 0018 0260     		str	r2, [r0]
- 400:Src/main.c    ****   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
- 904              		.loc 1 400 3 is_stmt 1 view .LVU233
- 400:Src/main.c    ****   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
- 905              		.loc 1 400 24 is_stmt 0 view .LVU234
+ 398:Src/main.c    ****   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
+ 904              		.loc 1 398 3 is_stmt 1 view .LVU233
+ 398:Src/main.c    ****   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
+ 905              		.loc 1 398 24 is_stmt 0 view .LVU234
  906 001a 40F6B432 		movw	r2, #2996
  907 001e 4260     		str	r2, [r0, #4]
- 401:Src/main.c    ****   htim1.Init.Period = 999;
- 908              		.loc 1 401 3 is_stmt 1 view .LVU235
- 401:Src/main.c    ****   htim1.Init.Period = 999;
- 909              		.loc 1 401 26 is_stmt 0 view .LVU236
-ARM GAS  /tmp/cczOMkX7.s 			page 31
-
-
+ 399:Src/main.c    ****   htim1.Init.Period = 1999;
+ 908              		.loc 1 399 3 is_stmt 1 view .LVU235
+ 399:Src/main.c    ****   htim1.Init.Period = 1999;
+ 909              		.loc 1 399 26 is_stmt 0 view .LVU236
  910 0020 8360     		str	r3, [r0, #8]
- 402:Src/main.c    ****   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV2;
- 911              		.loc 1 402 3 is_stmt 1 view .LVU237
- 402:Src/main.c    ****   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV2;
- 912              		.loc 1 402 21 is_stmt 0 view .LVU238
- 913 0022 40F2E732 		movw	r2, #999
+ 400:Src/main.c    ****   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV2;
+ARM GAS  /tmp/ccH3treI.s 			page 31
+
+
+ 911              		.loc 1 400 3 is_stmt 1 view .LVU237
+ 400:Src/main.c    ****   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV2;
+ 912              		.loc 1 400 21 is_stmt 0 view .LVU238
+ 913 0022 40F2CF72 		movw	r2, #1999
  914 0026 C260     		str	r2, [r0, #12]
- 403:Src/main.c    ****   htim1.Init.RepetitionCounter = 0;
- 915              		.loc 1 403 3 is_stmt 1 view .LVU239
- 403:Src/main.c    ****   htim1.Init.RepetitionCounter = 0;
- 916              		.loc 1 403 28 is_stmt 0 view .LVU240
+ 401:Src/main.c    ****   htim1.Init.RepetitionCounter = 0;
+ 915              		.loc 1 401 3 is_stmt 1 view .LVU239
+ 401:Src/main.c    ****   htim1.Init.RepetitionCounter = 0;
+ 916              		.loc 1 401 28 is_stmt 0 view .LVU240
  917 0028 4FF48072 		mov	r2, #256
  918 002c 0261     		str	r2, [r0, #16]
- 404:Src/main.c    ****   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
- 919              		.loc 1 404 3 is_stmt 1 view .LVU241
- 404:Src/main.c    ****   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
- 920              		.loc 1 404 32 is_stmt 0 view .LVU242
+ 402:Src/main.c    ****   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+ 919              		.loc 1 402 3 is_stmt 1 view .LVU241
+ 402:Src/main.c    ****   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+ 920              		.loc 1 402 32 is_stmt 0 view .LVU242
  921 002e 4361     		str	r3, [r0, #20]
- 405:Src/main.c    ****   if (HAL_TIM_Base_Init(&htim1) != HAL_OK)
- 922              		.loc 1 405 3 is_stmt 1 view .LVU243
- 405:Src/main.c    ****   if (HAL_TIM_Base_Init(&htim1) != HAL_OK)
- 923              		.loc 1 405 32 is_stmt 0 view .LVU244
+ 403:Src/main.c    ****   if (HAL_TIM_Base_Init(&htim1) != HAL_OK)
+ 922              		.loc 1 403 3 is_stmt 1 view .LVU243
+ 403:Src/main.c    ****   if (HAL_TIM_Base_Init(&htim1) != HAL_OK)
+ 923              		.loc 1 403 32 is_stmt 0 view .LVU244
  924 0030 8361     		str	r3, [r0, #24]
- 406:Src/main.c    ****   {
- 925              		.loc 1 406 3 is_stmt 1 view .LVU245
- 406:Src/main.c    ****   {
- 926              		.loc 1 406 7 is_stmt 0 view .LVU246
+ 404:Src/main.c    ****   {
+ 925              		.loc 1 404 3 is_stmt 1 view .LVU245
+ 404:Src/main.c    ****   {
+ 926              		.loc 1 404 7 is_stmt 0 view .LVU246
  927 0032 FFF7FEFF 		bl	HAL_TIM_Base_Init
  928              	.LVL60:
- 406:Src/main.c    ****   {
- 929              		.loc 1 406 6 discriminator 1 view .LVU247
+ 404:Src/main.c    ****   {
+ 929              		.loc 1 404 6 discriminator 1 view .LVU247
  930 0036 98B9     		cbnz	r0, .L47
- 410:Src/main.c    ****   if (HAL_TIM_ConfigClockSource(&htim1, &sClockSourceConfig) != HAL_OK)
- 931              		.loc 1 410 3 is_stmt 1 view .LVU248
- 410:Src/main.c    ****   if (HAL_TIM_ConfigClockSource(&htim1, &sClockSourceConfig) != HAL_OK)
- 932              		.loc 1 410 34 is_stmt 0 view .LVU249
+ 408:Src/main.c    ****   if (HAL_TIM_ConfigClockSource(&htim1, &sClockSourceConfig) != HAL_OK)
+ 931              		.loc 1 408 3 is_stmt 1 view .LVU248
+ 408:Src/main.c    ****   if (HAL_TIM_ConfigClockSource(&htim1, &sClockSourceConfig) != HAL_OK)
+ 932              		.loc 1 408 34 is_stmt 0 view .LVU249
  933 0038 4FF48053 		mov	r3, #4096
  934 003c 0493     		str	r3, [sp, #16]
- 411:Src/main.c    ****   {
- 935              		.loc 1 411 3 is_stmt 1 view .LVU250
- 411:Src/main.c    ****   {
- 936              		.loc 1 411 7 is_stmt 0 view .LVU251
+ 409:Src/main.c    ****   {
+ 935              		.loc 1 409 3 is_stmt 1 view .LVU250
+ 409:Src/main.c    ****   {
+ 936              		.loc 1 409 7 is_stmt 0 view .LVU251
  937 003e 04A9     		add	r1, sp, #16
  938 0040 0A48     		ldr	r0, .L50
  939 0042 FFF7FEFF 		bl	HAL_TIM_ConfigClockSource
  940              	.LVL61:
- 411:Src/main.c    ****   {
- 941              		.loc 1 411 6 discriminator 1 view .LVU252
+ 409:Src/main.c    ****   {
+ 941              		.loc 1 409 6 discriminator 1 view .LVU252
  942 0046 68B9     		cbnz	r0, .L48
- 415:Src/main.c    ****   sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
- 943              		.loc 1 415 3 is_stmt 1 view .LVU253
- 415:Src/main.c    ****   sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
- 944              		.loc 1 415 37 is_stmt 0 view .LVU254
+ 413:Src/main.c    ****   sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
+ 943              		.loc 1 413 3 is_stmt 1 view .LVU253
+ 413:Src/main.c    ****   sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
+ 944              		.loc 1 413 37 is_stmt 0 view .LVU254
  945 0048 0023     		movs	r3, #0
  946 004a 0193     		str	r3, [sp, #4]
- 416:Src/main.c    ****   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
- 947              		.loc 1 416 3 is_stmt 1 view .LVU255
-ARM GAS  /tmp/cczOMkX7.s 			page 32
+ 414:Src/main.c    ****   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+ 947              		.loc 1 414 3 is_stmt 1 view .LVU255
+ 414:Src/main.c    ****   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+ 948              		.loc 1 414 38 is_stmt 0 view .LVU256
+ARM GAS  /tmp/ccH3treI.s 			page 32
 
 
- 416:Src/main.c    ****   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
- 948              		.loc 1 416 38 is_stmt 0 view .LVU256
  949 004c 0293     		str	r3, [sp, #8]
- 417:Src/main.c    ****   if (HAL_TIMEx_MasterConfigSynchronization(&htim1, &sMasterConfig) != HAL_OK)
- 950              		.loc 1 417 3 is_stmt 1 view .LVU257
- 417:Src/main.c    ****   if (HAL_TIMEx_MasterConfigSynchronization(&htim1, &sMasterConfig) != HAL_OK)
- 951              		.loc 1 417 33 is_stmt 0 view .LVU258
+ 415:Src/main.c    ****   if (HAL_TIMEx_MasterConfigSynchronization(&htim1, &sMasterConfig) != HAL_OK)
+ 950              		.loc 1 415 3 is_stmt 1 view .LVU257
+ 415:Src/main.c    ****   if (HAL_TIMEx_MasterConfigSynchronization(&htim1, &sMasterConfig) != HAL_OK)
+ 951              		.loc 1 415 33 is_stmt 0 view .LVU258
  952 004e 0393     		str	r3, [sp, #12]
- 418:Src/main.c    ****   {
- 953              		.loc 1 418 3 is_stmt 1 view .LVU259
- 418:Src/main.c    ****   {
- 954              		.loc 1 418 7 is_stmt 0 view .LVU260
+ 416:Src/main.c    ****   {
+ 953              		.loc 1 416 3 is_stmt 1 view .LVU259
+ 416:Src/main.c    ****   {
+ 954              		.loc 1 416 7 is_stmt 0 view .LVU260
  955 0050 01A9     		add	r1, sp, #4
  956 0052 0648     		ldr	r0, .L50
  957 0054 FFF7FEFF 		bl	HAL_TIMEx_MasterConfigSynchronization
  958              	.LVL62:
- 418:Src/main.c    ****   {
- 959              		.loc 1 418 6 discriminator 1 view .LVU261
+ 416:Src/main.c    ****   {
+ 959              		.loc 1 416 6 discriminator 1 view .LVU261
  960 0058 30B9     		cbnz	r0, .L49
- 426:Src/main.c    **** 
- 961              		.loc 1 426 1 view .LVU262
+ 424:Src/main.c    **** 
+ 961              		.loc 1 424 1 view .LVU262
  962 005a 09B0     		add	sp, sp, #36
  963              	.LCFI24:
  964              		.cfi_remember_state
@@ -1891,18 +1889,18 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  968              	.L47:
  969              	.LCFI25:
  970              		.cfi_restore_state
- 408:Src/main.c    ****   }
- 971              		.loc 1 408 5 is_stmt 1 view .LVU263
+ 406:Src/main.c    ****   }
+ 971              		.loc 1 406 5 is_stmt 1 view .LVU263
  972 0060 FFF7FEFF 		bl	Error_Handler
  973              	.LVL63:
  974              	.L48:
- 413:Src/main.c    ****   }
- 975              		.loc 1 413 5 view .LVU264
+ 411:Src/main.c    ****   }
+ 975              		.loc 1 411 5 view .LVU264
  976 0064 FFF7FEFF 		bl	Error_Handler
  977              	.LVL64:
  978              	.L49:
- 420:Src/main.c    ****   }
- 979              		.loc 1 420 5 view .LVU265
+ 418:Src/main.c    ****   }
+ 979              		.loc 1 418 5 view .LVU265
  980 0068 FFF7FEFF 		bl	Error_Handler
  981              	.LVL65:
  982              	.L51:
@@ -1918,12 +1916,12 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  993              		.thumb
  994              		.thumb_func
  996              	MX_I2C1_Init:
-ARM GAS  /tmp/cczOMkX7.s 			page 33
-
-
  997              	.LFB142:
- 291:Src/main.c    **** 
- 998              		.loc 1 291 1 view -0
+ 289:Src/main.c    **** 
+ARM GAS  /tmp/ccH3treI.s 			page 33
+
+
+ 998              		.loc 1 289 1 view -0
  999              		.cfi_startproc
  1000              		@ args = 0, pretend = 0, frame = 0
  1001              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -1932,117 +1930,117 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1004              		.cfi_def_cfa_offset 8
  1005              		.cfi_offset 3, -8
  1006              		.cfi_offset 14, -4
- 300:Src/main.c    ****   hi2c1.Init.Timing = 0x00201D2B;
- 1007              		.loc 1 300 3 view .LVU267
- 300:Src/main.c    ****   hi2c1.Init.Timing = 0x00201D2B;
- 1008              		.loc 1 300 18 is_stmt 0 view .LVU268
+ 298:Src/main.c    ****   hi2c1.Init.Timing = 0x00201D2B;
+ 1007              		.loc 1 298 3 view .LVU267
+ 298:Src/main.c    ****   hi2c1.Init.Timing = 0x00201D2B;
+ 1008              		.loc 1 298 18 is_stmt 0 view .LVU268
  1009 0002 1148     		ldr	r0, .L60
  1010 0004 114B     		ldr	r3, .L60+4
  1011 0006 0360     		str	r3, [r0]
- 301:Src/main.c    ****   hi2c1.Init.OwnAddress1 = 0;
- 1012              		.loc 1 301 3 is_stmt 1 view .LVU269
- 301:Src/main.c    ****   hi2c1.Init.OwnAddress1 = 0;
- 1013              		.loc 1 301 21 is_stmt 0 view .LVU270
+ 299:Src/main.c    ****   hi2c1.Init.OwnAddress1 = 0;
+ 1012              		.loc 1 299 3 is_stmt 1 view .LVU269
+ 299:Src/main.c    ****   hi2c1.Init.OwnAddress1 = 0;
+ 1013              		.loc 1 299 21 is_stmt 0 view .LVU270
  1014 0008 114B     		ldr	r3, .L60+8
  1015 000a 4360     		str	r3, [r0, #4]
- 302:Src/main.c    ****   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
- 1016              		.loc 1 302 3 is_stmt 1 view .LVU271
- 302:Src/main.c    ****   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
- 1017              		.loc 1 302 26 is_stmt 0 view .LVU272
+ 300:Src/main.c    ****   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+ 1016              		.loc 1 300 3 is_stmt 1 view .LVU271
+ 300:Src/main.c    ****   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+ 1017              		.loc 1 300 26 is_stmt 0 view .LVU272
  1018 000c 0023     		movs	r3, #0
  1019 000e 8360     		str	r3, [r0, #8]
- 303:Src/main.c    ****   hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
- 1020              		.loc 1 303 3 is_stmt 1 view .LVU273
- 303:Src/main.c    ****   hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
- 1021              		.loc 1 303 29 is_stmt 0 view .LVU274
+ 301:Src/main.c    ****   hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+ 1020              		.loc 1 301 3 is_stmt 1 view .LVU273
+ 301:Src/main.c    ****   hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+ 1021              		.loc 1 301 29 is_stmt 0 view .LVU274
  1022 0010 0122     		movs	r2, #1
  1023 0012 C260     		str	r2, [r0, #12]
- 304:Src/main.c    ****   hi2c1.Init.OwnAddress2 = 0;
- 1024              		.loc 1 304 3 is_stmt 1 view .LVU275
- 304:Src/main.c    ****   hi2c1.Init.OwnAddress2 = 0;
- 1025              		.loc 1 304 30 is_stmt 0 view .LVU276
+ 302:Src/main.c    ****   hi2c1.Init.OwnAddress2 = 0;
+ 1024              		.loc 1 302 3 is_stmt 1 view .LVU275
+ 302:Src/main.c    ****   hi2c1.Init.OwnAddress2 = 0;
+ 1025              		.loc 1 302 30 is_stmt 0 view .LVU276
  1026 0014 0361     		str	r3, [r0, #16]
- 305:Src/main.c    ****   hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
- 1027              		.loc 1 305 3 is_stmt 1 view .LVU277
- 305:Src/main.c    ****   hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
- 1028              		.loc 1 305 26 is_stmt 0 view .LVU278
+ 303:Src/main.c    ****   hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+ 1027              		.loc 1 303 3 is_stmt 1 view .LVU277
+ 303:Src/main.c    ****   hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+ 1028              		.loc 1 303 26 is_stmt 0 view .LVU278
  1029 0016 4361     		str	r3, [r0, #20]
- 306:Src/main.c    ****   hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
- 1030              		.loc 1 306 3 is_stmt 1 view .LVU279
- 306:Src/main.c    ****   hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
- 1031              		.loc 1 306 31 is_stmt 0 view .LVU280
+ 304:Src/main.c    ****   hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+ 1030              		.loc 1 304 3 is_stmt 1 view .LVU279
+ 304:Src/main.c    ****   hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+ 1031              		.loc 1 304 31 is_stmt 0 view .LVU280
  1032 0018 8361     		str	r3, [r0, #24]
- 307:Src/main.c    ****   hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
- 1033              		.loc 1 307 3 is_stmt 1 view .LVU281
- 307:Src/main.c    ****   hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
- 1034              		.loc 1 307 30 is_stmt 0 view .LVU282
+ 305:Src/main.c    ****   hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+ 1033              		.loc 1 305 3 is_stmt 1 view .LVU281
+ 305:Src/main.c    ****   hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+ 1034              		.loc 1 305 30 is_stmt 0 view .LVU282
  1035 001a C361     		str	r3, [r0, #28]
- 308:Src/main.c    ****   if (HAL_I2C_Init(&hi2c1) != HAL_OK)
-ARM GAS  /tmp/cczOMkX7.s 			page 34
+ 306:Src/main.c    ****   if (HAL_I2C_Init(&hi2c1) != HAL_OK)
+ 1036              		.loc 1 306 3 is_stmt 1 view .LVU283
+ 306:Src/main.c    ****   if (HAL_I2C_Init(&hi2c1) != HAL_OK)
+ARM GAS  /tmp/ccH3treI.s 			page 34
 
 
- 1036              		.loc 1 308 3 is_stmt 1 view .LVU283
- 308:Src/main.c    ****   if (HAL_I2C_Init(&hi2c1) != HAL_OK)
- 1037              		.loc 1 308 28 is_stmt 0 view .LVU284
+ 1037              		.loc 1 306 28 is_stmt 0 view .LVU284
  1038 001c 0362     		str	r3, [r0, #32]
- 309:Src/main.c    ****   {
- 1039              		.loc 1 309 3 is_stmt 1 view .LVU285
- 309:Src/main.c    ****   {
- 1040              		.loc 1 309 7 is_stmt 0 view .LVU286
+ 307:Src/main.c    ****   {
+ 1039              		.loc 1 307 3 is_stmt 1 view .LVU285
+ 307:Src/main.c    ****   {
+ 1040              		.loc 1 307 7 is_stmt 0 view .LVU286
  1041 001e FFF7FEFF 		bl	HAL_I2C_Init
  1042              	.LVL66:
- 309:Src/main.c    ****   {
- 1043              		.loc 1 309 6 discriminator 1 view .LVU287
+ 307:Src/main.c    ****   {
+ 1043              		.loc 1 307 6 discriminator 1 view .LVU287
  1044 0022 50B9     		cbnz	r0, .L57
- 316:Src/main.c    ****   {
- 1045              		.loc 1 316 3 is_stmt 1 view .LVU288
- 316:Src/main.c    ****   {
- 1046              		.loc 1 316 7 is_stmt 0 view .LVU289
+ 314:Src/main.c    ****   {
+ 1045              		.loc 1 314 3 is_stmt 1 view .LVU288
+ 314:Src/main.c    ****   {
+ 1046              		.loc 1 314 7 is_stmt 0 view .LVU289
  1047 0024 0021     		movs	r1, #0
  1048 0026 0848     		ldr	r0, .L60
  1049 0028 FFF7FEFF 		bl	HAL_I2CEx_ConfigAnalogFilter
  1050              	.LVL67:
- 316:Src/main.c    ****   {
- 1051              		.loc 1 316 6 discriminator 1 view .LVU290
+ 314:Src/main.c    ****   {
+ 1051              		.loc 1 314 6 discriminator 1 view .LVU290
  1052 002c 38B9     		cbnz	r0, .L58
- 323:Src/main.c    ****   {
- 1053              		.loc 1 323 3 is_stmt 1 view .LVU291
- 323:Src/main.c    ****   {
- 1054              		.loc 1 323 7 is_stmt 0 view .LVU292
+ 321:Src/main.c    ****   {
+ 1053              		.loc 1 321 3 is_stmt 1 view .LVU291
+ 321:Src/main.c    ****   {
+ 1054              		.loc 1 321 7 is_stmt 0 view .LVU292
  1055 002e 0021     		movs	r1, #0
  1056 0030 0548     		ldr	r0, .L60
  1057 0032 FFF7FEFF 		bl	HAL_I2CEx_ConfigDigitalFilter
  1058              	.LVL68:
- 323:Src/main.c    ****   {
- 1059              		.loc 1 323 6 discriminator 1 view .LVU293
+ 321:Src/main.c    ****   {
+ 1059              		.loc 1 321 6 discriminator 1 view .LVU293
  1060 0036 20B9     		cbnz	r0, .L59
- 331:Src/main.c    **** 
- 1061              		.loc 1 331 1 view .LVU294
+ 329:Src/main.c    **** 
+ 1061              		.loc 1 329 1 view .LVU294
  1062 0038 08BD     		pop	{r3, pc}
  1063              	.L57:
- 311:Src/main.c    ****   }
- 1064              		.loc 1 311 5 is_stmt 1 view .LVU295
+ 309:Src/main.c    ****   }
+ 1064              		.loc 1 309 5 is_stmt 1 view .LVU295
  1065 003a FFF7FEFF 		bl	Error_Handler
  1066              	.LVL69:
  1067              	.L58:
- 318:Src/main.c    ****   }
- 1068              		.loc 1 318 5 view .LVU296
+ 316:Src/main.c    ****   }
+ 1068              		.loc 1 316 5 view .LVU296
  1069 003e FFF7FEFF 		bl	Error_Handler
  1070              	.LVL70:
  1071              	.L59:
- 325:Src/main.c    ****   }
- 1072              		.loc 1 325 5 view .LVU297
+ 323:Src/main.c    ****   }
+ 1072              		.loc 1 323 5 view .LVU297
  1073 0042 FFF7FEFF 		bl	Error_Handler
  1074              	.LVL71:
  1075              	.L61:
  1076 0046 00BF     		.align	2
  1077              	.L60:
  1078 0048 00000000 		.word	hi2c1
-ARM GAS  /tmp/cczOMkX7.s 			page 35
-
-
  1079 004c 00540040 		.word	1073763328
  1080 0050 2B1D2000 		.word	2104619
+ARM GAS  /tmp/ccH3treI.s 			page 35
+
+
  1081              		.cfi_endproc
  1082              	.LFE142:
  1084              		.section	.text.MX_I2C2_Init,"ax",%progbits
@@ -2052,8 +2050,8 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1088              		.thumb_func
  1090              	MX_I2C2_Init:
  1091              	.LFB143:
- 339:Src/main.c    **** 
- 1092              		.loc 1 339 1 view -0
+ 337:Src/main.c    **** 
+ 1092              		.loc 1 337 1 view -0
  1093              		.cfi_startproc
  1094              		@ args = 0, pretend = 0, frame = 0
  1095              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -2062,109 +2060,109 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1098              		.cfi_def_cfa_offset 8
  1099              		.cfi_offset 3, -8
  1100              		.cfi_offset 14, -4
- 348:Src/main.c    ****   hi2c2.Init.Timing = 0x00201D2B;
- 1101              		.loc 1 348 3 view .LVU299
- 348:Src/main.c    ****   hi2c2.Init.Timing = 0x00201D2B;
- 1102              		.loc 1 348 18 is_stmt 0 view .LVU300
+ 346:Src/main.c    ****   hi2c2.Init.Timing = 0x00201D2B;
+ 1101              		.loc 1 346 3 view .LVU299
+ 346:Src/main.c    ****   hi2c2.Init.Timing = 0x00201D2B;
+ 1102              		.loc 1 346 18 is_stmt 0 view .LVU300
  1103 0002 1148     		ldr	r0, .L70
  1104 0004 114B     		ldr	r3, .L70+4
  1105 0006 0360     		str	r3, [r0]
- 349:Src/main.c    ****   hi2c2.Init.OwnAddress1 = 0;
- 1106              		.loc 1 349 3 is_stmt 1 view .LVU301
- 349:Src/main.c    ****   hi2c2.Init.OwnAddress1 = 0;
- 1107              		.loc 1 349 21 is_stmt 0 view .LVU302
+ 347:Src/main.c    ****   hi2c2.Init.OwnAddress1 = 0;
+ 1106              		.loc 1 347 3 is_stmt 1 view .LVU301
+ 347:Src/main.c    ****   hi2c2.Init.OwnAddress1 = 0;
+ 1107              		.loc 1 347 21 is_stmt 0 view .LVU302
  1108 0008 114B     		ldr	r3, .L70+8
  1109 000a 4360     		str	r3, [r0, #4]
- 350:Src/main.c    ****   hi2c2.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
- 1110              		.loc 1 350 3 is_stmt 1 view .LVU303
- 350:Src/main.c    ****   hi2c2.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
- 1111              		.loc 1 350 26 is_stmt 0 view .LVU304
+ 348:Src/main.c    ****   hi2c2.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+ 1110              		.loc 1 348 3 is_stmt 1 view .LVU303
+ 348:Src/main.c    ****   hi2c2.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+ 1111              		.loc 1 348 26 is_stmt 0 view .LVU304
  1112 000c 0023     		movs	r3, #0
  1113 000e 8360     		str	r3, [r0, #8]
- 351:Src/main.c    ****   hi2c2.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
- 1114              		.loc 1 351 3 is_stmt 1 view .LVU305
- 351:Src/main.c    ****   hi2c2.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
- 1115              		.loc 1 351 29 is_stmt 0 view .LVU306
+ 349:Src/main.c    ****   hi2c2.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+ 1114              		.loc 1 349 3 is_stmt 1 view .LVU305
+ 349:Src/main.c    ****   hi2c2.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+ 1115              		.loc 1 349 29 is_stmt 0 view .LVU306
  1116 0010 0122     		movs	r2, #1
  1117 0012 C260     		str	r2, [r0, #12]
- 352:Src/main.c    ****   hi2c2.Init.OwnAddress2 = 0;
- 1118              		.loc 1 352 3 is_stmt 1 view .LVU307
- 352:Src/main.c    ****   hi2c2.Init.OwnAddress2 = 0;
- 1119              		.loc 1 352 30 is_stmt 0 view .LVU308
+ 350:Src/main.c    ****   hi2c2.Init.OwnAddress2 = 0;
+ 1118              		.loc 1 350 3 is_stmt 1 view .LVU307
+ 350:Src/main.c    ****   hi2c2.Init.OwnAddress2 = 0;
+ 1119              		.loc 1 350 30 is_stmt 0 view .LVU308
  1120 0014 0361     		str	r3, [r0, #16]
- 353:Src/main.c    ****   hi2c2.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
- 1121              		.loc 1 353 3 is_stmt 1 view .LVU309
- 353:Src/main.c    ****   hi2c2.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
- 1122              		.loc 1 353 26 is_stmt 0 view .LVU310
+ 351:Src/main.c    ****   hi2c2.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+ 1121              		.loc 1 351 3 is_stmt 1 view .LVU309
+ 351:Src/main.c    ****   hi2c2.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+ 1122              		.loc 1 351 26 is_stmt 0 view .LVU310
  1123 0016 4361     		str	r3, [r0, #20]
- 354:Src/main.c    ****   hi2c2.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
-ARM GAS  /tmp/cczOMkX7.s 			page 36
+ 352:Src/main.c    ****   hi2c2.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+ 1124              		.loc 1 352 3 is_stmt 1 view .LVU311
+ 352:Src/main.c    ****   hi2c2.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+ARM GAS  /tmp/ccH3treI.s 			page 36
 
 
- 1124              		.loc 1 354 3 is_stmt 1 view .LVU311
- 354:Src/main.c    ****   hi2c2.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
- 1125              		.loc 1 354 31 is_stmt 0 view .LVU312
+ 1125              		.loc 1 352 31 is_stmt 0 view .LVU312
  1126 0018 8361     		str	r3, [r0, #24]
- 355:Src/main.c    ****   hi2c2.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
- 1127              		.loc 1 355 3 is_stmt 1 view .LVU313
- 355:Src/main.c    ****   hi2c2.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
- 1128              		.loc 1 355 30 is_stmt 0 view .LVU314
+ 353:Src/main.c    ****   hi2c2.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+ 1127              		.loc 1 353 3 is_stmt 1 view .LVU313
+ 353:Src/main.c    ****   hi2c2.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+ 1128              		.loc 1 353 30 is_stmt 0 view .LVU314
  1129 001a C361     		str	r3, [r0, #28]
- 356:Src/main.c    ****   if (HAL_I2C_Init(&hi2c2) != HAL_OK)
- 1130              		.loc 1 356 3 is_stmt 1 view .LVU315
- 356:Src/main.c    ****   if (HAL_I2C_Init(&hi2c2) != HAL_OK)
- 1131              		.loc 1 356 28 is_stmt 0 view .LVU316
+ 354:Src/main.c    ****   if (HAL_I2C_Init(&hi2c2) != HAL_OK)
+ 1130              		.loc 1 354 3 is_stmt 1 view .LVU315
+ 354:Src/main.c    ****   if (HAL_I2C_Init(&hi2c2) != HAL_OK)
+ 1131              		.loc 1 354 28 is_stmt 0 view .LVU316
  1132 001c 0362     		str	r3, [r0, #32]
- 357:Src/main.c    ****   {
- 1133              		.loc 1 357 3 is_stmt 1 view .LVU317
- 357:Src/main.c    ****   {
- 1134              		.loc 1 357 7 is_stmt 0 view .LVU318
+ 355:Src/main.c    ****   {
+ 1133              		.loc 1 355 3 is_stmt 1 view .LVU317
+ 355:Src/main.c    ****   {
+ 1134              		.loc 1 355 7 is_stmt 0 view .LVU318
  1135 001e FFF7FEFF 		bl	HAL_I2C_Init
  1136              	.LVL72:
- 357:Src/main.c    ****   {
- 1137              		.loc 1 357 6 discriminator 1 view .LVU319
+ 355:Src/main.c    ****   {
+ 1137              		.loc 1 355 6 discriminator 1 view .LVU319
  1138 0022 50B9     		cbnz	r0, .L67
- 364:Src/main.c    ****   {
- 1139              		.loc 1 364 3 is_stmt 1 view .LVU320
- 364:Src/main.c    ****   {
- 1140              		.loc 1 364 7 is_stmt 0 view .LVU321
+ 362:Src/main.c    ****   {
+ 1139              		.loc 1 362 3 is_stmt 1 view .LVU320
+ 362:Src/main.c    ****   {
+ 1140              		.loc 1 362 7 is_stmt 0 view .LVU321
  1141 0024 0021     		movs	r1, #0
  1142 0026 0848     		ldr	r0, .L70
  1143 0028 FFF7FEFF 		bl	HAL_I2CEx_ConfigAnalogFilter
  1144              	.LVL73:
- 364:Src/main.c    ****   {
- 1145              		.loc 1 364 6 discriminator 1 view .LVU322
+ 362:Src/main.c    ****   {
+ 1145              		.loc 1 362 6 discriminator 1 view .LVU322
  1146 002c 38B9     		cbnz	r0, .L68
- 371:Src/main.c    ****   {
- 1147              		.loc 1 371 3 is_stmt 1 view .LVU323
- 371:Src/main.c    ****   {
- 1148              		.loc 1 371 7 is_stmt 0 view .LVU324
+ 369:Src/main.c    ****   {
+ 1147              		.loc 1 369 3 is_stmt 1 view .LVU323
+ 369:Src/main.c    ****   {
+ 1148              		.loc 1 369 7 is_stmt 0 view .LVU324
  1149 002e 0021     		movs	r1, #0
  1150 0030 0548     		ldr	r0, .L70
  1151 0032 FFF7FEFF 		bl	HAL_I2CEx_ConfigDigitalFilter
  1152              	.LVL74:
- 371:Src/main.c    ****   {
- 1153              		.loc 1 371 6 discriminator 1 view .LVU325
+ 369:Src/main.c    ****   {
+ 1153              		.loc 1 369 6 discriminator 1 view .LVU325
  1154 0036 20B9     		cbnz	r0, .L69
- 379:Src/main.c    **** 
- 1155              		.loc 1 379 1 view .LVU326
+ 377:Src/main.c    **** 
+ 1155              		.loc 1 377 1 view .LVU326
  1156 0038 08BD     		pop	{r3, pc}
  1157              	.L67:
- 359:Src/main.c    ****   }
- 1158              		.loc 1 359 5 is_stmt 1 view .LVU327
+ 357:Src/main.c    ****   }
+ 1158              		.loc 1 357 5 is_stmt 1 view .LVU327
  1159 003a FFF7FEFF 		bl	Error_Handler
  1160              	.LVL75:
  1161              	.L68:
- 366:Src/main.c    ****   }
- 1162              		.loc 1 366 5 view .LVU328
+ 364:Src/main.c    ****   }
+ 1162              		.loc 1 364 5 view .LVU328
  1163 003e FFF7FEFF 		bl	Error_Handler
-ARM GAS  /tmp/cczOMkX7.s 			page 37
-
-
  1164              	.LVL76:
  1165              	.L69:
- 373:Src/main.c    ****   }
- 1166              		.loc 1 373 5 view .LVU329
+ARM GAS  /tmp/ccH3treI.s 			page 37
+
+
+ 371:Src/main.c    ****   }
+ 1166              		.loc 1 371 5 view .LVU329
  1167 0042 FFF7FEFF 		bl	Error_Handler
  1168              	.LVL77:
  1169              	.L71:
@@ -2183,8 +2181,8 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1183              		.thumb_func
  1185              	SystemClock_Config:
  1186              	.LFB141:
- 242:Src/main.c    ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
- 1187              		.loc 1 242 1 view -0
+ 240:Src/main.c    ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+ 1187              		.loc 1 240 1 view -0
  1188              		.cfi_startproc
  1189              		@ args = 0, pretend = 0, frame = 120
  1190              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -2196,158 +2194,158 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1196 0002 9EB0     		sub	sp, sp, #120
  1197              	.LCFI29:
  1198              		.cfi_def_cfa_offset 128
- 243:Src/main.c    ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 1199              		.loc 1 243 3 view .LVU331
- 243:Src/main.c    ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 1200              		.loc 1 243 22 is_stmt 0 view .LVU332
+ 241:Src/main.c    ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 1199              		.loc 1 241 3 view .LVU331
+ 241:Src/main.c    ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 1200              		.loc 1 241 22 is_stmt 0 view .LVU332
  1201 0004 14AC     		add	r4, sp, #80
  1202 0006 2822     		movs	r2, #40
  1203 0008 0021     		movs	r1, #0
  1204 000a 2046     		mov	r0, r4
  1205 000c FFF7FEFF 		bl	memset
  1206              	.LVL78:
- 244:Src/main.c    ****   RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
- 1207              		.loc 1 244 3 is_stmt 1 view .LVU333
- 244:Src/main.c    ****   RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
- 1208              		.loc 1 244 22 is_stmt 0 view .LVU334
+ 242:Src/main.c    ****   RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
+ 1207              		.loc 1 242 3 is_stmt 1 view .LVU333
+ 242:Src/main.c    ****   RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
+ 1208              		.loc 1 242 22 is_stmt 0 view .LVU334
  1209 0010 0021     		movs	r1, #0
  1210 0012 0F91     		str	r1, [sp, #60]
  1211 0014 1091     		str	r1, [sp, #64]
  1212 0016 1191     		str	r1, [sp, #68]
  1213 0018 1291     		str	r1, [sp, #72]
  1214 001a 1391     		str	r1, [sp, #76]
- 245:Src/main.c    **** 
- 1215              		.loc 1 245 3 is_stmt 1 view .LVU335
-ARM GAS  /tmp/cczOMkX7.s 			page 38
+ 243:Src/main.c    **** 
+ 1215              		.loc 1 243 3 is_stmt 1 view .LVU335
+ 243:Src/main.c    **** 
+ 1216              		.loc 1 243 28 is_stmt 0 view .LVU336
+ARM GAS  /tmp/ccH3treI.s 			page 38
 
 
- 245:Src/main.c    **** 
- 1216              		.loc 1 245 28 is_stmt 0 view .LVU336
  1217 001c 3C22     		movs	r2, #60
  1218 001e 6846     		mov	r0, sp
  1219 0020 FFF7FEFF 		bl	memset
  1220              	.LVL79:
- 250:Src/main.c    ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
- 1221              		.loc 1 250 3 is_stmt 1 view .LVU337
- 250:Src/main.c    ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
- 1222              		.loc 1 250 36 is_stmt 0 view .LVU338
+ 248:Src/main.c    ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+ 1221              		.loc 1 248 3 is_stmt 1 view .LVU337
+ 248:Src/main.c    ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+ 1222              		.loc 1 248 36 is_stmt 0 view .LVU338
  1223 0024 0223     		movs	r3, #2
  1224 0026 1493     		str	r3, [sp, #80]
- 251:Src/main.c    ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
- 1225              		.loc 1 251 3 is_stmt 1 view .LVU339
- 251:Src/main.c    ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
- 1226              		.loc 1 251 30 is_stmt 0 view .LVU340
+ 249:Src/main.c    ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 1225              		.loc 1 249 3 is_stmt 1 view .LVU339
+ 249:Src/main.c    ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 1226              		.loc 1 249 30 is_stmt 0 view .LVU340
  1227 0028 0122     		movs	r2, #1
  1228 002a 1892     		str	r2, [sp, #96]
- 252:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
- 1229              		.loc 1 252 3 is_stmt 1 view .LVU341
- 252:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
- 1230              		.loc 1 252 41 is_stmt 0 view .LVU342
+ 250:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+ 1229              		.loc 1 250 3 is_stmt 1 view .LVU341
+ 250:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+ 1230              		.loc 1 250 41 is_stmt 0 view .LVU342
  1231 002c 1022     		movs	r2, #16
  1232 002e 1992     		str	r2, [sp, #100]
- 253:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
- 1233              		.loc 1 253 3 is_stmt 1 view .LVU343
- 253:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
- 1234              		.loc 1 253 34 is_stmt 0 view .LVU344
+ 251:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+ 1233              		.loc 1 251 3 is_stmt 1 view .LVU343
+ 251:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+ 1234              		.loc 1 251 34 is_stmt 0 view .LVU344
  1235 0030 1B93     		str	r3, [sp, #108]
- 254:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL12;
- 1236              		.loc 1 254 3 is_stmt 1 view .LVU345
- 255:Src/main.c    ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 1237              		.loc 1 255 3 view .LVU346
- 255:Src/main.c    ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 1238              		.loc 1 255 32 is_stmt 0 view .LVU347
+ 252:Src/main.c    ****   RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL12;
+ 1236              		.loc 1 252 3 is_stmt 1 view .LVU345
+ 253:Src/main.c    ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 1237              		.loc 1 253 3 view .LVU346
+ 253:Src/main.c    ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 1238              		.loc 1 253 32 is_stmt 0 view .LVU347
  1239 0032 4FF42013 		mov	r3, #2621440
  1240 0036 1D93     		str	r3, [sp, #116]
- 256:Src/main.c    ****   {
- 1241              		.loc 1 256 3 is_stmt 1 view .LVU348
- 256:Src/main.c    ****   {
- 1242              		.loc 1 256 7 is_stmt 0 view .LVU349
+ 254:Src/main.c    ****   {
+ 1241              		.loc 1 254 3 is_stmt 1 view .LVU348
+ 254:Src/main.c    ****   {
+ 1242              		.loc 1 254 7 is_stmt 0 view .LVU349
  1243 0038 2046     		mov	r0, r4
  1244 003a FFF7FEFF 		bl	HAL_RCC_OscConfig
  1245              	.LVL80:
- 256:Src/main.c    ****   {
- 1246              		.loc 1 256 6 discriminator 1 view .LVU350
+ 254:Src/main.c    ****   {
+ 1246              		.loc 1 254 6 discriminator 1 view .LVU350
  1247 003e D8B9     		cbnz	r0, .L77
- 263:Src/main.c    ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
- 1248              		.loc 1 263 3 is_stmt 1 view .LVU351
- 263:Src/main.c    ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
- 1249              		.loc 1 263 31 is_stmt 0 view .LVU352
+ 261:Src/main.c    ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+ 1248              		.loc 1 261 3 is_stmt 1 view .LVU351
+ 261:Src/main.c    ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+ 1249              		.loc 1 261 31 is_stmt 0 view .LVU352
  1250 0040 0F23     		movs	r3, #15
  1251 0042 0F93     		str	r3, [sp, #60]
- 265:Src/main.c    ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV2;
- 1252              		.loc 1 265 3 is_stmt 1 view .LVU353
- 265:Src/main.c    ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV2;
- 1253              		.loc 1 265 34 is_stmt 0 view .LVU354
-ARM GAS  /tmp/cczOMkX7.s 			page 39
-
-
+ 263:Src/main.c    ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV2;
+ 1252              		.loc 1 263 3 is_stmt 1 view .LVU353
+ 263:Src/main.c    ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV2;
+ 1253              		.loc 1 263 34 is_stmt 0 view .LVU354
  1254 0044 0223     		movs	r3, #2
  1255 0046 1093     		str	r3, [sp, #64]
- 266:Src/main.c    ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV8;
- 1256              		.loc 1 266 3 is_stmt 1 view .LVU355
- 266:Src/main.c    ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV8;
- 1257              		.loc 1 266 35 is_stmt 0 view .LVU356
+ARM GAS  /tmp/ccH3treI.s 			page 39
+
+
+ 264:Src/main.c    ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV8;
+ 1256              		.loc 1 264 3 is_stmt 1 view .LVU355
+ 264:Src/main.c    ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV8;
+ 1257              		.loc 1 264 35 is_stmt 0 view .LVU356
  1258 0048 8023     		movs	r3, #128
  1259 004a 1193     		str	r3, [sp, #68]
- 267:Src/main.c    ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV8;
- 1260              		.loc 1 267 3 is_stmt 1 view .LVU357
- 267:Src/main.c    ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV8;
- 1261              		.loc 1 267 36 is_stmt 0 view .LVU358
+ 265:Src/main.c    ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV8;
+ 1260              		.loc 1 265 3 is_stmt 1 view .LVU357
+ 265:Src/main.c    ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV8;
+ 1261              		.loc 1 265 36 is_stmt 0 view .LVU358
  1262 004c 4FF4C063 		mov	r3, #1536
  1263 0050 1293     		str	r3, [sp, #72]
- 268:Src/main.c    **** 
- 1264              		.loc 1 268 3 is_stmt 1 view .LVU359
- 268:Src/main.c    **** 
- 1265              		.loc 1 268 36 is_stmt 0 view .LVU360
+ 266:Src/main.c    **** 
+ 1264              		.loc 1 266 3 is_stmt 1 view .LVU359
+ 266:Src/main.c    **** 
+ 1265              		.loc 1 266 36 is_stmt 0 view .LVU360
  1266 0052 1393     		str	r3, [sp, #76]
- 270:Src/main.c    ****   {
- 1267              		.loc 1 270 3 is_stmt 1 view .LVU361
- 270:Src/main.c    ****   {
- 1268              		.loc 1 270 7 is_stmt 0 view .LVU362
+ 268:Src/main.c    ****   {
+ 1267              		.loc 1 268 3 is_stmt 1 view .LVU361
+ 268:Src/main.c    ****   {
+ 1268              		.loc 1 268 7 is_stmt 0 view .LVU362
  1269 0054 0021     		movs	r1, #0
  1270 0056 0FA8     		add	r0, sp, #60
  1271 0058 FFF7FEFF 		bl	HAL_RCC_ClockConfig
  1272              	.LVL81:
- 270:Src/main.c    ****   {
- 1273              		.loc 1 270 6 discriminator 1 view .LVU363
+ 268:Src/main.c    ****   {
+ 1273              		.loc 1 268 6 discriminator 1 view .LVU363
  1274 005c 70B9     		cbnz	r0, .L78
- 274:Src/main.c    ****                               |RCC_PERIPHCLK_TIM1;
- 1275              		.loc 1 274 3 is_stmt 1 view .LVU364
- 274:Src/main.c    ****                               |RCC_PERIPHCLK_TIM1;
- 1276              		.loc 1 274 38 is_stmt 0 view .LVU365
+ 272:Src/main.c    ****                               |RCC_PERIPHCLK_TIM1;
+ 1275              		.loc 1 272 3 is_stmt 1 view .LVU364
+ 272:Src/main.c    ****                               |RCC_PERIPHCLK_TIM1;
+ 1276              		.loc 1 272 38 is_stmt 0 view .LVU365
  1277 005e 4FF48353 		mov	r3, #4192
  1278 0062 0093     		str	r3, [sp]
- 276:Src/main.c    ****   PeriphClkInit.I2c2ClockSelection = RCC_I2C2CLKSOURCE_HSI;
- 1279              		.loc 1 276 3 is_stmt 1 view .LVU366
- 276:Src/main.c    ****   PeriphClkInit.I2c2ClockSelection = RCC_I2C2CLKSOURCE_HSI;
- 1280              		.loc 1 276 36 is_stmt 0 view .LVU367
+ 274:Src/main.c    ****   PeriphClkInit.I2c2ClockSelection = RCC_I2C2CLKSOURCE_HSI;
+ 1279              		.loc 1 274 3 is_stmt 1 view .LVU366
+ 274:Src/main.c    ****   PeriphClkInit.I2c2ClockSelection = RCC_I2C2CLKSOURCE_HSI;
+ 1280              		.loc 1 274 36 is_stmt 0 view .LVU367
  1281 0064 0023     		movs	r3, #0
  1282 0066 0793     		str	r3, [sp, #28]
- 277:Src/main.c    ****   PeriphClkInit.Tim1ClockSelection = RCC_TIM1CLK_HCLK;
- 1283              		.loc 1 277 3 is_stmt 1 view .LVU368
- 277:Src/main.c    ****   PeriphClkInit.Tim1ClockSelection = RCC_TIM1CLK_HCLK;
- 1284              		.loc 1 277 36 is_stmt 0 view .LVU369
+ 275:Src/main.c    ****   PeriphClkInit.Tim1ClockSelection = RCC_TIM1CLK_HCLK;
+ 1283              		.loc 1 275 3 is_stmt 1 view .LVU368
+ 275:Src/main.c    ****   PeriphClkInit.Tim1ClockSelection = RCC_TIM1CLK_HCLK;
+ 1284              		.loc 1 275 36 is_stmt 0 view .LVU369
  1285 0068 0893     		str	r3, [sp, #32]
- 278:Src/main.c    ****   if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
- 1286              		.loc 1 278 3 is_stmt 1 view .LVU370
- 278:Src/main.c    ****   if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
- 1287              		.loc 1 278 36 is_stmt 0 view .LVU371
+ 276:Src/main.c    ****   if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
+ 1286              		.loc 1 276 3 is_stmt 1 view .LVU370
+ 276:Src/main.c    ****   if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
+ 1287              		.loc 1 276 36 is_stmt 0 view .LVU371
  1288 006a 0C93     		str	r3, [sp, #48]
- 279:Src/main.c    ****   {
- 1289              		.loc 1 279 3 is_stmt 1 view .LVU372
- 279:Src/main.c    ****   {
- 1290              		.loc 1 279 7 is_stmt 0 view .LVU373
+ 277:Src/main.c    ****   {
+ 1289              		.loc 1 277 3 is_stmt 1 view .LVU372
+ 277:Src/main.c    ****   {
+ 1290              		.loc 1 277 7 is_stmt 0 view .LVU373
  1291 006c 6846     		mov	r0, sp
-ARM GAS  /tmp/cczOMkX7.s 			page 40
-
-
  1292 006e FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
  1293              	.LVL82:
- 279:Src/main.c    ****   {
- 1294              		.loc 1 279 6 discriminator 1 view .LVU374
+ARM GAS  /tmp/ccH3treI.s 			page 40
+
+
+ 277:Src/main.c    ****   {
+ 1294              		.loc 1 277 6 discriminator 1 view .LVU374
  1295 0072 28B9     		cbnz	r0, .L79
- 283:Src/main.c    **** 
- 1296              		.loc 1 283 1 view .LVU375
+ 281:Src/main.c    **** 
+ 1296              		.loc 1 281 1 view .LVU375
  1297 0074 1EB0     		add	sp, sp, #120
  1298              	.LCFI30:
  1299              		.cfi_remember_state
@@ -2357,18 +2355,18 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1303              	.L77:
  1304              	.LCFI31:
  1305              		.cfi_restore_state
- 258:Src/main.c    ****   }
- 1306              		.loc 1 258 5 is_stmt 1 view .LVU376
+ 256:Src/main.c    ****   }
+ 1306              		.loc 1 256 5 is_stmt 1 view .LVU376
  1307 0078 FFF7FEFF 		bl	Error_Handler
  1308              	.LVL83:
  1309              	.L78:
- 272:Src/main.c    ****   }
- 1310              		.loc 1 272 5 view .LVU377
+ 270:Src/main.c    ****   }
+ 1310              		.loc 1 270 5 view .LVU377
  1311 007c FFF7FEFF 		bl	Error_Handler
  1312              	.LVL84:
  1313              	.L79:
- 281:Src/main.c    ****   }
- 1314              		.loc 1 281 5 view .LVU378
+ 279:Src/main.c    ****   }
+ 1314              		.loc 1 279 5 view .LVU378
  1315 0080 FFF7FEFF 		bl	Error_Handler
  1316              	.LVL85:
  1317              		.cfi_endproc
@@ -2390,154 +2388,154 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1332              		.thumb_func
  1334              	main:
  1335              	.LFB140:
- 176:Src/main.c    **** 
- 1336              		.loc 1 176 1 view -0
+ 174:Src/main.c    **** 
+ 1336              		.loc 1 174 1 view -0
  1337              		.cfi_startproc
  1338              		@ Volatile: function does not return.
  1339              		@ args = 0, pretend = 0, frame = 16
  1340              		@ frame_needed = 0, uses_anonymous_args = 0
  1341 0000 00B5     		push	{lr}
  1342              	.LCFI32:
-ARM GAS  /tmp/cczOMkX7.s 			page 41
-
-
  1343              		.cfi_def_cfa_offset 4
  1344              		.cfi_offset 14, -4
+ARM GAS  /tmp/ccH3treI.s 			page 41
+
+
  1345 0002 85B0     		sub	sp, sp, #20
  1346              	.LCFI33:
  1347              		.cfi_def_cfa_offset 24
- 179:Src/main.c    ****   /* USER CODE END 1 */
- 1348              		.loc 1 179 4 view .LVU380
- 185:Src/main.c    **** 
- 1349              		.loc 1 185 3 view .LVU381
+ 177:Src/main.c    ****   /* USER CODE END 1 */
+ 1348              		.loc 1 177 4 view .LVU380
+ 183:Src/main.c    **** 
+ 1349              		.loc 1 183 3 view .LVU381
  1350 0004 FFF7FEFF 		bl	HAL_Init
  1351              	.LVL86:
- 192:Src/main.c    **** 
- 1352              		.loc 1 192 3 view .LVU382
+ 190:Src/main.c    **** 
+ 1352              		.loc 1 190 3 view .LVU382
  1353 0008 FFF7FEFF 		bl	SystemClock_Config
  1354              	.LVL87:
- 199:Src/main.c    ****   MX_DMA_Init();
- 1355              		.loc 1 199 3 view .LVU383
+ 197:Src/main.c    ****   MX_DMA_Init();
+ 1355              		.loc 1 197 3 view .LVU383
  1356 000c FFF7FEFF 		bl	MX_GPIO_Init
  1357              	.LVL88:
- 200:Src/main.c    ****   MX_TIM1_Init();
- 1358              		.loc 1 200 3 view .LVU384
+ 198:Src/main.c    ****   MX_TIM1_Init();
+ 1358              		.loc 1 198 3 view .LVU384
  1359 0010 FFF7FEFF 		bl	MX_DMA_Init
  1360              	.LVL89:
- 201:Src/main.c    ****   MX_I2C1_Init();
- 1361              		.loc 1 201 3 view .LVU385
+ 199:Src/main.c    ****   MX_I2C1_Init();
+ 1361              		.loc 1 199 3 view .LVU385
  1362 0014 FFF7FEFF 		bl	MX_TIM1_Init
  1363              	.LVL90:
- 202:Src/main.c    ****   MX_I2C2_Init();
- 1364              		.loc 1 202 3 view .LVU386
+ 200:Src/main.c    ****   MX_I2C2_Init();
+ 1364              		.loc 1 200 3 view .LVU386
  1365 0018 FFF7FEFF 		bl	MX_I2C1_Init
  1366              	.LVL91:
- 203:Src/main.c    ****   /* USER CODE BEGIN 2 */
- 1367              		.loc 1 203 3 view .LVU387
+ 201:Src/main.c    ****   /* USER CODE BEGIN 2 */
+ 1367              		.loc 1 201 3 view .LVU387
  1368 001c FFF7FEFF 		bl	MX_I2C2_Init
  1369              	.LVL92:
- 205:Src/main.c    **** 
- 1370              		.loc 1 205 3 view .LVU388
+ 203:Src/main.c    **** 
+ 1370              		.loc 1 203 3 view .LVU388
  1371 0020 1E48     		ldr	r0, .L88
  1372 0022 FFF7FEFF 		bl	HAL_TIM_Base_Start_IT
  1373              	.LVL93:
- 207:Src/main.c    ****      LCD_ERROR
- 1374              		.loc 1 207 3 view .LVU389
- 207:Src/main.c    ****      LCD_ERROR
- 1375              		.loc 1 207 6 is_stmt 0 view .LVU390
+ 205:Src/main.c    ****      LCD_ERROR
+ 1374              		.loc 1 205 3 view .LVU389
+ 205:Src/main.c    ****      LCD_ERROR
+ 1375              		.loc 1 205 6 is_stmt 0 view .LVU390
  1376 0026 1E48     		ldr	r0, .L88+4
  1377 0028 FFF7FEFF 		bl	lcd_Init
  1378              	.LVL94:
- 207:Src/main.c    ****      LCD_ERROR
- 1379              		.loc 1 207 5 discriminator 1 view .LVU391
+ 205:Src/main.c    ****      LCD_ERROR
+ 1379              		.loc 1 205 5 discriminator 1 view .LVU391
  1380 002c 90B9     		cbnz	r0, .L86
  1381              	.L81:
- 210:Src/main.c    ****    if(lcd_Display(LCD_I2C,0,1,"Light Level")!=HAL_OK){
- 1382              		.loc 1 210 4 is_stmt 1 view .LVU392
+ 208:Src/main.c    ****    if(lcd_Display(LCD_I2C,0,1,"Light Level")!=HAL_OK){
+ 1382              		.loc 1 208 4 is_stmt 1 view .LVU392
  1383 002e 1420     		movs	r0, #20
  1384 0030 FFF7FEFF 		bl	HAL_Delay
  1385              	.LVL95:
- 211:Src/main.c    ****      LCD_ERROR
-ARM GAS  /tmp/cczOMkX7.s 			page 42
+ 209:Src/main.c    ****      LCD_ERROR
+ 1386              		.loc 1 209 4 view .LVU393
+ 209:Src/main.c    ****      LCD_ERROR
+ARM GAS  /tmp/ccH3treI.s 			page 42
 
 
- 1386              		.loc 1 211 4 view .LVU393
- 211:Src/main.c    ****      LCD_ERROR
- 1387              		.loc 1 211 7 is_stmt 0 view .LVU394
+ 1387              		.loc 1 209 7 is_stmt 0 view .LVU394
  1388 0034 1B4B     		ldr	r3, .L88+8
  1389 0036 0122     		movs	r2, #1
  1390 0038 0021     		movs	r1, #0
  1391 003a 1948     		ldr	r0, .L88+4
  1392 003c FFF7FEFF 		bl	lcd_Display
  1393              	.LVL96:
- 211:Src/main.c    ****      LCD_ERROR
- 1394              		.loc 1 211 6 discriminator 1 view .LVU395
+ 209:Src/main.c    ****      LCD_ERROR
+ 1394              		.loc 1 209 6 discriminator 1 view .LVU395
  1395 0040 70B9     		cbnz	r0, .L87
  1396              	.L82:
- 214:Src/main.c    ****   sensor_init();
- 1397              		.loc 1 214 4 is_stmt 1 view .LVU396
+ 212:Src/main.c    ****   sensor_init();
+ 1397              		.loc 1 212 4 is_stmt 1 view .LVU396
  1398 0042 1420     		movs	r0, #20
  1399 0044 FFF7FEFF 		bl	HAL_Delay
  1400              	.LVL97:
- 215:Src/main.c    ****   HAL_Delay(20);
- 1401              		.loc 1 215 3 view .LVU397
+ 213:Src/main.c    ****   HAL_Delay(20);
+ 1401              		.loc 1 213 3 view .LVU397
  1402 0048 FFF7FEFF 		bl	sensor_init
  1403              	.LVL98:
- 216:Src/main.c    **** 
- 1404              		.loc 1 216 3 view .LVU398
+ 214:Src/main.c    **** 
+ 1404              		.loc 1 214 3 view .LVU398
  1405 004c 1420     		movs	r0, #20
  1406 004e FFF7FEFF 		bl	HAL_Delay
  1407              	.LVL99:
  1408 0052 0EE0     		b	.L84
  1409              	.L86:
- 208:Src/main.c    ****   }
- 1410              		.loc 1 208 6 view .LVU399
+ 206:Src/main.c    ****   }
+ 1410              		.loc 1 206 6 view .LVU399
  1411 0054 4FF48061 		mov	r1, #1024
  1412 0058 1348     		ldr	r0, .L88+12
  1413 005a FFF7FEFF 		bl	HAL_GPIO_TogglePin
  1414              	.LVL100:
  1415 005e E6E7     		b	.L81
  1416              	.L87:
- 212:Src/main.c    ****    }
- 1417              		.loc 1 212 6 view .LVU400
+ 210:Src/main.c    ****    }
+ 1417              		.loc 1 210 6 view .LVU400
  1418 0060 4FF48061 		mov	r1, #1024
  1419 0064 1048     		ldr	r0, .L88+12
  1420 0066 FFF7FEFF 		bl	HAL_GPIO_TogglePin
  1421              	.LVL101:
  1422 006a EAE7     		b	.L82
  1423              	.L83:
- 229:Src/main.c    ****     /* USER CODE END WHILE */
- 1424              		.loc 1 229 6 view .LVU401
+ 227:Src/main.c    ****     /* USER CODE END WHILE */
+ 1424              		.loc 1 227 6 view .LVU401
  1425 006c 6420     		movs	r0, #100
  1426 006e FFF7FEFF 		bl	HAL_Delay
  1427              	.LVL102:
- 222:Src/main.c    ****   {
- 1428              		.loc 1 222 9 view .LVU402
+ 220:Src/main.c    ****   {
+ 1428              		.loc 1 220 9 view .LVU402
  1429              	.L84:
- 222:Src/main.c    ****   {
- 1430              		.loc 1 222 3 view .LVU403
- 224:Src/main.c    ****         sensor_read_flag=0;
- 1431              		.loc 1 224 6 view .LVU404
-ARM GAS  /tmp/cczOMkX7.s 			page 43
+ 220:Src/main.c    ****   {
+ 1430              		.loc 1 220 3 view .LVU403
+ 222:Src/main.c    ****         sensor_read_flag=0;
+ 1431              		.loc 1 222 6 view .LVU404
+ 222:Src/main.c    ****         sensor_read_flag=0;
+ 1432              		.loc 1 222 25 is_stmt 0 view .LVU405
+ARM GAS  /tmp/ccH3treI.s 			page 43
 
 
- 224:Src/main.c    ****         sensor_read_flag=0;
- 1432              		.loc 1 224 25 is_stmt 0 view .LVU405
  1433 0072 0E4B     		ldr	r3, .L88+16
  1434 0074 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 224:Src/main.c    ****         sensor_read_flag=0;
- 1435              		.loc 1 224 8 view .LVU406
+ 222:Src/main.c    ****         sensor_read_flag=0;
+ 1435              		.loc 1 222 8 view .LVU406
  1436 0076 012B     		cmp	r3, #1
  1437 0078 F8D1     		bne	.L83
- 225:Src/main.c    ****         sprintf(msg,"%u",full_word);
- 1438              		.loc 1 225 9 is_stmt 1 view .LVU407
- 225:Src/main.c    ****         sprintf(msg,"%u",full_word);
- 1439              		.loc 1 225 25 is_stmt 0 view .LVU408
+ 223:Src/main.c    ****         sprintf(msg,"%u",full_word);
+ 1438              		.loc 1 223 9 is_stmt 1 view .LVU407
+ 223:Src/main.c    ****         sprintf(msg,"%u",full_word);
+ 1439              		.loc 1 223 25 is_stmt 0 view .LVU408
  1440 007a 0C4B     		ldr	r3, .L88+16
  1441 007c 0022     		movs	r2, #0
  1442 007e 1A70     		strb	r2, [r3]
- 226:Src/main.c    ****         lcd_Display(LCD_I2C, 1, 1, msg);
- 1443              		.loc 1 226 9 is_stmt 1 view .LVU409
+ 224:Src/main.c    ****         lcd_Display(LCD_I2C, 1, 1, msg);
+ 1443              		.loc 1 224 9 is_stmt 1 view .LVU409
  1444 0080 0B4B     		ldr	r3, .L88+20
  1445 0082 1A88     		ldrh	r2, [r3]
  1446 0084 92B2     		uxth	r2, r2
@@ -2545,8 +2543,8 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1448 0088 6846     		mov	r0, sp
  1449 008a FFF7FEFF 		bl	sprintf
  1450              	.LVL103:
- 227:Src/main.c    ****      }
- 1451              		.loc 1 227 9 view .LVU410
+ 225:Src/main.c    ****      }
+ 1451              		.loc 1 225 9 view .LVU410
  1452 008e 6B46     		mov	r3, sp
  1453 0090 0122     		movs	r2, #1
  1454 0092 1146     		mov	r1, r2
@@ -2578,11 +2576,11 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1485              		.global	rx_buffer
  1486              		.section	.bss.rx_buffer,"aw",%nobits
  1487              		.align	2
-ARM GAS  /tmp/cczOMkX7.s 			page 44
-
-
  1490              	rx_buffer:
  1491 0000 0000     		.space	2
+ARM GAS  /tmp/ccH3treI.s 			page 44
+
+
  1492              		.global	htim1
  1493              		.section	.bss.htim1,"aw",%nobits
  1494              		.align	2
@@ -2637,70 +2635,70 @@ ARM GAS  /tmp/cczOMkX7.s 			page 1
  1535              		.file 16 "/usr/arm-none-eabi/include/stdio.h"
  1536              		.file 17 "Drivers/STM32F3xx_HAL_Driver/Inc/stm32f3xx_hal.h"
  1537              		.file 18 "<built-in>"
-ARM GAS  /tmp/cczOMkX7.s 			page 45
+ARM GAS  /tmp/ccH3treI.s 			page 45
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-     /tmp/cczOMkX7.s:21     .text.MX_GPIO_Init:00000000 $t
-     /tmp/cczOMkX7.s:26     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
-     /tmp/cczOMkX7.s:239    .text.MX_GPIO_Init:000000f0 $d
-     /tmp/cczOMkX7.s:245    .text.MX_DMA_Init:00000000 $t
-     /tmp/cczOMkX7.s:250    .text.MX_DMA_Init:00000000 MX_DMA_Init
-     /tmp/cczOMkX7.s:298    .text.MX_DMA_Init:00000030 $d
-     /tmp/cczOMkX7.s:303    .text.HAL_TIM_PeriodElapsedCallback:00000000 $t
-     /tmp/cczOMkX7.s:309    .text.HAL_TIM_PeriodElapsedCallback:00000000 HAL_TIM_PeriodElapsedCallback
-     /tmp/cczOMkX7.s:374    .text.HAL_TIM_PeriodElapsedCallback:00000044 $d
-     /tmp/cczOMkX7.s:1511   .bss.hi2c2:00000000 hi2c2
-     /tmp/cczOMkX7.s:1490   .bss.rx_buffer:00000000 rx_buffer
-     /tmp/cczOMkX7.s:381    .text.HAL_I2C_MemRxCpltCallback:00000000 $t
-     /tmp/cczOMkX7.s:387    .text.HAL_I2C_MemRxCpltCallback:00000000 HAL_I2C_MemRxCpltCallback
-     /tmp/cczOMkX7.s:416    .text.HAL_I2C_MemRxCpltCallback:00000018 $d
-     /tmp/cczOMkX7.s:1483   .bss.full_word:00000000 full_word
-     /tmp/cczOMkX7.s:1476   .bss.sensor_read_flag:00000000 sensor_read_flag
-     /tmp/cczOMkX7.s:423    .text.lcd_SendCmd:00000000 $t
-     /tmp/cczOMkX7.s:429    .text.lcd_SendCmd:00000000 lcd_SendCmd
-     /tmp/cczOMkX7.s:498    .text.lcd_SendCmd:00000044 $d
-     /tmp/cczOMkX7.s:1518   .bss.hi2c1:00000000 hi2c1
-     /tmp/cczOMkX7.s:503    .text.lcd_SendData:00000000 $t
-     /tmp/cczOMkX7.s:509    .text.lcd_SendData:00000000 lcd_SendData
-     /tmp/cczOMkX7.s:578    .text.lcd_SendData:00000044 $d
-     /tmp/cczOMkX7.s:583    .text.lcd_Init:00000000 $t
-     /tmp/cczOMkX7.s:589    .text.lcd_Init:00000000 lcd_Init
-     /tmp/cczOMkX7.s:684    .text.lcd_Display:00000000 $t
-     /tmp/cczOMkX7.s:690    .text.lcd_Display:00000000 lcd_Display
-     /tmp/cczOMkX7.s:763    .text.sensor_init:00000000 $t
-     /tmp/cczOMkX7.s:769    .text.sensor_init:00000000 sensor_init
-     /tmp/cczOMkX7.s:825    .text.sensor_init:0000003c $d
-     /tmp/cczOMkX7.s:831    .text.Error_Handler:00000000 $t
-     /tmp/cczOMkX7.s:837    .text.Error_Handler:00000000 Error_Handler
-     /tmp/cczOMkX7.s:869    .text.MX_TIM1_Init:00000000 $t
-     /tmp/cczOMkX7.s:874    .text.MX_TIM1_Init:00000000 MX_TIM1_Init
-     /tmp/cczOMkX7.s:985    .text.MX_TIM1_Init:0000006c $d
-     /tmp/cczOMkX7.s:1497   .bss.htim1:00000000 htim1
-     /tmp/cczOMkX7.s:991    .text.MX_I2C1_Init:00000000 $t
-     /tmp/cczOMkX7.s:996    .text.MX_I2C1_Init:00000000 MX_I2C1_Init
-     /tmp/cczOMkX7.s:1078   .text.MX_I2C1_Init:00000048 $d
-     /tmp/cczOMkX7.s:1085   .text.MX_I2C2_Init:00000000 $t
-     /tmp/cczOMkX7.s:1090   .text.MX_I2C2_Init:00000000 MX_I2C2_Init
-     /tmp/cczOMkX7.s:1172   .text.MX_I2C2_Init:00000048 $d
-     /tmp/cczOMkX7.s:1179   .text.SystemClock_Config:00000000 $t
-     /tmp/cczOMkX7.s:1185   .text.SystemClock_Config:00000000 SystemClock_Config
-     /tmp/cczOMkX7.s:1321   .rodata.main.str1.4:00000000 $d
-     /tmp/cczOMkX7.s:1328   .text.main:00000000 $t
-     /tmp/cczOMkX7.s:1334   .text.main:00000000 main
-     /tmp/cczOMkX7.s:1462   .text.main:0000009c $d
-     /tmp/cczOMkX7.s:1477   .bss.sensor_read_flag:00000000 $d
-     /tmp/cczOMkX7.s:1480   .bss.full_word:00000000 $d
-     /tmp/cczOMkX7.s:1487   .bss.rx_buffer:00000000 $d
-     /tmp/cczOMkX7.s:1494   .bss.htim1:00000000 $d
-     /tmp/cczOMkX7.s:1504   .bss.hdma_i2c2_rx:00000000 hdma_i2c2_rx
-     /tmp/cczOMkX7.s:1501   .bss.hdma_i2c2_rx:00000000 $d
-     /tmp/cczOMkX7.s:1508   .bss.hi2c2:00000000 $d
-ARM GAS  /tmp/cczOMkX7.s 			page 46
+     /tmp/ccH3treI.s:21     .text.MX_GPIO_Init:00000000 $t
+     /tmp/ccH3treI.s:26     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
+     /tmp/ccH3treI.s:239    .text.MX_GPIO_Init:000000f0 $d
+     /tmp/ccH3treI.s:245    .text.MX_DMA_Init:00000000 $t
+     /tmp/ccH3treI.s:250    .text.MX_DMA_Init:00000000 MX_DMA_Init
+     /tmp/ccH3treI.s:298    .text.MX_DMA_Init:00000030 $d
+     /tmp/ccH3treI.s:303    .text.HAL_TIM_PeriodElapsedCallback:00000000 $t
+     /tmp/ccH3treI.s:309    .text.HAL_TIM_PeriodElapsedCallback:00000000 HAL_TIM_PeriodElapsedCallback
+     /tmp/ccH3treI.s:374    .text.HAL_TIM_PeriodElapsedCallback:00000044 $d
+     /tmp/ccH3treI.s:1511   .bss.hi2c2:00000000 hi2c2
+     /tmp/ccH3treI.s:1490   .bss.rx_buffer:00000000 rx_buffer
+     /tmp/ccH3treI.s:381    .text.HAL_I2C_MemRxCpltCallback:00000000 $t
+     /tmp/ccH3treI.s:387    .text.HAL_I2C_MemRxCpltCallback:00000000 HAL_I2C_MemRxCpltCallback
+     /tmp/ccH3treI.s:416    .text.HAL_I2C_MemRxCpltCallback:00000018 $d
+     /tmp/ccH3treI.s:1483   .bss.full_word:00000000 full_word
+     /tmp/ccH3treI.s:1476   .bss.sensor_read_flag:00000000 sensor_read_flag
+     /tmp/ccH3treI.s:423    .text.lcd_SendCmd:00000000 $t
+     /tmp/ccH3treI.s:429    .text.lcd_SendCmd:00000000 lcd_SendCmd
+     /tmp/ccH3treI.s:498    .text.lcd_SendCmd:00000044 $d
+     /tmp/ccH3treI.s:1518   .bss.hi2c1:00000000 hi2c1
+     /tmp/ccH3treI.s:503    .text.lcd_SendData:00000000 $t
+     /tmp/ccH3treI.s:509    .text.lcd_SendData:00000000 lcd_SendData
+     /tmp/ccH3treI.s:578    .text.lcd_SendData:00000044 $d
+     /tmp/ccH3treI.s:583    .text.lcd_Init:00000000 $t
+     /tmp/ccH3treI.s:589    .text.lcd_Init:00000000 lcd_Init
+     /tmp/ccH3treI.s:684    .text.lcd_Display:00000000 $t
+     /tmp/ccH3treI.s:690    .text.lcd_Display:00000000 lcd_Display
+     /tmp/ccH3treI.s:763    .text.sensor_init:00000000 $t
+     /tmp/ccH3treI.s:769    .text.sensor_init:00000000 sensor_init
+     /tmp/ccH3treI.s:825    .text.sensor_init:0000003c $d
+     /tmp/ccH3treI.s:831    .text.Error_Handler:00000000 $t
+     /tmp/ccH3treI.s:837    .text.Error_Handler:00000000 Error_Handler
+     /tmp/ccH3treI.s:869    .text.MX_TIM1_Init:00000000 $t
+     /tmp/ccH3treI.s:874    .text.MX_TIM1_Init:00000000 MX_TIM1_Init
+     /tmp/ccH3treI.s:985    .text.MX_TIM1_Init:0000006c $d
+     /tmp/ccH3treI.s:1497   .bss.htim1:00000000 htim1
+     /tmp/ccH3treI.s:991    .text.MX_I2C1_Init:00000000 $t
+     /tmp/ccH3treI.s:996    .text.MX_I2C1_Init:00000000 MX_I2C1_Init
+     /tmp/ccH3treI.s:1078   .text.MX_I2C1_Init:00000048 $d
+     /tmp/ccH3treI.s:1085   .text.MX_I2C2_Init:00000000 $t
+     /tmp/ccH3treI.s:1090   .text.MX_I2C2_Init:00000000 MX_I2C2_Init
+     /tmp/ccH3treI.s:1172   .text.MX_I2C2_Init:00000048 $d
+     /tmp/ccH3treI.s:1179   .text.SystemClock_Config:00000000 $t
+     /tmp/ccH3treI.s:1185   .text.SystemClock_Config:00000000 SystemClock_Config
+     /tmp/ccH3treI.s:1321   .rodata.main.str1.4:00000000 $d
+     /tmp/ccH3treI.s:1328   .text.main:00000000 $t
+     /tmp/ccH3treI.s:1334   .text.main:00000000 main
+     /tmp/ccH3treI.s:1462   .text.main:0000009c $d
+     /tmp/ccH3treI.s:1477   .bss.sensor_read_flag:00000000 $d
+     /tmp/ccH3treI.s:1480   .bss.full_word:00000000 $d
+     /tmp/ccH3treI.s:1487   .bss.rx_buffer:00000000 $d
+     /tmp/ccH3treI.s:1494   .bss.htim1:00000000 $d
+     /tmp/ccH3treI.s:1504   .bss.hdma_i2c2_rx:00000000 hdma_i2c2_rx
+     /tmp/ccH3treI.s:1501   .bss.hdma_i2c2_rx:00000000 $d
+     /tmp/ccH3treI.s:1508   .bss.hi2c2:00000000 $d
+ARM GAS  /tmp/ccH3treI.s 			page 46
 
 
-     /tmp/cczOMkX7.s:1515   .bss.hi2c1:00000000 $d
+     /tmp/ccH3treI.s:1515   .bss.hi2c1:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_GPIO_WritePin
